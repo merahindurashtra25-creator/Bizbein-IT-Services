@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" role="img" aria-label="NorthStar Edu logo">
+  <rect x="4" y="10" width="28" height="28" rx="8" fill="#4f46e5"/>
+  <path d="M18 15l2.5 5.5 6 .8-4.3 4.2 1 6-5.2-2.8-5.2 2.8 1-6-4.3-4.2 6-.8z" fill="#fff"/>
+  <text x="40" y="29" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#14161c">NorthStar Edu</text>
+</svg>

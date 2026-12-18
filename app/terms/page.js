@@ -1,0 +1,31 @@
+import { company } from "../../lib/data";
+
+export const metadata = { title: "Terms of Service" };
+
+export default function TermsPage() {
+  return (
+    <main className="wrap sec" style={{ maxWidth: 820 }}>
+      <h1 className="h1">Terms of Service</h1>
+      <p className="lead">Last updated: December 2026 · {company.name}</p>
+      <div className="card">
+        <h3>1. Services &amp; Deliverables</h3>
+        <p>
+          All website development, Instagram handling, SEO and digital marketing
+          engagements are governed by a mutually signed Statement of Work (SOW) specifying scope,
+          timelines, and payment milestones.
+        </p>
+        <h3>2. Ongoing Services</h3>
+        <p>
+          Monthly services such as Instagram handling, SEO and digital marketing
+          are billed as agreed in the SOW. Results depend on many factors, so we
+          do not guarantee specific rankings, follower counts or sales figures.
+        </p>
+        <h3>3. Governing Law</h3>
+        <p>
+          These terms are governed by the laws of India with jurisdiction in SAS
+          Nagar (Mohali), Punjab. Questions? Reach out at {company.email}.
+        </p>
+      </div>
+    </main>
+  );
+}
