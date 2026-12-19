@@ -189,75 +189,115 @@ export function Header() {
   );
 }
 
+const footerCompany = [
+  ["/about", "About us"],
+  ["/careers", "Careers"],
+  ["/life-at-bizbein", "Life at BizBein"],
+  ["/news", "News"],
+  ["/contact", "Contact"],
+];
+
+const footerExplore = [
+  ["/blog", "Blogs"],
+  ["/internships", "Internships"],
+  ["/mous", "MoUs"],
+  ["/gallery", "Gallery"],
+];
+
 export function Footer() {
   return (
     <footer className="ftr">
-      <div className="wrap cols">
-        <div>
-          <div className="logo">
-            <Image src="/images/bizbein-logo.svg" alt="" width={34} height={34} />
-            <span>
-              BizBein <small>Innovations</small>
-            </span>
+      <div className="wrap">
+        <div className="ftr-cta">
+          <div>
+            <h3>Have a project in mind?</h3>
+            <p>Tell us about your business and we will reply within one working day.</p>
           </div>
-          <p>
-            An IT services company in Zirakpur, Punjab building websites and growing
-            businesses online.
-          </p>
-          <a href={company.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
+          <div className="ftr-cta-btns">
+            <Link href="/contact" className="btn">Get a quote</Link>
+            <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`} className="btn ghost-dark">
+              <Phone size={16} aria-hidden="true" /> Call us
+            </a>
+          </div>
         </div>
-        <div>
-          <h4>Websites</h4>
-          {services
-            .filter((s) => s.category !== "marketing")
-            .map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`}>
-                {s.title}
-              </Link>
-            ))}
+
+        <div className="ftr-grid">
+          <div className="ftr-brand">
+            <div className="logo">
+              <Image src="/images/bizbein-logo.svg" alt="" width={34} height={34} />
+              <span>
+                BizBein <small>Innovations</small>
+              </span>
+            </div>
+            <p>
+              An IT services company in Zirakpur, Punjab building websites and growing
+              businesses online.
+            </p>
+            <a className="ftr-social" href={company.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </div>
+
+          {serviceCategories.map((cat) => (
+            <nav key={cat.id} aria-label={cat.title}>
+              <h4>{cat.title}</h4>
+              <ul>
+                {services
+                  .filter((s) => s.category === cat.id)
+                  .map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+          ))}
+
+          <nav aria-label="Company">
+            <h4>Company</h4>
+            <ul>
+              {footerCompany.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Explore">
+            <h4>Explore</h4>
+            <ul>
+              {footerExplore.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div>
-          <h4>Marketing</h4>
-          {services
-            .filter((s) => s.category === "marketing")
-            .map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`}>
-                {s.title}
-              </Link>
-            ))}
-          <h4 style={{ marginTop: 22 }}>Company</h4>
-          <Link href="/about">About</Link>
-          <Link href="/careers">Careers</Link>
-          <Link href="/news">News</Link>
-          <Link href="/life-at-bizbein">Life at BizBein</Link>
-          <Link href="/internships">Internships</Link>
-          <Link href="/mous">MoUs</Link>
-          <Link href="/gallery">Gallery</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div>
-          <h4>Visit or call</h4>
+
+        <div className="ftr-contact">
           <p className="ico">
             <MapPin size={16} aria-hidden="true" /> {company.address}
           </p>
-          <p className="ico">
+          <a className="ico" href={`mailto:${company.email}`}>
             <Mail size={16} aria-hidden="true" /> {company.email}
-          </p>
-          <p className="ico">
+          </a>
+          <a className="ico" href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
             <Phone size={16} aria-hidden="true" /> {company.phone}
-          </p>
+          </a>
         </div>
       </div>
-      <div className="wrap copy">
-        <span>© 2026 {company.name} All rights reserved.</span>
-        <span>
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Service</Link>
-          <Link href="/admin">Admin Portal</Link>
-        </span>
+
+      <div className="ftr-bottom">
+        <div className="wrap copy">
+          <span>© 2026 {company.name} All rights reserved.</span>
+          <span>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Service</Link>
+            <Link href="/admin">Admin Portal</Link>
+          </span>
+        </div>
       </div>
     </footer>
   );

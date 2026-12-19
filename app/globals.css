@@ -192,7 +192,7 @@ input,select,textarea{width:100%;padding:13px 14px;border:1px solid #9aa8c6;bord
 .ftr .logo{color:#fff;margin-bottom:14px}.ftr .logo small{color:var(--saffron)}
 .ftr .ico{display:flex;gap:8px;align-items:flex-start}
 .ftr .ico svg{flex:none;margin-top:4px}
-.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:48px;padding:20px 0;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.copy{padding:20px 24px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .copy a{display:inline;margin:0 0 0 18px;font-size:14px}
 .wa-fab{position:fixed;right:20px;bottom:20px;z-index:20;background:#128c4a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 8px 24px #0004}
 .wa-fab:hover{background:#0f7a40}
@@ -295,3 +295,26 @@ input,select,textarea{width:100%;padding:13px 14px;border:1px solid #9aa8c6;bord
   .gal{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){.gal{grid-template-columns:1fr}}
+
+/* ===== Structured footer ===== */
+.ftr{padding:0}
+.ftr-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:44px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.ftr-cta h3{color:#fff;font-size:28px;margin:0 0 4px}
+.ftr-cta p{margin:0;font-size:16px;color:#c3cee8}
+.ftr-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.ftr-cta-btns a{margin:0;font-size:16px;display:inline-flex}
+.ftr-cta-btns a.btn:hover{color:var(--navy)}
+.ftr-grid{display:grid;grid-template-columns:1.5fr 1.1fr 1.1fr 1.1fr .9fr .9fr;gap:32px;padding:48px 0 36px}
+.ftr-grid h4{color:#fff;font-size:16px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--saffron);display:inline-block}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li a{margin:0;padding:5px 0;font-size:15px}
+.ftr-brand p{font-size:15px;max-width:34ch}
+.ftr-social{display:inline-block!important;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:6px 14px!important;color:#fff}
+.ftr-social:hover{background:var(--saffron);border-color:var(--saffron);color:var(--navy)}
+.ftr-contact{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding:24px 0 32px;border-top:1px solid rgba(255,255,255,.15)}
+.ftr-contact .ico{margin:0;color:#e3e9f7}
+.ftr-bottom{background:#07102a;border-top:1px solid rgba(255,255,255,.08)}
+.ftr-bottom .copy{margin-top:0;border:0;color:#9fb0d8}
+@media(max-width:1100px){.ftr-grid{grid-template-columns:repeat(3,1fr)}.ftr-brand{grid-column:1/-1}}
+@media(max-width:700px){.ftr-grid{grid-template-columns:1fr 1fr}.ftr-contact{grid-template-columns:1fr}}
+@media(max-width:480px){.ftr-grid{grid-template-columns:1fr}}
