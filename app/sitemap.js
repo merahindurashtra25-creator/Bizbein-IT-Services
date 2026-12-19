@@ -8,6 +8,12 @@ export default function sitemap() {
     "/about",
     "/contact",
     "/blog",
+    "/careers",
+    "/news",
+    "/mous",
+    "/internships",
+    "/gallery",
+    "/life-at-bizbein",
     "/privacy-policy",
     "/terms",
   ].map((route) => ({

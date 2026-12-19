@@ -1,0 +1,37 @@
+import { newsItems } from "../../lib/more-data";
+
+export const metadata = {
+  title: "News",
+  description: "Latest news and announcements from BizBein Innovations, Zirakpur.",
+};
+
+function fmt(d) {
+  return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+}
+
+export default function NewsPage() {
+  const items = [...newsItems].sort((a, b) => (a.date < b.date ? 1 : -1));
+  return (
+    <main>
+      <section className="phero">
+        <div className="wrap">
+          <h1 className="h1">News</h1>
+          <p className="lead">Company updates, launches and partnerships from BizBein Innovations.</p>
+        </div>
+      </section>
+      <section className="wrap sec">
+        <div className="posts">
+          {items.map((n) => (
+            <article key={n.title} className="post">
+              <small>
+                {n.tag}, <time dateTime={n.date}>{fmt(n.date)}</time>
+              </small>
+              <h3>{n.title}</h3>
+              <p>{n.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

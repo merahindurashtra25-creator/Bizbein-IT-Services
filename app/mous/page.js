@@ -1,0 +1,44 @@
+import Image from "next/image";
+import Link from "next/link";
+import { mous } from "../../lib/more-data";
+
+export const metadata = {
+  title: "MoUs & Partnerships",
+  description: "Memorandums of understanding signed by BizBein Innovations with colleges, skill bodies and partners.",
+};
+
+export default function MousPage() {
+  return (
+    <main>
+      <section className="phero">
+        <div className="wrap">
+          <h1 className="h1">MoUs &amp; partnerships</h1>
+          <p className="lead">
+            We sign MoUs with colleges, training bodies and studios to create jobs, internships and shared projects.
+          </p>
+        </div>
+      </section>
+      <section className="wrap sec">
+        <div className="grid2">
+          {mous.map((m) => (
+            <div className="card" key={m.partner}>
+              <Image src={m.logo} alt={`${m.partner} logo`} width={180} height={48} />
+              <p style={{ margin: "18px 0 4px" }}><small>{m.area}, signed {m.year}</small></p>
+              <h3>{m.partner}</h3>
+              <p>{m.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap">
+          <div>
+            <h2>Partner with us</h2>
+            <p>Colleges and training bodies can write to us to start an MoU.</p>
+          </div>
+          <Link className="btn white" href="/contact">Contact us</Link>
+        </div>
+      </section>
+    </main>
+  );
+}

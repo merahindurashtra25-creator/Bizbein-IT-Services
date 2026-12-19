@@ -8,7 +8,17 @@ import { company, serviceCategories, services } from "../lib/data";
 
 const links = [
   ["/about", "About"],
-  ["/blog", "Blog"],
+  ["/careers", "Careers"],
+  ["/news", "News"],
+];
+
+// Items inside the "More" scroll-down menu
+const moreLinks = [
+  ["/mous", "MoUs"],
+  ["/blog", "Blogs"],
+  ["/internships", "Internships"],
+  ["/gallery", "Gallery"],
+  ["/life-at-bizbein", "Life at BizBein"],
 ];
 
 function Logo({ size = 36 }) {
@@ -26,19 +36,27 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const navRef = useRef(null);
 
   useEffect(() => {
     setMobileOpen(false);
     setMegaOpen(false);
+    setMoreOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     function onKey(e) {
-      if (e.key === "Escape") setMegaOpen(false);
+      if (e.key === "Escape") {
+        setMegaOpen(false);
+        setMoreOpen(false);
+      }
     }
     function onClick(e) {
-      if (navRef.current && !navRef.current.contains(e.target)) setMegaOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setMegaOpen(false);
+        setMoreOpen(false);
+      }
     }
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -49,6 +67,7 @@ export function Header() {
   }, []);
 
   const servicesActive = pathname.startsWith("/services");
+  const moreActive = moreLinks.some(([href]) => pathname.startsWith(href));
 
   return (
     <>
@@ -94,7 +113,10 @@ export function Header() {
                 className={`navlink${servicesActive ? " on" : ""}`}
                 aria-expanded={megaOpen}
                 aria-controls="services-menu"
-                onClick={() => setMegaOpen(!megaOpen)}
+                onClick={() => {
+                  setMoreOpen(false);
+                  setMegaOpen(!megaOpen);
+                }}
               >
                 Services <ChevronDown size={16} aria-hidden="true" />
               </button>
@@ -129,6 +151,34 @@ export function Header() {
                 </div>
               );
             })}
+            <div
+              className={`navitem${moreOpen ? " open" : ""}`}
+              onMouseEnter={() => window.innerWidth > 980 && setMoreOpen(true)}
+              onMouseLeave={() => window.innerWidth > 980 && setMoreOpen(false)}
+            >
+              <button
+                className={`navlink${moreActive ? " on" : ""}`}
+                aria-expanded={moreOpen}
+                aria-controls="more-menu"
+                onClick={() => {
+                  setMegaOpen(false);
+                  setMoreOpen(!moreOpen);
+                }}
+              >
+                More <ChevronDown size={16} aria-hidden="true" />
+              </button>
+              <div className="dropmenu" id="more-menu">
+                {moreLinks.map(([href, label]) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={pathname.startsWith(href) ? "page" : undefined}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </div>
             <Link href="/contact" className="btn sm" style={{ marginLeft: 12 }}>
               Get a quote
             </Link>
@@ -179,6 +229,12 @@ export function Footer() {
             ))}
           <h4 style={{ marginTop: 22 }}>Company</h4>
           <Link href="/about">About</Link>
+          <Link href="/careers">Careers</Link>
+          <Link href="/news">News</Link>
+          <Link href="/life-at-bizbein">Life at BizBein</Link>
+          <Link href="/internships">Internships</Link>
+          <Link href="/mous">MoUs</Link>
+          <Link href="/gallery">Gallery</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/contact">Contact</Link>
         </div>
