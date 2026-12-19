@@ -1,8 +1,7 @@
-import { Globe } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import Reveal from "../../components/Reveal";
+import { InView } from "../../components/Anim";
 import { serviceCategories, services } from "../../lib/data";
-import { serviceIcons } from "../../lib/icons";
 
 export const metadata = {
   title: "Our Services",
@@ -12,51 +11,52 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <main className="wrap sec">
-      <h1 className="h1">Our services</h1>
-      <p className="lead">
-        Websites built for your industry, plus the marketing to bring in customers.
-        Every project starts with a free call and a written plan with timeline and
-        pricing.
-      </p>
-
-      {serviceCategories.map((cat) => (
-        <section key={cat.id} style={{ marginTop: 40 }}>
-          <h2 style={{ marginBottom: 4 }}>{cat.title}</h2>
-          <p className="lead" style={{ marginBottom: 18 }}>
-            {cat.blurb}
+    <main>
+      <section className="phero">
+        <div className="wrap">
+          <h1 className="h1">Our services</h1>
+          <p className="lead">
+            Websites built for your industry, plus the marketing to bring in customers. Every
+            project starts with a free call and a written plan with timeline and pricing.
           </p>
-          <div className="grid2">
-            {services
-              .filter((s) => s.category === cat.id)
-              .map((s, i) => {
-                const Icon = serviceIcons[s.slug] || Globe;
-                return (
-                  <Reveal key={s.slug} delay={i * 0.04}>
-                    <Link href={`/services/${s.slug}`} className="card">
-                      <div className="row" style={{ marginBottom: 8 }}>
-                        <Icon size={22} color="var(--r)" />
-                        <small>Typical timeline: {s.timeline}</small>
-                      </div>
-                      <h3>{s.title}</h3>
-                      <p>{s.summary}</p>
-                      <span style={{ color: "var(--r)", fontWeight: 600, fontSize: 14 }}>
-                        See what&apos;s included →
-                      </span>
-                    </Link>
-                  </Reveal>
-                );
-              })}
-          </div>
-        </section>
-      ))}
+        </div>
+      </section>
 
-      <div className="band">
-        <h2>Not sure which service you need?</h2>
-        <Link className="btn white" href="/contact">
-          Talk to our team
-        </Link>
-      </div>
+      <section className="wrap sec">
+        {serviceCategories.map((cat, i) => (
+          <div className="index-group" key={cat.id} style={i === 0 ? { paddingTop: 0, borderTop: 0 } : undefined}>
+            <div>
+              <h2 style={{ fontSize: 28 }}>{cat.title}</h2>
+              <p>{cat.blurb}</p>
+            </div>
+            <InView>
+              {services
+                .filter((s) => s.category === cat.id)
+                .map((s) => (
+                  <Link key={s.slug} href={`/services/${s.slug}`} className="index-row">
+                    <div>
+                      <h3 style={{ margin: "0 0 4px" }}>{s.title}</h3>
+                      <p>{s.summary}</p>
+                    </div>
+                    <span className="time">{s.timeline}</span>
+                  </Link>
+                ))}
+            </InView>
+          </div>
+        ))}
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <div>
+            <h2>Not sure which service you need?</h2>
+            <p>Describe your business and we will suggest where to start.</p>
+          </div>
+          <Link className="btn white" href="/contact">
+            Talk to our team <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

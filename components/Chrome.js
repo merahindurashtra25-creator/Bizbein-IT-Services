@@ -1,94 +1,161 @@
 "use client";
-import { ExternalLink, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { company, services } from "../lib/data";
+import { useEffect, useRef, useState } from "react";
+import { company, serviceCategories, services } from "../lib/data";
 
-const nav = [
-  ["/", "Home"],
-  ["/services", "Services"],
+const links = [
   ["/about", "About"],
   ["/blog", "Blog"],
 ];
 
+function Logo({ size = 36 }) {
+  return (
+    <Link href="/" className="logo" aria-label="BizBein Innovations home">
+      <Image src="/images/bizbein-logo.svg" alt="" width={size} height={size} priority />
+      <span>
+        BizBein <small>Innovations</small>
+      </span>
+    </Link>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const navRef = useRef(null);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMegaOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === "Escape") setMegaOpen(false);
+    }
+    function onClick(e) {
+      if (navRef.current && !navRef.current.contains(e.target)) setMegaOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, []);
+
+  const servicesActive = pathname.startsWith("/services");
 
   return (
-    <header className="hdr">
-      <div className="wrap row">
-        <Link href="/" className="logo">
-          <Image
-            src="/images/bizbein-logo.svg"
-            alt="BizBein Innovations logo"
-            width={34}
-            height={34}
-            priority
-          />
-          <span>
-            BizBein <small style={{ color: "var(--r)", fontWeight: 700 }}>Innovations</small>
-          </span>
-        </Link>
-        <button
-          className="burger"
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
-        <nav className={open ? "open" : ""} aria-label="Primary navigation">
-          {nav.map(([href, label]) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setOpen(false)}
-                className={active ? "on" : ""}
-                aria-current={active ? "page" : undefined}
-              >
-                {label}
-              </Link>
-            );
-          })}
-          <Link href="/contact" className="btn sm" onClick={() => setOpen(false)}>
-            Contact us
-          </Link>
-        </nav>
+    <>
+      <div className="util">
+        <div className="wrap">
+          <div className="grp">
+            <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
+              <Phone size={14} aria-hidden="true" /> {company.phone}
+            </a>
+            <a href={`mailto:${company.email}`}>
+              <Mail size={14} aria-hidden="true" /> {company.email}
+            </a>
+          </div>
+          <div className="grp">
+            <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+              <MapPin size={14} aria-hidden="true" /> {company.city}
+            </span>
+          </div>
+        </div>
       </div>
-    </header>
+      <header className="hdr">
+        <div className="wrap row">
+          <Logo />
+          <button
+            className="burger"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+          <nav
+            ref={navRef}
+            className={`main${mobileOpen ? " open" : ""}`}
+            aria-label="Primary navigation"
+          >
+            <div
+              className={`navitem${megaOpen ? " open" : ""}`}
+              onMouseEnter={() => window.innerWidth > 980 && setMegaOpen(true)}
+              onMouseLeave={() => window.innerWidth > 980 && setMegaOpen(false)}
+            >
+              <button
+                className={`navlink${servicesActive ? " on" : ""}`}
+                aria-expanded={megaOpen}
+                aria-controls="services-menu"
+                onClick={() => setMegaOpen(!megaOpen)}
+              >
+                Services <ChevronDown size={16} aria-hidden="true" />
+              </button>
+              <div className="mega" id="services-menu">
+                {serviceCategories.map((cat) => (
+                  <div key={cat.id}>
+                    <h4>{cat.title}</h4>
+                    <p>{cat.blurb}</p>
+                    {services
+                      .filter((s) => s.category === cat.id)
+                      .map((s) => (
+                        <Link key={s.slug} href={`/services/${s.slug}`}>
+                          {s.title}
+                          <span>{s.timeline}</span>
+                        </Link>
+                      ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            {links.map(([href, label]) => {
+              const active = pathname.startsWith(href);
+              return (
+                <div className="navitem" key={href}>
+                  <Link
+                    href={href}
+                    className={`navlink${active ? " on" : ""}`}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {label}
+                  </Link>
+                </div>
+              );
+            })}
+            <Link href="/contact" className="btn sm" style={{ marginLeft: 12 }}>
+              Get a quote
+            </Link>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }
 
 export function Footer() {
   return (
     <footer className="ftr">
-      <div className="wrap grid4">
+      <div className="wrap cols">
         <div>
-          <div className="logo" style={{ color: "#fff", marginBottom: 10 }}>
-            <Image
-              src="/images/bizbein-logo.svg"
-              alt="BizBein Innovations logo"
-              width={32}
-              height={32}
-            />
-            <span>BizBein Innovations</span>
+          <div className="logo">
+            <Image src="/images/bizbein-logo.svg" alt="" width={34} height={34} />
+            <span>
+              BizBein <small>Innovations</small>
+            </span>
           </div>
           <p>
-            An IT services company in Zirakpur, Punjab building websites and
-            growing businesses online.
+            An IT services company in Zirakpur, Punjab building websites and growing
+            businesses online.
           </p>
-          <a
-            href={company.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 8 }}
-          >
-            <ExternalLink size={15} /> LinkedIn
+          <a href={company.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
           </a>
         </div>
         <div>
@@ -110,24 +177,32 @@ export function Footer() {
                 {s.title}
               </Link>
             ))}
+          <h4 style={{ marginTop: 22 }}>Company</h4>
+          <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/contact">Contact</Link>
         </div>
         <div>
-          <h4>Contact &amp; Legal</h4>
-          <p style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <MapPin size={14} /> {company.city}
+          <h4>Visit or call</h4>
+          <p className="ico">
+            <MapPin size={16} aria-hidden="true" /> {company.address}
           </p>
-          <p style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <Mail size={14} /> {company.email}
+          <p className="ico">
+            <Mail size={16} aria-hidden="true" /> {company.email}
           </p>
-          <p style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <Phone size={14} /> {company.phone}
+          <p className="ico">
+            <Phone size={16} aria-hidden="true" /> {company.phone}
           </p>
+        </div>
+      </div>
+      <div className="wrap copy">
+        <span>© 2026 {company.name} All rights reserved.</span>
+        <span>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
           <Link href="/admin">Admin Portal</Link>
-        </div>
+        </span>
       </div>
-      <p className="copy">© 2026 {company.name} All rights reserved.</p>
     </footer>
   );
 }

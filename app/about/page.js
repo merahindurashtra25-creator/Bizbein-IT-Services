@@ -1,6 +1,5 @@
-import { Award, ExternalLink } from "lucide-react";
 import Image from "next/image";
-import Reveal from "../../components/Reveal";
+import Link from "next/link";
 import { awards, company, team } from "../../lib/data";
 
 export const metadata = {
@@ -11,69 +10,83 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="wrap sec">
-      <h1 className="h1">About BizBein Innovations</h1>
-      <p className="lead">
-        {company.name} is headquartered in {company.city} ({company.address}) and
-        builds websites and runs digital marketing for businesses across India.
-      </p>
-      <ul className="tags">
-        {company.group.map((g) => (
-          <li key={g}>{g}</li>
-        ))}
-      </ul>
+    <main>
+      <section className="phero">
+        <div className="wrap">
+          <h1 className="h1">About BizBein Innovations</h1>
+          <p className="lead">
+            {company.name} is headquartered in {company.city} and builds websites and runs
+            digital marketing for businesses across India.
+          </p>
+        </div>
+      </section>
 
-      <h2>Leadership &amp; Team</h2>
-      <div className="grid2">
-        {team.map((member, i) => (
-          <Reveal key={member.name} delay={i * 0.05}>
-            <div className="card">
-              <Image
-                src={member.photo}
-                alt={`${member.name} — ${member.role}`}
-                width={104}
-                height={104}
-                className="avatar"
-              />
-              <small style={{ display: "block", marginTop: 12 }}>{member.role}</small>
-              <h3>{member.name}</h3>
-              <p>{member.bio}</p>
-              <a
-                href={member.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  color: "var(--r)",
-                  fontWeight: 600,
-                  fontSize: 14,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
-              >
-                <ExternalLink size={15} /> LinkedIn Profile →
-              </a>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      <h2>Recognition</h2>
-      <div className="grid2">
-        {awards.map((a) => (
-          <div className="card" key={a.title}>
-            <div className="row" style={{ marginBottom: 6 }}>
-              <Award size={20} color="var(--r)" />
-              <small>
-                {a.issuer} · {a.year}
-              </small>
-            </div>
-            <h3>{a.title}</h3>
-            <p>{a.detail}</p>
+      <section className="wrap sec">
+        <div className="two">
+          <div>
+            <h2>Where we work</h2>
+            <p className="lead">{company.address}</p>
+            <ul className="tags" style={{ marginTop: 20 }}>
+              {company.group.map((g) => (
+                <li key={g}>{g}</li>
+              ))}
+            </ul>
           </div>
-        ))}
-      </div>
+          <div>
+            <h2>Leadership and team</h2>
+            {team.map((member) => (
+              <div
+                key={member.name}
+                style={{ display: "grid", gridTemplateColumns: "104px 1fr", gap: 20, padding: "22px 0", borderTop: "1px solid var(--line)" }}
+              >
+                <Image
+                  src={member.photo}
+                  alt={`${member.name}, ${member.role}`}
+                  width={104}
+                  height={104}
+                  className="avatar"
+                />
+                <div>
+                  <h3 style={{ marginBottom: 2 }}>{member.name}</h3>
+                  <p style={{ color: "var(--saffron-ink)", fontWeight: 700, margin: "0 0 6px" }}>{member.role}</p>
+                  <p style={{ color: "var(--mut)", marginBottom: 8 }}>{member.bio}</p>
+                  <a className="textlink" href={member.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn profile
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
+      <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <h2>Recognition</h2>
+        <ul className="facts">
+          {awards.map((a) => (
+            <li key={a.title} style={{ gridTemplateColumns: "200px 1fr" }}>
+              <strong>
+                {a.issuer}, {a.year}
+              </strong>
+              <span>
+                <b style={{ color: "var(--ink)" }}>{a.title}.</b> {a.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <div>
+            <h2>Work with us</h2>
+            <p>Tell us about your business and we will reply within one working day.</p>
+          </div>
+          <Link className="btn white" href="/contact">
+            Contact us
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

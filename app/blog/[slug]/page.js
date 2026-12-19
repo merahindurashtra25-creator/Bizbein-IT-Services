@@ -17,26 +17,30 @@ export default function BlogPostPage({ params }) {
   if (!post) notFound();
 
   return (
-    <main className="wrap sec" style={{ maxWidth: 820 }}>
-      <Link href="/blog" style={{ color: "var(--r)", fontWeight: 600 }}>
-        ← All Articles
-      </Link>
-      <div style={{ marginTop: 14 }}>
-        <small style={{ color: "var(--r)", fontWeight: 700 }}>
-          {post.category} · {post.date} · {post.readTime}
-        </small>
-        <h1 className="h1" style={{ marginTop: 8 }}>
-          {post.title}
-        </h1>
-        <p className="lead">{post.excerpt}</p>
-      </div>
-      <article className="card" style={{ marginTop: 24 }}>
-        {post.content.map((para, idx) => (
-          <p key={idx} style={{ color: "var(--ink)", marginBottom: 16 }}>
-            {para}
+    <main>
+      <section className="phero">
+        <div className="wrap">
+          <p className="crumb">
+            <Link href="/blog">Blog</Link> / {post.category}
           </p>
-        ))}
-      </article>
+          <h1 className="h1" style={{ maxWidth: "22ch" }}>{post.title}</h1>
+          <p className="lead">
+            {post.date}, {post.readTime}
+          </p>
+        </div>
+      </section>
+      <section className="wrap sec">
+        <article className="article">
+          {post.content.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
+          <p style={{ marginTop: 32 }}>
+            <Link href="/contact" className="btn">
+              Talk to our team
+            </Link>
+          </p>
+        </article>
+      </section>
     </main>
   );
 }

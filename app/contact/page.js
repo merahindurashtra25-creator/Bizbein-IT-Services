@@ -47,83 +47,101 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="wrap sec two">
-      <div>
-        <h1 className="h1">Contact us</h1>
-        <p className="lead">
-          Tell us about your website or marketing requirement. We reply within one
-          working day.
-        </p>
-        <p>
-          <strong>Office:</strong> {company.address}
-        </p>
-        <p>
-          <strong>Email:</strong> {company.email}
-        </p>
-        <p>
-          <strong>Phone / WhatsApp:</strong> {company.phone}
-        </p>
-        <iframe
-          title="BizBein Innovations Zirakpur Location"
-          src={company.mapEmbedUrl}
-          className="map-frame"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </div>
-
-      <form className="card form" onSubmit={onSubmit} aria-label="Contact form">
-        <h3>Send us a message</h3>
-        <input
-          required
-          aria-label="Full name"
-          placeholder="Full name"
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-        />
-        <input
-          required
-          type="email"
-          aria-label="Email address"
-          placeholder="Email address"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-        />
-        <input
-          type="tel"
-          aria-label="Phone number"
-          placeholder="Phone number (optional)"
-          value={form.phone}
-          onChange={(e) => setForm({ ...form, phone: e.target.value })}
-        />
-        <select
-          aria-label="Service you are interested in"
-          value={form.type}
-          onChange={(e) => setForm({ ...form, type: e.target.value })}
-        >
-          <option>General enquiry</option>
-          {services.map((svc) => (
-            <option key={svc.slug}>{svc.title}</option>
-          ))}
-        </select>
-        <textarea
-          required
-          rows="4"
-          aria-label="Your message"
-          placeholder="Tell us about your business and what you need"
-          value={form.message}
-          onChange={(e) => setForm({ ...form, message: e.target.value })}
-        />
-        <RecaptchaBox onVerify={setRecaptchaToken} />
-        <button className="btn" disabled={loading}>
-          {loading ? "Sending..." : "Send message"}
-        </button>
-        {status.text && (
-          <p role="status" className={status.type === "err" ? "msg-err" : "msg-ok"}>
-            {status.text}
+    <main>
+      <section className="phero">
+        <div className="wrap">
+          <h1 className="h1">Contact us</h1>
+          <p className="lead">
+            Tell us about your website or marketing requirement. We reply within one working day.
           </p>
-        )}
-      </form>
+        </div>
+      </section>
+
+      <section className="wrap sec two">
+        <div>
+          <h2 style={{ fontSize: 28 }}>Reach us directly</h2>
+          <ul className="contact-list">
+            <li>
+              <b>Office</b>
+              <span>{company.address}</span>
+            </li>
+            <li>
+              <b>Email</b>
+              <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a>
+            </li>
+            <li>
+              <b>Phone / WhatsApp</b>
+              <span>{company.phone}</span>
+            </li>
+          </ul>
+          <iframe
+            title="BizBein Innovations Zirakpur Location"
+            src={company.mapEmbedUrl}
+            className="map-frame"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+
+        <form className="card form" onSubmit={onSubmit} aria-label="Contact form">
+          <h2 style={{ fontSize: 28, marginBottom: 4 }}>Send us a message</h2>
+          <label className="f">
+            Full name
+            <input
+              required
+              autoComplete="name"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+            />
+          </label>
+          <label className="f">
+            Email address
+            <input
+              required
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+            />
+          </label>
+          <label className="f">
+            Phone number (optional)
+            <input
+              type="tel"
+              autoComplete="tel"
+              value={form.phone}
+              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            />
+          </label>
+          <label className="f">
+            Service you are interested in
+            <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
+              <option>General enquiry</option>
+              {services.map((svc) => (
+                <option key={svc.slug}>{svc.title}</option>
+              ))}
+            </select>
+          </label>
+          <label className="f">
+            Tell us about your business and what you need
+            <textarea
+              required
+              rows="4"
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
+            />
+          </label>
+          <RecaptchaBox onVerify={setRecaptchaToken} />
+          <button className="btn" disabled={loading} style={{ justifyContent: "center" }}>
+            {loading ? "Sending..." : "Send message"}
+          </button>
+          {status.text && (
+            <p role="status" className={status.type === "err" ? "msg-err" : "msg-ok"}>
+              {status.text}
+            </p>
+          )}
+        </form>
+      </section>
     </main>
   );
 }
