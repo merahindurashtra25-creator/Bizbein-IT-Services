@@ -1,3 +1,4 @@
+import { InView } from "../../components/Anim";
 import { newsItems } from "../../lib/more-data";
 
 export const metadata = {
@@ -20,7 +21,7 @@ export default function NewsPage() {
         </div>
       </section>
       <section className="wrap sec">
-        <div className="posts">
+        <InView className="posts">
           {items.map((n) => (
             <article key={n.title} className="post">
               <small>
@@ -30,7 +31,7 @@ export default function NewsPage() {
               <p>{n.summary}</p>
             </article>
           ))}
-        </div>
+        </InView>
       </section>
     </main>
   );

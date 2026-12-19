@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InView } from "../../components/Anim";
 import { company } from "../../lib/data";
 import { internshipBenefits, internshipTracks } from "../../lib/more-data";
 
@@ -29,7 +30,7 @@ export default function InternshipsPage() {
 
       <section className="wrap sec">
         <h2>Internship tracks</h2>
-        <div className="grid3">
+        <InView className="grid3">
           {internshipTracks.map((t) => (
             <div className="card" key={t.title}>
               <small>{t.duration}, {t.mode}</small>
@@ -40,16 +41,16 @@ export default function InternshipsPage() {
               </ul>
             </div>
           ))}
-        </div>
+        </InView>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <div className="two">
           <div>
             <h2>What you get</h2>
-            <ul className="list-clean">
+            <InView as="ul" className="list-clean">
               {internshipBenefits.map((b) => <li key={b}>{b}</li>)}
-            </ul>
+            </InView>
           </div>
           <div>
             <h2>How to apply</h2>

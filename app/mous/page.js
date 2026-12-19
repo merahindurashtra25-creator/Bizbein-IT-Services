@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { InView } from "../../components/Anim";
 import { mous } from "../../lib/more-data";
 
 export const metadata = {
@@ -19,7 +20,7 @@ export default function MousPage() {
         </div>
       </section>
       <section className="wrap sec">
-        <div className="grid2">
+        <InView className="grid2">
           {mous.map((m) => (
             <div className="card" key={m.partner}>
               <Image src={m.logo} alt={`${m.partner} logo`} width={180} height={48} />
@@ -28,7 +29,7 @@ export default function MousPage() {
               <p>{m.detail}</p>
             </div>
           ))}
-        </div>
+        </InView>
       </section>
       <section className="band">
         <div className="wrap">

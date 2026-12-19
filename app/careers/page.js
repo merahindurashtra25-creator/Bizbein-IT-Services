@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CountUp, InView } from "../../components/Anim";
 import { company } from "../../lib/data";
 import { careerRoles, hiringSteps, perks } from "../../lib/more-data";
 
@@ -25,9 +26,11 @@ export default function CareersPage() {
       </section>
 
       <section className="wrap sec" id="openings">
-        <h2>Open positions</h2>
+        <h2>
+          Open positions <span className="count-pill"><CountUp value={String(careerRoles.length)} /></span>
+        </h2>
         <div className="index-group" style={{ gridTemplateColumns: "1fr", padding: "8px 0 0" }}>
-          <div>
+          <InView>
             {careerRoles.map((r) => (
               <div className="index-row" key={r.id}>
                 <div>
@@ -47,7 +50,7 @@ export default function CareersPage() {
                 </a>
               </div>
             ))}
-          </div>
+          </InView>
         </div>
         <p style={{ marginTop: 24, color: "var(--mut)" }}>
           Do not see your role? Send your resume to <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a> and we will keep it on file.
@@ -56,16 +59,16 @@ export default function CareersPage() {
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <h2>Why work with us</h2>
-        <ul className="facts">
+        <InView as="ul" className="facts">
           {perks.map(([t, d]) => (
             <li key={t}><strong>{t}</strong><span>{d}</span></li>
           ))}
-        </ul>
+        </InView>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <h2>How we hire</h2>
-        <div className="steps">
+        <InView className="steps">
           {hiringSteps.map(([n, t, d]) => (
             <div className="step" key={n}>
               <b>{n}</b>
@@ -73,7 +76,7 @@ export default function CareersPage() {
               <p>{d}</p>
             </div>
           ))}
-        </div>
+        </InView>
       </section>
 
       <section className="band">

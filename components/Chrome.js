@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { company, serviceCategories, services } from "../lib/data";
+import { InView } from "./Anim";
 
 const links = [
   ["/about", "About"],
@@ -37,6 +38,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navRef = useRef(null);
 
   useEffect(() => {
@@ -44,6 +46,13 @@ export function Header() {
     setMegaOpen(false);
     setMoreOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     function onKey(e) {
@@ -88,7 +97,7 @@ export function Header() {
           </div>
         </div>
       </div>
-      <header className="hdr">
+      <header className={`hdr${scrolled ? " scrolled" : ""}`}>
         <div className="wrap row">
           <Logo />
           <button
@@ -208,7 +217,7 @@ export function Footer() {
   return (
     <footer className="ftr">
       <div className="wrap">
-        <div className="ftr-cta">
+        <InView className="ftr-cta">
           <div>
             <h3>Have a project in mind?</h3>
             <p>Tell us about your business and we will reply within one working day.</p>
@@ -219,9 +228,9 @@ export function Footer() {
               <Phone size={16} aria-hidden="true" /> Call us
             </a>
           </div>
-        </div>
+        </InView>
 
-        <div className="ftr-grid">
+        <InView className="ftr-grid">
           <div className="ftr-brand">
             <div className="logo">
               <Image src="/images/bizbein-logo.svg" alt="" width={34} height={34} />
@@ -274,9 +283,9 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-        </div>
+        </InView>
 
-        <div className="ftr-contact">
+        <InView className="ftr-contact">
           <p className="ico">
             <MapPin size={16} aria-hidden="true" /> {company.address}
           </p>
@@ -286,7 +295,7 @@ export function Footer() {
           <a className="ico" href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
             <Phone size={16} aria-hidden="true" /> {company.phone}
           </a>
-        </div>
+        </InView>
       </div>
 
       <div className="ftr-bottom">

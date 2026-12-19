@@ -6,7 +6,7 @@ const reduce = () =>
 
 /** Children fade/slide in one after another when the block scrolls into view.
  *  Content stays visible if JavaScript is off or motion is reduced. */
-export function InView({ children, className = "", threshold = 0.15 }) {
+export function InView({ children, className = "", threshold = 0.15, as: Tag = "div" }) {
   const ref = useRef(null);
   const [state, setState] = useState("idle"); // idle -> armed -> in
 
@@ -30,9 +30,9 @@ export function InView({ children, className = "", threshold = 0.15 }) {
   }, [threshold]);
 
   return (
-    <div ref={ref} className={`${className} rv ${state}`.trim()}>
+    <Tag ref={ref} className={`${className} rv ${state}`.trim()}>
       {children}
-    </div>
+    </Tag>
   );
 }
 

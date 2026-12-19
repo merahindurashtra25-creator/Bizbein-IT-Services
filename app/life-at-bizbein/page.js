@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { InView } from "../../components/Anim";
 import { lifeDay, lifeMoments, lifeValues } from "../../lib/more-data";
 
 export const metadata = {
@@ -27,16 +28,16 @@ export default function LifePage() {
         <div className="two">
           <div>
             <h2>What we value</h2>
-            <ul className="facts">
+            <InView as="ul" className="facts">
               {lifeValues.map(([t, d]) => (
                 <li key={t} style={{ gridTemplateColumns: "1fr" }}>
                   <strong>{t}</strong>
                   <span>{d}</span>
                 </li>
               ))}
-            </ul>
+            </InView>
           </div>
-          <div>
+          <div className="float-img">
             <Image
               src="/images/hero-dev.jpg"
               alt="A BizBein developer working at their desk"
@@ -51,26 +52,26 @@ export default function LifePage() {
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <h2>A typical day</h2>
-        <ul className="facts">
+        <InView as="ul" className="facts">
           {lifeDay.map(([time, t, d]) => (
             <li key={time} style={{ gridTemplateColumns: "100px 1fr" }}>
               <strong>{time}</strong>
               <span><b style={{ color: "var(--ink)" }}>{t}.</b> {d}</span>
             </li>
           ))}
-        </ul>
+        </InView>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <h2>Beyond the work</h2>
-        <div className="grid2">
+        <InView className="grid2">
           {lifeMoments.map(([t, d]) => (
             <div className="card" key={t}>
               <h3>{t}</h3>
               <p style={{ margin: 0 }}>{d}</p>
             </div>
           ))}
-        </div>
+        </InView>
       </section>
 
       <section className="band">
