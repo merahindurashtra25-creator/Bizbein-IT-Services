@@ -5,6 +5,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/demo/restaurant", destination: "/demo/restaurant/index.html", permanent: false },
+      { source: "/demo/school", destination: "/demo/school/index.html", permanent: false },
     ];
   },
   images: {
