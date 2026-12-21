@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Static demo sites live in public/demo; Next.js does not serve index.html for a folder.
+  async redirects() {
+    return [
+      { source: "/demo/restaurant", destination: "/demo/restaurant/index.html", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "firebasestorage.googleapis.com" },

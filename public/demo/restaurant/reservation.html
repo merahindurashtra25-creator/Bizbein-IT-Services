@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a Table | Maison Aurum</title>
+<meta name="description" content="Maison Aurum: seasonal fine dining, chef’s specials and table reservations.">
+<meta property="og:title" content="Maison Aurum">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="reservation">
+<nav aria-label="Main"><a class="logo" href="index.html">Maison Aurum</a>
+<button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<div id="links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="menu.html">Menu</a><a href="story.html">Our Story</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a class="btn" aria-current="page" href="reservation.html">Book a Table</a></div></nav>
+<main>
+<section id="book" class="brown split"><div><h1>Reserve your table</h1><p>Dinner and lunch, Tuesday to Sunday. Tell us about allergies or celebrations.</p></div>
+<form class="book" id="res">
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Email address<input name="email" type="email" required autocomplete="email"></label>
+<label>Phone number<input name="phone" type="tel" required pattern="[0-9+ \-]{10,15}" title="10 to 15 digits"></label>
+<label>Guests<select name="guests"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Date<input name="date" type="date" required></label>
+<label>Time (12:00–22:00)<input name="time" type="time" min="12:00" max="22:00" required></label>
+<label class="full">Special requests<textarea name="notes" rows="3"></textarea></label>
+<button class="btn full">Confirm Reservation</button><p class="full" role="status" id="msg"></p></form></section>
+</main>
+<footer class="dark"><div class="values"><div><p class="logo">Maison Aurum</p><p>Seasonal fine dining, served without hurry.</p></div>
+<div><a href="about.html">About</a><br><a href="menu.html">Menu</a><br><a href="gallery.html">Gallery</a><br><a href="reservation.html">Book a Table</a></div>
+<div>+91 00000 00000<br>hello@example.com<br><a href="https://instagram.com" aria-label="Instagram">◎ Instagram</a><br><a href="https://facebook.com" aria-label="Facebook">ⓕ Facebook</a></div>
+<form id="news"><label>Newsletter<input type="email" name="email" required></label><button class="btn" style="margin-top:8px">Subscribe</button><p role="status"></p></form></div><small>© 2026 Maison Aurum · <a href="/services/restaurant-hotel-websites">Demo website by BizBein Innovations</a></small></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -81,6 +81,17 @@ export default function ServiceDetailPage({ params }) {
             >
               Get a quote
             </Link>
+            {service.demoUrl && (
+              <a
+                href={service.demoUrl}
+                target="_blank"
+                rel="noopener"
+                className="btn"
+                style={{ marginTop: 12, width: "100%", justifyContent: "center" }}
+              >
+                View live demo
+              </a>
+            )}
           </aside>
         </div>
       </section>
