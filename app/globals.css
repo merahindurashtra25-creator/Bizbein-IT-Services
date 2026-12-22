@@ -425,3 +425,31 @@ a.ico:hover{color:var(--saffron)}
   .hero.has-video:after{display:none}
   .hero.has-video .wrap{padding-top:32px;padding-bottom:48px}
 }
+
+/* ===== Careers page motion ===== */
+@keyframes pill-pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.18)}100%{opacity:1;transform:none}}
+@keyframes nudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(5px)}90%{transform:translateX(1px)}}
+.careers .count-pill{animation:pill-pop .7s .3s both}
+/* open roles: boxes that rise in, then lift on hover */
+.careers .jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:20px}
+.careers .job{display:flex;flex-direction:column;align-items:flex-start;padding:28px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;transition:translate .25s,box-shadow .25s,border-color .25s}
+.careers .job h3{font-size:22px}
+.careers .job p{color:var(--mut);margin:0 0 16px}
+.careers .job .tags{margin:0 0 24px}
+.careers .job .btn{margin-top:auto}
+.careers .job .btn svg{animation:nudge 2.8s ease-in-out infinite}
+.careers .jobs.rv.armed>.job{transform:translateY(40px) scale(.96)}
+.careers .jobs.rv.in>.job{transition:opacity .6s,transform .6s cubic-bezier(.22,1,.36,1),translate .25s,box-shadow .25s,border-color .25s}
+.careers .job:hover,.careers .job:focus-within{translate:0 -8px;border-color:var(--saffron);box-shadow:0 20px 40px rgba(10,23,51,.13)}
+@media(max-width:700px){.careers .jobs{grid-template-columns:1fr}}
+/* perks: slide in from the left */
+.careers .facts.rv.armed>li{transform:translateX(-40px)}
+/* hiring steps: the top line draws across, then each step rises in order */
+.careers .steps{position:relative}
+.careers .steps:before{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;background:var(--saffron);transform-origin:left}
+.careers .steps.rv.armed:before{transform:scaleX(0)}
+.careers .steps.rv.in:before{transform:scaleX(1);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.careers .steps.rv.armed>.step{transform:translateY(40px)}
+.careers .steps.rv.in>.step:nth-child(2){transition-delay:.3s}
+.careers .steps.rv.in>.step:nth-child(3){transition-delay:.6s}
+.careers .steps.rv.in>.step:nth-child(4){transition-delay:.9s}

@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function CareersPage() {
   return (
-    <main>
+    <main className="careers">
       <section className="phero">
         <div className="wrap">
           <h1 className="h1">Careers at BizBein</h1>
@@ -29,29 +29,25 @@ export default function CareersPage() {
         <h2>
           Open positions <span className="count-pill"><CountUp value={String(careerRoles.length)} /></span>
         </h2>
-        <div className="index-group" style={{ gridTemplateColumns: "1fr", padding: "8px 0 0" }}>
-          <InView>
-            {careerRoles.map((r) => (
-              <div className="index-row" key={r.id}>
-                <div>
-                  <h4>{r.title}</h4>
-                  <p>{r.summary}</p>
-                  <ul className="tags" style={{ marginTop: 12 }}>
-                    <li>{r.type}</li>
-                    <li>{r.location}</li>
-                    <li>{r.experience}</li>
-                  </ul>
-                </div>
-                <a
-                  className="btn sm"
-                  href={`mailto:${company.email}?subject=${encodeURIComponent("Application: " + r.title)}`}
-                >
-                  Apply <ArrowRight size={16} aria-hidden="true" />
-                </a>
-              </div>
-            ))}
-          </InView>
-        </div>
+        <InView className="jobs">
+          {careerRoles.map((r) => (
+            <article className="job" key={r.id}>
+              <h3>{r.title}</h3>
+              <p>{r.summary}</p>
+              <ul className="tags">
+                <li>{r.type}</li>
+                <li>{r.location}</li>
+                <li>{r.experience}</li>
+              </ul>
+              <a
+                className="btn sm"
+                href={`mailto:${company.email}?subject=${encodeURIComponent("Application: " + r.title)}`}
+              >
+                Apply <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </InView>
         <p style={{ marginTop: 24, color: "var(--mut)" }}>
           Do not see your role? Send your resume to <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a> and we will keep it on file.
         </p>
