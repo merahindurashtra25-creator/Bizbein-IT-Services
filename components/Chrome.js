@@ -113,12 +113,23 @@ export function Header() {
             aria-label="Primary navigation"
           >
             <div
-              className={`navitem${megaOpen ? " open" : ""}`}
+              className={`navitem split${megaOpen ? " open" : ""}`}
               onMouseEnter={() => window.innerWidth > 980 && setMegaOpen(true)}
               onMouseLeave={() => window.innerWidth > 980 && setMegaOpen(false)}
             >
-              <button
+              <Link
+                href="/services"
                 className={`navlink${servicesActive ? " on" : ""}`}
+                onClick={() => {
+                  setMegaOpen(false);
+                  setMobileOpen(false);
+                }}
+              >
+                Services
+              </Link>
+              <button
+                className="caret"
+                aria-label="Show services menu"
                 aria-expanded={megaOpen}
                 aria-controls="services-menu"
                 onClick={() => {
@@ -126,7 +137,7 @@ export function Header() {
                   setMegaOpen(!megaOpen);
                 }}
               >
-                Services <ChevronDown size={16} aria-hidden="true" />
+                <ChevronDown size={16} aria-hidden="true" />
               </button>
               <div className="mega" id="services-menu">
                 {serviceCategories.map((cat) => (

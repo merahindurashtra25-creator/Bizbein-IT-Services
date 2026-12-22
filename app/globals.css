@@ -5,8 +5,8 @@
   --navy:#0a1733;--navy2:#13285a;--blue:#1b3f9e;--blue-d:#12307a;
   --saffron:#f59a23;--saffron-d:#d9810c;--saffron-ink:#8a4b00;
   --r:var(--blue);--rd:var(--blue-d);--bg:var(--paper);
-  --display:"Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,sans-serif;
-  --body:"Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Camur","Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"Camur","Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -447,3 +447,26 @@ a.ico:hover{color:var(--saffron)}
 .phero .wrap.with-art{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:center}
 .with-art .lottie{justify-self:end}
 @media(max-width:800px){.phero .wrap.with-art{grid-template-columns:1fr;gap:12px}.with-art .lottie{justify-self:center;max-width:240px}}
+
+/* Camur (headings). Single heavy weight: the range stops the browser faking extra bold. */
+@font-face{font-family:"Camur";src:url("/fonts/CAMUR.ttf") format("truetype");font-weight:100 900;font-display:swap}
+h1,h2,h3,h4{letter-spacing:0}
+
+/* Services: the word opens the page, the arrow opens the menu */
+.navitem.split>.navlink{padding-right:2px}
+.caret{display:inline-flex;align-items:center;background:none;border:0;cursor:pointer;color:var(--ink);padding:8px 10px 8px 4px}
+.caret svg{transition:transform .2s}.navitem.open .caret svg{transform:rotate(180deg)}
+@media(max-width:980px){
+  .navitem.split{display:flex;flex-wrap:wrap}
+  .navitem.split>.navlink{flex:1;width:auto}
+  .caret{border-bottom:1px solid var(--line);padding:0 4px 0 20px}
+  .navitem.split>.mega{flex-basis:100%}
+}
+
+/* Company stats: big numbers, larger labels. The count-up span inherits the number's style. */
+.proof b{font-size:clamp(44px,5vw,64px);line-height:1.1}
+.proof b span{font:inherit;color:inherit}
+.proof div>span{display:block;font-size:19px;font-weight:600;margin-top:4px}
+
+/* Camur everywhere: a little more spacing keeps small text legible */
+body,button,input,select,textarea{font-family:var(--body);letter-spacing:.01em}
