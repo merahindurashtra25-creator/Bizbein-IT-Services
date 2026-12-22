@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BgVideo from "../../components/BgVideo";
 import { awards, company, team } from "../../lib/data";
 
 export const metadata = {
@@ -11,7 +12,8 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main>
-      <section className="phero">
+      <section className="phero has-video">
+        <BgVideo name="about-network" />
         <div className="wrap">
           <h1 className="h1">About BizBein Innovations</h1>
           <p className="lead">

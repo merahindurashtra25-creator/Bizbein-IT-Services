@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CountUp, InView } from "../components/Anim";
+import BgVideo from "../components/BgVideo";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 
 const tools = [...new Set(services.flatMap((s) => s.stack))];
@@ -32,9 +33,10 @@ const faqs = [
 export default function Home() {
   return (
     <main>
-      <section className="hero">
+      <section className="hero has-video">
+        <BgVideo name="home-robot" />
         <div className="wrap">
-          <div>
+          <div className="hero-copy">
             <h1>Websites &amp; digital marketing that grow your business.</h1>
             <p className="lead">
               Single-page and multi-page websites for restaurants, hotels, real estate,
@@ -50,16 +52,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <aside className="timeline" aria-labelledby="timeline-title">
-            <h2 id="timeline-title">What we build, and how fast</h2>
-            <p className="sub">Typical delivery time for each service.</p>
-            {services.map((s, i) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} style={{ "--i": i }}>
-                <span>{s.title}</span>
-                <b>{s.timeline.replace(/ \(.*\)/, "")}</b>
-              </Link>
-            ))}
-          </aside>
         </div>
       </section>
 
@@ -74,6 +66,19 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="wrap sec">
+          <aside className="timeline wide" aria-labelledby="timeline-title">
+            <h2 id="timeline-title">What we build, and how fast</h2>
+            <p className="sub">Typical delivery time for each service.</p>
+            {services.map((s, i) => (
+              <Link key={s.slug} href={`/services/${s.slug}`} style={{ "--i": i }}>
+                <span>{s.title}</span>
+                <b>{s.timeline.replace(/ \(.*\)/, "")}</b>
+              </Link>
+            ))}
+          </aside>
       </section>
 
       <div className="marquee" aria-label="Tools and features we work with">

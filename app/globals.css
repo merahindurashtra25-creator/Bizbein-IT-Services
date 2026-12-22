@@ -399,3 +399,29 @@ a.ico:hover{color:var(--saffron)}
 .ftr-social:hover{transform:translateY(-2px)}
 @media(max-width:700px){.lb-nav{width:42px;height:42px}.lb-nav.prev{left:8px}.lb-nav.next{right:8px}}
 @media(hover:none){.gal-item span{transform:none}}
+
+/* Background videos */
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero.has-video{background:#dfe5ea;color:var(--ink);padding:0;min-height:min(620px,80vh);display:flex;align-items:center}
+.hero.has-video:before{display:none}
+.hero.has-video .bgvid{object-position:right center}
+.hero.has-video:after{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;animation:none;pointer-events:none;background:linear-gradient(90deg,rgba(251,252,254,.97) 0,rgba(251,252,254,.9) 38%,rgba(251,252,254,0) 66%)}
+.hero.has-video .wrap{display:block;width:100%;z-index:1;padding-top:64px;padding-bottom:64px}
+.hero-copy{max-width:540px}
+.hero.has-video .lead{color:var(--mut)}
+.hero.has-video .btn.ghost-dark{color:var(--ink);border-color:var(--ink)}
+.hero.has-video .btn.ghost-dark:hover{background:var(--ink);color:#fff}
+.timeline.wide{box-shadow:none;background:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.timeline.wide h2,.timeline.wide p.sub{grid-column:1/-1}
+.timeline.wide h2{font-size:28px;margin-top:0}
+.phero.has-video{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:420px;display:flex;align-items:center}
+.phero.has-video:after{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;animation:none;background:linear-gradient(90deg,rgba(5,12,28,.92) 0,rgba(5,12,28,.7) 45%,rgba(5,12,28,.15))}
+.phero.has-video .wrap{position:relative;z-index:1;width:100%}
+.phero.has-video .lead{color:#d5def2}
+@media (max-width:900px){
+  .timeline.wide{grid-template-columns:1fr}
+  .hero.has-video{display:block;min-height:0;background:var(--paper)}
+  .hero.has-video .bgvid{position:static;display:block;height:auto;aspect-ratio:4/3}
+  .hero.has-video:after{display:none}
+  .hero.has-video .wrap{padding-top:32px;padding-bottom:48px}
+}
