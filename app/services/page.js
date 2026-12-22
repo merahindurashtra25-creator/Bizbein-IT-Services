@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import LottieArt from "../../components/LottieArt";
 import { InView } from "../../components/Anim";
 import { serviceCategories, services } from "../../lib/data";
 
@@ -13,12 +14,15 @@ export default function ServicesPage() {
   return (
     <main>
       <section className="phero">
-        <div className="wrap">
+        <div className="wrap with-art">
+          <div>
           <h1 className="h1">Our services</h1>
           <p className="lead">
             Websites built for your industry, plus the marketing to bring in customers. Every
             project starts with a free call and a written plan with timeline and pricing.
           </p>
+          </div>
+          <LottieArt name="web-development" />
         </div>
       </section>
 

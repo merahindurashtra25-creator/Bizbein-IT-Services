@@ -1,11 +1,10 @@
 "use client";
-import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { company, serviceCategories, services } from "../lib/data";
-import { InView } from "./Anim";
 
 const links = [
   ["/about", "About"],
@@ -198,113 +197,46 @@ export function Header() {
   );
 }
 
-const footerCompany = [
-  ["/about", "About us"],
-  ["/careers", "Careers"],
-  ["/life-at-bizbein", "Life at BizBein"],
-  ["/news", "News"],
-  ["/contact", "Contact"],
-];
-
-const footerExplore = [
-  ["/blog", "Blogs"],
-  ["/internships", "Internships"],
-  ["/mous", "MoUs"],
-  ["/gallery", "Gallery"],
-];
-
 export function Footer() {
   return (
-    <footer className="ftr">
+    <footer className="foot">
       <div className="wrap">
-        <InView className="ftr-cta">
+        <div className="foot-main">
           <div>
-            <h3>Have a project in mind?</h3>
-            <p>Tell us about your business and we will reply within one working day.</p>
-          </div>
-          <div className="ftr-cta-btns">
-            <Link href="/contact" className="btn">Get a quote</Link>
-            <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`} className="btn ghost-dark">
-              <Phone size={16} aria-hidden="true" /> Call us
-            </a>
-          </div>
-        </InView>
-
-        <InView className="ftr-grid">
-          <div className="ftr-brand">
-            <div className="logo">
-              <Image src="/images/bizbein-logo.svg" alt="" width={34} height={34} />
+            <Link href="/" className="logo">
+              <Image src="/images/bizbein-logo.svg" alt="" width={32} height={32} />
               <span>
                 BizBein <small>Innovations</small>
               </span>
-            </div>
-            <p>
-              An IT services company in Zirakpur, Punjab building websites and growing
-              businesses online.
-            </p>
-            <a className="ftr-social" href={company.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
+            </Link>
+            <p>Websites &amp; digital marketing that grow your business.</p>
+          </div>
+          <nav aria-label="Footer">
+            <Link href="/">Home</Link>
+            <Link href="/about">About</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+          <div className="foot-social">
+            <a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z" />
+              </svg>
+            </a>
+            <a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <MessageCircle size={18} aria-hidden="true" />
+            </a>
+            <a href={`mailto:${company.email}`} aria-label="Email">
+              <Mail size={18} aria-hidden="true" />
             </a>
           </div>
-
-          {serviceCategories.map((cat) => (
-            <nav key={cat.id} aria-label={cat.title}>
-              <h4>{cat.title}</h4>
-              <ul>
-                {services
-                  .filter((s) => s.category === cat.id)
-                  .map((s) => (
-                    <li key={s.slug}>
-                      <Link href={`/services/${s.slug}`}>{s.title}</Link>
-                    </li>
-                  ))}
-              </ul>
-            </nav>
-          ))}
-
-          <nav aria-label="Company">
-            <h4>Company</h4>
-            <ul>
-              {footerCompany.map(([href, label]) => (
-                <li key={href}>
-                  <Link href={href}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Explore">
-            <h4>Explore</h4>
-            <ul>
-              {footerExplore.map(([href, label]) => (
-                <li key={href}>
-                  <Link href={href}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </InView>
-
-        <InView className="ftr-contact">
-          <p className="ico">
-            <MapPin size={16} aria-hidden="true" /> {company.address}
-          </p>
-          <a className="ico" href={`mailto:${company.email}`}>
-            <Mail size={16} aria-hidden="true" /> {company.email}
-          </a>
-          <a className="ico" href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
-            <Phone size={16} aria-hidden="true" /> {company.phone}
-          </a>
-        </InView>
-      </div>
-
-      <div className="ftr-bottom">
-        <div className="wrap copy">
+        </div>
+        <div className="foot-bottom">
           <span>© 2026 {company.name} All rights reserved.</span>
           <span>
             <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Service</Link>
-            <Link href="/admin">Admin Portal</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/admin">Admin</Link>
           </span>
         </div>
       </div>

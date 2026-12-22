@@ -1,5 +1,4 @@
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/figtree";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import Analytics from "../components/Analytics";
 import { Footer, Header } from "../components/Chrome";

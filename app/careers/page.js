@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LottieArt from "../../components/LottieArt";
 import { ArrowRight } from "lucide-react";
 import { CountUp, InView } from "../../components/Anim";
 import { company } from "../../lib/data";
@@ -13,7 +14,8 @@ export default function CareersPage() {
   return (
     <main className="careers">
       <section className="phero">
-        <div className="wrap">
+        <div className="wrap with-art">
+          <div>
           <h1 className="h1">Careers at BizBein</h1>
           <p className="lead">
             Join a small, friendly team in Zirakpur building websites and growing businesses online.
@@ -22,6 +24,8 @@ export default function CareersPage() {
             <a className="btn" href="#openings">See open roles</a>
             <Link className="btn ghost" href="/life-at-bizbein">Life at BizBein</Link>
           </div>
+          </div>
+          <LottieArt name="robot" />
         </div>
       </section>
 
