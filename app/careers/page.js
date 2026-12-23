@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LottieArt from "../../components/LottieArt";
+import MascotWidget from "../../components/MascotWidget";
 import { ArrowRight } from "lucide-react";
 import { CountUp, InView } from "../../components/Anim";
 import { company } from "../../lib/data";
@@ -25,7 +25,7 @@ export default function CareersPage() {
             <Link className="btn ghost" href="/life-at-bizbein">Life at BizBein</Link>
           </div>
           </div>
-          <LottieArt name="robot" />
+          <MascotWidget />
         </div>
       </section>
 

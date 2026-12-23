@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import MascotWidget from "../../components/MascotWidget";
 import RecaptchaBox from "../../components/RecaptchaBox";
 import { company, services } from "../../lib/data";
 
@@ -49,11 +50,18 @@ export default function ContactPage() {
   return (
     <main>
       <section className="phero">
-        <div className="wrap">
-          <h1 className="h1">Contact us</h1>
-          <p className="lead">
-            Tell us about your website or marketing requirement. We reply within one working day.
-          </p>
+        <div className="wrap with-art">
+          <div>
+            <h1 className="h1">Contact us</h1>
+            <p className="lead">
+              Tell us about your website or marketing requirement. We reply within one working day.
+            </p>
+          </div>
+          <MascotWidget
+            src="/images/mimo-support.png"
+            alt="Mimo Support Mascot"
+            initialBubble="Need help?"
+          />
         </div>
       </section>
 

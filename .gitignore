@@ -26,3 +26,6 @@ firebase-service-account.json
 
 # vercel
 .vercel
+
+# typescript cache
+tsconfig.tsbuildinfo

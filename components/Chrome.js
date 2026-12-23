@@ -1,10 +1,57 @@
 "use client";
-import { ChevronDown, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import {
+  BarChart3,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Code2,
+  Layers,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Phone,
+  X,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { company, serviceCategories, services } from "../lib/data";
+import { serviceIcons } from "../lib/icons";
+
+const megaCategoryStyles = {
+  websites: {
+    Icon: Code2,
+    iconColor: "#1d4ed8",
+    barColor: "#2563eb",
+    rowBg: "#eff6ff",
+    rowHover: "#dbeafe",
+    badgeBg: "#dbeafe",
+    badgeText: "#1d4ed8",
+    arrowColor: "#1d4ed8",
+  },
+  industry: {
+    Icon: Layers,
+    iconColor: "#7c3aed",
+    barColor: "#7c3aed",
+    rowBg: "#f5f3ff",
+    rowHover: "#ede9fe",
+    badgeBg: "#ede9fe",
+    badgeText: "#6d28d9",
+    arrowColor: "#6d28d9",
+  },
+  marketing: {
+    Icon: BarChart3,
+    iconColor: "#16a34a",
+    barColor: "#f59e0b",
+    rowBg: "#fff7ed",
+    rowHover: "#ffedd5",
+    badgeBg: "#ffedd5",
+    badgeText: "#d97706",
+    arrowColor: "#ea580c",
+  },
+};
 
 const links = [
   ["/about", "About"],
@@ -140,20 +187,91 @@ export function Header() {
                 <ChevronDown size={16} aria-hidden="true" />
               </button>
               <div className="mega" id="services-menu">
-                {serviceCategories.map((cat) => (
-                  <div key={cat.id}>
-                    <h4>{cat.title}</h4>
-                    <p>{cat.blurb}</p>
-                    {services
-                      .filter((s) => s.category === cat.id)
-                      .map((s) => (
-                        <Link key={s.slug} href={`/services/${s.slug}`}>
-                          {s.title}
-                          <span>{s.timeline}</span>
-                        </Link>
-                      ))}
-                  </div>
-                ))}
+                {serviceCategories.map((cat) => {
+                  const style = megaCategoryStyles[cat.id] || megaCategoryStyles.websites;
+                  const CatIcon = style.Icon;
+                  const catServices = services.filter((s) => s.category === cat.id);
+                  return (
+                    <div className="mega-col" key={cat.id}>
+                      <div className="mega-head">
+                        <span className="mega-cat-title">
+                          <CatIcon size={22} color={style.iconColor} aria-hidden="true" />
+                          {cat.title}
+                        </span>
+                        <span className="mega-bar" style={{ background: style.barColor }} />
+                      </div>
+                      <p className="mega-blurb">{cat.blurb}</p>
+                      <div className="mega-list">
+                        {catServices.map((s) => {
+                          const SvcIcon = serviceIcons[s.slug] || CatIcon;
+                          return (
+                            <Link
+                              key={s.slug}
+                              href={`/services/${s.slug}`}
+                              className="mega-item"
+                              style={{
+                                "--row-bg": style.rowBg,
+                                "--row-hover": style.rowHover,
+                              }}
+                              onClick={() => {
+                                setMegaOpen(false);
+                                setMobileOpen(false);
+                              }}
+                            >
+                              <span className="mega-item-left">
+                                <SvcIcon size={18} color={style.iconColor} aria-hidden="true" />
+                                <span className="mega-item-title">{s.title}</span>
+                              </span>
+                              <span className="mega-item-right">
+                                <span
+                                  className="mega-pill"
+                                  style={{
+                                    background: style.badgeBg,
+                                    color: style.badgeText,
+                                  }}
+                                >
+                                  {s.timeline}
+                                </span>
+                                <ChevronRight size={15} color={style.arrowColor} aria-hidden="true" />
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                      {cat.id === "websites" && (
+                        <ul className="mega-highlights">
+                          <li>
+                            <CheckCircle2 size={15} color="#2563eb" aria-hidden="true" />
+                            <span>Responsive &amp; Modern Design</span>
+                          </li>
+                          <li>
+                            <CheckCircle2 size={15} color="#2563eb" aria-hidden="true" />
+                            <span>Fast &amp; Secure Websites</span>
+                          </li>
+                          <li>
+                            <CheckCircle2 size={15} color="#2563eb" aria-hidden="true" />
+                            <span>Business Focused Solutions</span>
+                          </li>
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
+                <svg
+                  className="mega-wave"
+                  viewBox="0 0 960 64"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0,42 C180,14 320,62 520,34 C720,6 840,46 960,22 L960,64 L0,64 Z"
+                    fill="rgba(219, 234, 254, 0.55)"
+                  />
+                  <path
+                    d="M0,52 C220,28 420,64 660,36 C810,18 900,48 960,36 L960,64 L0,64 Z"
+                    fill="rgba(191, 219, 254, 0.45)"
+                  />
+                </svg>
               </div>
             </div>
             {links.map(([href, label]) => {
