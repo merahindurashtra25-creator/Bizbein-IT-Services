@@ -272,24 +272,24 @@ export default function Home() {
       </section>
 
       <section className="wrap sec">
-        <div className="shead">
+        <div className="proc-head">
           <h2>How a project runs</h2>
           <p className="lead">Four steps, with updates along the way.</p>
         </div>
-        <InView className="steps">
+        <InView as="ol" className="proc">
           {processSteps.map(([num, title, desc], idx) => {
             const StepIcon = stepIcons[idx] || Code2;
             return (
-              <div className="step" key={num}>
-                <div className="step-top">
+              <li className="proc-step" key={num} style={{ "--i": idx }}>
+                <span className="proc-icon">
+                  <StepIcon size={28} aria-hidden="true" />
+                </span>
+                <div className="proc-card">
                   <b>Step {Number(num)}</b>
-                  <span className="step-icon">
-                    <StepIcon size={18} aria-hidden="true" />
-                  </span>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
                 </div>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-              </div>
+              </li>
             );
           })}
         </InView>

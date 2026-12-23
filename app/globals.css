@@ -639,3 +639,44 @@ main.home .post:hover .post-media img{transform:scale(1.06)}
 .nf .foot-social{justify-content:flex-start;margin-top:18px}
 @media(max-width:900px){.nf{grid-template-columns:1fr 1fr;gap:32px 24px}.nf>:first-child,.nf>:last-child{grid-column:1/-1}}
 .foot .nf nav{display:block;font-weight:400}
+
+/* How a project runs: animated timeline */
+.proc-head{text-align:center;margin-bottom:44px}
+.proc-head p{margin:0;color:var(--mut)}
+.proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.proc-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+/* connector from each icon to the next one */
+.proc-step:not(:last-child)::after{content:"";position:absolute;top:35px;left:calc(50% + 46px);width:calc(100% - 72px);height:3px;border-radius:3px;background:linear-gradient(90deg,#0b2a6b,#14a0dc);transform-origin:left}
+.proc-icon{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#0b2a6b,#14a0dc);box-shadow:0 10px 24px -8px rgba(11,42,107,.5)}
+.proc-icon::before{content:"";position:absolute;inset:-7px;border:2px solid #14a0dc;border-radius:50%;opacity:0;animation:proc-ring 6s ease-out infinite;animation-delay:calc(var(--i)*1.5s + 1.8s)}
+.proc-card{flex:1;width:100%;margin-top:22px;padding:22px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;transition:translate .25s,box-shadow .25s,border-color .25s}
+.proc-card b{font:800 14px var(--display);color:#0b63c4}
+.proc-card h3{margin:6px 0 8px}
+.proc-card p{margin:0;color:var(--mut);font-size:15px}
+.proc-step:hover .proc-card{translate:0 -6px;border-color:#14a0dc;box-shadow:0 18px 34px -18px rgba(11,42,107,.4)}
+.proc-step:hover .proc-icon svg{animation:proc-wiggle .6s ease}
+/* scroll-in: icon pops, card rises, line draws to the next step */
+.proc.rv.armed>.proc-step{opacity:1;transform:none}
+.proc.rv.armed .proc-icon,.proc.rv.armed .proc-card{opacity:0}
+.proc.rv.armed .proc-step::after{scale:0 1}
+.proc.rv.in>.proc-step{transition:none}
+.proc.rv.in .proc-icon{animation:proc-pop .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.4s)}
+.proc.rv.in .proc-card{animation:proc-rise .6s ease backwards;animation-delay:calc(var(--i)*.4s + .15s)}
+.proc.rv.in .proc-step::after{animation:proc-line .35s ease-out both;animation-delay:calc(var(--i)*.4s + .2s)}
+@keyframes proc-pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+@keyframes proc-rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes proc-line{from{scale:0 1}to{scale:1 1}}
+@keyframes proc-ring{0%{opacity:.9;scale:.9}20%,100%{opacity:0;scale:1.3}}
+@keyframes proc-wiggle{30%{rotate:-14deg;scale:1.15}65%{rotate:10deg}}
+/* phones and tablets: vertical timeline */
+@media(max-width:900px){
+  .proc{grid-template-columns:1fr;gap:18px}
+  .proc-step{flex-direction:row;align-items:stretch;text-align:left;gap:16px}
+  .proc-icon{flex:none;width:56px;height:56px}
+  .proc-card{margin-top:0}
+  .proc-step:not(:last-child)::after{top:64px;bottom:-10px;left:27px;width:3px;height:auto;transform-origin:top;background:linear-gradient(#0b2a6b,#14a0dc)}
+  .proc.rv.armed .proc-step::after{scale:1 0}
+  .proc.rv.in .proc-step::after{animation-name:proc-line-y}
+}
+@keyframes proc-line-y{from{scale:1 0}to{scale:1 1}}
+.proc-head .lead{margin:0 auto}
