@@ -68,17 +68,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap sec">
-          <aside className="timeline wide" aria-labelledby="timeline-title">
-            <h2 id="timeline-title">What we build, and how fast</h2>
-            <p className="sub">Typical delivery time for each service.</p>
-            {services.map((s, i) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} style={{ "--i": i }}>
-                <span>{s.title}</span>
-                <b>{s.timeline.replace(/ \(.*\)/, "")}</b>
-              </Link>
-            ))}
-          </aside>
+      <section className="wrap sec offer" aria-labelledby="offer-title">
+        <h2 id="offer-title">What we build, and how fast</h2>
+        <p className="sub">Typical delivery time for each service.</p>
+        <div className="offer-grid">
+          {serviceCategories.map((cat) => (
+            <div className="offer-card" key={cat.id}>
+              <h3>{cat.title}</h3>
+              <ul>
+                {services
+                  .filter((s) => s.category === cat.id)
+                  .map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}`}>
+                        <span>{s.title.replace(/ \(.*\)/, "")}</span>
+                        <b>{s.timeline.replace(/ \(.*\)/, "")}</b>
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       <div className="marquee" aria-label="Tools and features we work with">

@@ -495,3 +495,22 @@ body:has(main.home) .band{background:linear-gradient(120deg,#0a5469,#0e1f2c)}
   body:has(main.home) .hero.has-video{margin-top:-73px;min-height:min(calc(56.25vw + 73px),calc(100svh - 38px),793px)}
   body:has(main.home) .hero.has-video .wrap{padding-top:105px}
 }
+
+/* Home: compact stats band */
+body:has(main.home) .proof div{padding:14px 24px}
+body:has(main.home) .proof div:first-child{padding-left:0}
+body:has(main.home) .proof b{font-size:clamp(26px,2.4vw,32px)}
+body:has(main.home) .proof div>span{font-size:14px;margin-top:0}
+
+/* Home: services grouped by category */
+.offer h2{margin-bottom:4px;font-size:30px}
+.offer .sub{color:var(--mut);margin-bottom:24px}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.offer-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:20px 20px 8px}
+.offer-card h3{font-size:19px;margin:0 0 10px}
+.offer-card ul{list-style:none;margin:0;padding:0}
+.offer-card li{border-top:1px solid var(--line)}
+.offer-card a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-weight:600;font-size:16px}
+.offer-card a b{color:var(--blue);background:var(--tint);border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.offer-card a:hover span{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:4px}
+@media(max-width:900px){.offer-grid{grid-template-columns:1fr}}
