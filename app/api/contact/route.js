@@ -36,7 +36,7 @@ export async function POST(request) {
     const saved = await addDocument("enquiries", { name, email, phone, type, message });
 
     await sendNotificationEmail({
-      subject: `[BizBein Enquiry] ${type} from ${name}`,
+      subject: `[BizTech Enquiry] ${type} from ${name}`,
       replyTo: email,
       html: `<h2>New Website Enquiry</h2>
         <p><strong>Name:</strong> ${name}</p>

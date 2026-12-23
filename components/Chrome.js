@@ -65,16 +65,13 @@ const moreLinks = [
   ["/blog", "Blogs"],
   ["/internships", "Internships"],
   ["/gallery", "Gallery"],
-  ["/life-at-bizbein", "Life at BizBein"],
+  ["/life-at-bizbein", "Life at BizTech"],
 ];
 
 function Logo({ size = 36 }) {
   return (
-    <Link href="/" className="logo" aria-label="BizBein Innovations home">
-      <Image src="/images/bizbein-logo.svg" alt="" width={size} height={size} priority />
-      <span>
-        BizBein <small>Innovations</small>
-      </span>
+    <Link href="/" className="logo" aria-label="BizTech IT Services home">
+      <Image src="/images/biztech-logo.png" alt="BizTech IT Services" width={211} height={46} priority />
     </Link>
   );
 }
@@ -333,10 +330,7 @@ export function Footer() {
         <div className="foot-main">
           <div>
             <Link href="/" className="logo">
-              <Image src="/images/bizbein-logo.svg" alt="" width={32} height={32} />
-              <span>
-                BizBein <small>Innovations</small>
-              </span>
+              <Image src="/images/biztech-logo-light.png" alt="BizTech IT Services" width={202} height={44} />
             </Link>
             <p>Websites &amp; digital marketing that grow your business.</p>
           </div>

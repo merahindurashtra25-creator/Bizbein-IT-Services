@@ -4,8 +4,8 @@ import { InView } from "../../components/Anim";
 import { lifeDay, lifeMoments, lifeValues } from "../../lib/more-data";
 
 export const metadata = {
-  title: "Life at BizBein",
-  description: "What it is like to work at BizBein Innovations in Zirakpur: culture, values and a typical day.",
+  title: "Life at BizTech",
+  description: "What it is like to work at BizTech IT Services in Zirakpur: culture, values and a typical day.",
 };
 
 export default function LifePage() {
@@ -13,7 +13,7 @@ export default function LifePage() {
     <main>
       <section className="phero">
         <div className="wrap">
-          <h1 className="h1">Life at BizBein</h1>
+          <h1 className="h1">Life at BizTech</h1>
           <p className="lead">
             A small team that learns together, ships real work and enjoys the day. Here is what that looks like.
           </p>
@@ -40,7 +40,7 @@ export default function LifePage() {
           <div className="float-img">
             <Image
               src="/images/hero-dev.jpg"
-              alt="A BizBein developer working at their desk"
+              alt="A BizTech developer working at their desk"
               width={640}
               height={480}
               className="avatar"

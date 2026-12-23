@@ -303,7 +303,7 @@ export default function Home() {
             <div className="expect-visual">
               <img
                 src="/images/projects/ai-analytics.jpg"
-                alt="BizBein web engineering and analytics studio"
+                alt="BizTech web engineering and analytics studio"
                 loading="lazy"
               />
               <div className="expect-visual-badge">

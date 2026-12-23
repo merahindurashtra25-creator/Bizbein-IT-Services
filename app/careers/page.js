@@ -7,7 +7,7 @@ import { careerRoles, hiringSteps, perks } from "../../lib/more-data";
 
 export const metadata = {
   title: "Careers",
-  description: "Open jobs at BizBein Innovations in Zirakpur, Punjab: developers, marketers and more.",
+  description: "Open jobs at BizTech IT Services in Zirakpur, Punjab: developers, marketers and more.",
 };
 
 export default function CareersPage() {
@@ -16,13 +16,13 @@ export default function CareersPage() {
       <section className="phero">
         <div className="wrap with-art">
           <div>
-          <h1 className="h1">Careers at BizBein</h1>
+          <h1 className="h1">Careers at BizTech</h1>
           <p className="lead">
             Join a small, friendly team in Zirakpur building websites and growing businesses online.
           </p>
           <div className="cta">
             <a className="btn" href="#openings">See open roles</a>
-            <Link className="btn ghost" href="/life-at-bizbein">Life at BizBein</Link>
+            <Link className="btn ghost" href="/life-at-bizbein">Life at BizTech</Link>
           </div>
           </div>
           <MascotWidget />

@@ -83,7 +83,7 @@ export default function ContactPage() {
             </li>
           </ul>
           <iframe
-            title="BizBein Innovations Zirakpur Location"
+            title="BizTech IT Services Zirakpur Location"
             src={company.mapEmbedUrl}
             className="map-frame"
             loading="lazy"

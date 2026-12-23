@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* BizBein redesign: structure inspired by agency-style sites (utility bar, mega-menu,
-   services index, results, process, FAQ, large footer). Palette keeps the BizBein navy + saffron. */
+/* BizTech redesign: structure inspired by agency-style sites (utility bar, mega-menu,
+   services index, results, process, FAQ, large footer). Palette keeps the BizTech navy + saffron. */
 :root{
   --background: 220 43% 99%;
   --foreground: 221 69% 14%;
@@ -624,3 +624,6 @@ main.home .post:hover .post-media img{transform:scale(1.06)}
 .faq-center{max-width:760px;margin:0 auto}
 .faq-head{text-align:center;margin-bottom:28px}
 .faq-head .lead{margin-left:auto;margin-right:auto}
+
+/* Full logo lockup: keep it still on hover */
+.logo img,.logo:hover img{transform:none;max-width:100%}

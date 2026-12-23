@@ -5,7 +5,7 @@ import { company } from "../lib/data";
 export default function WhatsAppButton() {
   const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || company.whatsapp;
   const href = `https://wa.me/${phone}?text=${encodeURIComponent(
-    "Hi BizBein team, I would like to know more about your website and digital marketing services."
+    "Hi BizTech team, I would like to know more about your website and digital marketing services."
   )}`;
 
   return (
@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       className="wa-fab"
-      aria-label="Chat with BizBein on WhatsApp"
+      aria-label="Chat with BizTech on WhatsApp"
       style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
     >
       <MessageCircle size={18} />

@@ -5,7 +5,7 @@ import { mous } from "../../lib/more-data";
 
 export const metadata = {
   title: "MoUs & Partnerships",
-  description: "Memorandums of understanding signed by BizBein Innovations with colleges, skill bodies and partners.",
+  description: "Memorandums of understanding signed by BizTech IT Services with colleges, skill bodies and partners.",
 };
 
 export default function MousPage() {
