@@ -1,3 +1,4 @@
+import { Network } from "../../components/Fx";
 import { InView } from "../../components/Anim";
 import { newsItems } from "../../lib/more-data";
 
@@ -15,6 +16,7 @@ export default function NewsPage() {
   return (
     <main>
       <section className="phero">
+        <Network />
         <div className="wrap">
           <h1 className="h1">News</h1>
           <p className="lead">Company updates, launches and partnerships from BizTech IT Services.</p>

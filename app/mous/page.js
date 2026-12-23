@@ -1,3 +1,4 @@
+import { Network } from "../../components/Fx";
 import Image from "next/image";
 import Link from "next/link";
 import { InView } from "../../components/Anim";
@@ -12,6 +13,7 @@ export default function MousPage() {
   return (
     <main>
       <section className="phero">
+        <Network />
         <div className="wrap">
           <h1 className="h1">MoUs &amp; partnerships</h1>
           <p className="lead">

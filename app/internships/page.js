@@ -1,3 +1,4 @@
+import { Network } from "../../components/Fx";
 import Link from "next/link";
 import { InView } from "../../components/Anim";
 import { company } from "../../lib/data";
@@ -12,6 +13,7 @@ export default function InternshipsPage() {
   return (
     <main>
       <section className="phero">
+        <Network />
         <div className="wrap">
           <h1 className="h1">Internships</h1>
           <p className="lead">

@@ -1,3 +1,4 @@
+import { Network } from "../../../components/Fx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gif from "../../../components/Gif";
@@ -31,6 +32,7 @@ export default function ServiceDetailPage({ params }) {
   return (
     <main>
       <section className="phero">
+        <Network />
         <div className="wrap">
           <p className="crumb">
             <Link href="/services">Services</Link> / {category?.title}

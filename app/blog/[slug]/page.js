@@ -1,3 +1,4 @@
+import { Network } from "../../../components/Fx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "../../../lib/data";
@@ -19,6 +20,7 @@ export default function BlogPostPage({ params }) {
   return (
     <main>
       <section className="phero">
+        <Network />
         <div className="wrap">
           <p className="crumb">
             <Link href="/blog">Blog</Link> / {post.category}

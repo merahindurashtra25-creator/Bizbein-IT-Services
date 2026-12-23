@@ -12,6 +12,8 @@ import Link from "next/link";
 import { CountUp, InView } from "../components/Anim";
 import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
+import { BuildShowcase, Network } from "../components/Fx";
+import QuickQuote from "../components/QuickQuote";
 import Gif from "../components/Gif";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
@@ -83,7 +85,11 @@ export default function Home() {
         <BgVideo name="home-developer" hd />
         <div className="wrap">
           <div className="hero-copy">
-            <h1>Websites &amp; digital marketing that grow your business.</h1>
+            <h1>
+              {"Websites & digital marketing that grow your business.".split(" ").map((w, i) => (
+                <span key={i}><span className="fx-word" style={{ "--i": i }}>{w}</span>{" "}</span>
+              ))}
+            </h1>
             <p className="lead">
               Single-page and multi-page websites for restaurants, hotels, real estate,
               e-commerce and schools, plus Instagram handling, SEO and digital marketing.
@@ -113,6 +119,10 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <BuildShowcase />
+
+      <QuickQuote />
 
       <section className="offer-band" aria-labelledby="offer-title">
         <TechBackdrop variant="light" />
@@ -390,6 +400,7 @@ export default function Home() {
       </section>
 
       <section className="band">
+        <Network />
         <div className="wrap">
           <div>
             <h2>Ready to get your business online?</h2>

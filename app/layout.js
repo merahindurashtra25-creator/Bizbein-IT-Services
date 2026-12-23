@@ -1,5 +1,7 @@
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
+import "./fx.css";
+import { Interactions } from "../components/Fx";
 import Analytics from "../components/Analytics";
 import { Footer, Header } from "../components/Chrome";
 import { ScrollProgressBar } from "../components/MotionPrimitives";
@@ -50,6 +52,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <ScrollProgressBar />
+        <Interactions />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

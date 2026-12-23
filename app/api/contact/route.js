@@ -4,6 +4,8 @@ import { sendNotificationEmail } from "../../../lib/email";
 import { checkRateLimit } from "../../../lib/rateLimit";
 import { verifyRecaptcha } from "../../../lib/recaptcha";
 
+const esc = (v) => v.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export async function POST(request) {
   const limit = checkRateLimit(request, { limit: 5, windowMs: 60_000 });
   if (!limit.allowed) {
@@ -21,9 +23,9 @@ export async function POST(request) {
     const type = String(body.type || "Business enquiry").trim();
     const message = String(body.message || "").trim();
 
-    if (!name || !email || !message) {
+    if (!name || (!email && !phone) || !message) {
       return NextResponse.json(
-        { error: "Name, email, and message are required." },
+        { error: "Name, message, and an email or phone number are required." },
         { status: 400 }
       );
     }
@@ -37,13 +39,13 @@ export async function POST(request) {
 
     await sendNotificationEmail({
       subject: `[BizTech Enquiry] ${type} from ${name}`,
-      replyTo: email,
+      replyTo: email || undefined,
       html: `<h2>New Website Enquiry</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
-        <p><strong>Type:</strong> ${type}</p>
-        <p><strong>Message:</strong><br/>${message.replace(/\n/g, "<br/>")}</p>`,
+        <p><strong>Name:</strong> ${esc(name)}</p>
+        <p><strong>Email:</strong> ${esc(email) || "Not provided"}</p>
+        <p><strong>Phone:</strong> ${esc(phone) || "Not provided"}</p>
+        <p><strong>Type:</strong> ${esc(type)}</p>
+        <p><strong>Message:</strong><br/>${esc(message).replace(/\n/g, "<br/>")}</p>`,
     }).catch(() => {});
 
     return NextResponse.json({ ok: true, id: saved.id }, { status: 201 });

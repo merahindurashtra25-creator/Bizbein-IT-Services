@@ -1,4 +1,5 @@
 "use client";
+import { Network } from "../../components/Fx";
 import { useEffect, useState } from "react";
 import MascotWidget from "../../components/MascotWidget";
 import RecaptchaBox from "../../components/RecaptchaBox";
@@ -50,6 +51,7 @@ export default function ContactPage() {
   return (
     <main>
       <section className="phero">
+        <Network />
         <div className="wrap with-art">
           <div>
             <h1 className="h1">Contact us</h1>

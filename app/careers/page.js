@@ -1,3 +1,4 @@
+import { Network } from "../../components/Fx";
 import Link from "next/link";
 import MascotWidget from "../../components/MascotWidget";
 import { ArrowRight } from "lucide-react";
@@ -14,6 +15,7 @@ export default function CareersPage() {
   return (
     <main className="careers">
       <section className="phero">
+        <Network />
         <div className="wrap with-art">
           <div>
           <h1 className="h1">Careers at BizTech</h1>

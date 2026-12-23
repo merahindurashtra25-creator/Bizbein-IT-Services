@@ -1,3 +1,4 @@
+import { Network } from "../../components/Fx";
 import Link from "next/link";
 import { blogPosts } from "../../lib/data";
 
@@ -10,6 +11,7 @@ export default function BlogPage() {
   return (
     <main>
       <section className="phero">
+        <Network />
         <div className="wrap">
           <h1 className="h1">Blog &amp; insights</h1>
           <p className="lead">
