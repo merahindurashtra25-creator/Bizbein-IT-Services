@@ -1,3 +1,4 @@
+import Gif from "../../components/Gif";
 import { company } from "../../lib/data";
 
 export const metadata = { title: "Privacy Policy" };
@@ -5,6 +6,7 @@ export const metadata = { title: "Privacy Policy" };
 export default function PrivacyPolicyPage() {
   return (
     <main className="wrap sec" style={{ maxWidth: 820 }}>
+      <Gif name="policy" size={72} />
       <h1 className="h1">Privacy Policy</h1>
       <p className="lead">Last updated: December 2026 · {company.name}</p>
       <div className="card">

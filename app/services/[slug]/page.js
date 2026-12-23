@@ -1,6 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Gif from "../../../components/Gif";
 import { serviceCategories, services } from "../../../lib/data";
+
+const serviceGifs = {
+  "single-page-websites": "desktop",
+  "multi-page-websites": "wordpress",
+  "ecommerce-websites": "api",
+  "instagram-handling": "heart",
+  "seo": "spider",
+  "digital-marketing": "globe",
+};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -25,6 +35,7 @@ export default function ServiceDetailPage({ params }) {
           <p className="crumb">
             <Link href="/services">Services</Link> / {category?.title}
           </p>
+          {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={72} />}
           <h1 className="h1">{service.title}</h1>
           <p className="lead">{service.summary}</p>
         </div>

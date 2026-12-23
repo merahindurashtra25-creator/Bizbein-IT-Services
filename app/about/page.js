@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Gif from "../../components/Gif";
 import BgVideo from "../../components/BgVideo";
 import { awards, company, team } from "../../lib/data";
 
@@ -26,7 +27,10 @@ export default function AboutPage() {
       <section className="wrap sec">
         <div className="two">
           <div>
-            <h2>Where we work</h2>
+            <div className="gif-head">
+              <Gif name="globe" />
+              <h2>Where we work</h2>
+            </div>
             <p className="lead">{company.address}</p>
             <ul className="tags" style={{ marginTop: 20 }}>
               {company.group.map((g) => (

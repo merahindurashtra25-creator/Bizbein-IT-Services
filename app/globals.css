@@ -611,3 +611,16 @@ main.home .post{border:1px solid var(--line);border-radius:16px;padding:0;overfl
 .post-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
 main.home .post:hover .post-media img{transform:scale(1.06)}
 .post-body{padding:18px 20px 22px}
+
+/* Animated icons */
+.gif{display:inline-flex;flex:none}
+.gif img{max-width:none}
+.facts.with-gifs li{grid-template-columns:56px 200px 1fr;align-items:center}
+.gif-head{display:flex;align-items:center;gap:14px}
+.phero .gif{margin-bottom:8px}
+@media(max-width:700px){.facts.with-gifs li{grid-template-columns:48px 1fr;gap:4px 14px}.facts.with-gifs .gif{grid-row:span 2}.facts.with-gifs .gif img{width:48px;height:48px}}
+
+/* Centred FAQ */
+.faq-center{max-width:760px;margin:0 auto}
+.faq-head{text-align:center;margin-bottom:28px}
+.faq-head .lead{margin-left:auto;margin-right:auto}

@@ -12,6 +12,7 @@ import Link from "next/link";
 import { CountUp, InView } from "../components/Anim";
 import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
+import Gif from "../components/Gif";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 
@@ -203,7 +204,10 @@ export default function Home() {
             return (
               <div className="svc-group" key={cat.id}>
                 <div className="svc-head">
-                  <h3>{cat.title}</h3>
+                  <div className="gif-head">
+                    {cat.id === "websites" && <Gif name="desktop" size={48} />}
+                    <h3>{cat.title}</h3>
+                  </div>
                   <p>{cat.blurb}</p>
                 </div>
                 <InView className={`svc-grid cols-${list.length === 3 ? 3 : 2}`}>
@@ -239,7 +243,10 @@ export default function Home() {
         <TechBackdrop variant="dark" />
         <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
           <div className="shead">
-            <h2>Websites with the features your industry actually uses.</h2>
+            <div className="gif-head">
+              <Gif name="api" size={72} />
+              <h2>Websites with the features your industry actually uses.</h2>
+            </div>
             <p className="lead">
               A restaurant needs a menu and bookings. A school needs admissions and notices.
               We build each site around those jobs.
@@ -305,20 +312,24 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <InView className="facts-wrap"><ul className="facts">
+          <InView className="facts-wrap"><ul className="facts with-gifs">
             <li>
+              <Gif name="policy" />
               <strong>Written plan first</strong>
               <span>Every project starts with a free call and a plan with timeline and pricing.</span>
             </li>
             <li>
+              <Gif name="wifi" />
               <strong>Built for phones</strong>
               <span>Mobile-first design with click-to-call, WhatsApp and enquiry forms.</span>
             </li>
             <li>
+              <Gif name="spider" />
               <strong>Found on Google</strong>
               <span>Page titles, meta tags, sitemap and schema markup come with multi-page sites.</span>
             </li>
             <li>
+              <Gif name="heart" />
               <strong>Support after launch</strong>
               <span>Go-live, training for your team and ongoing support.</span>
             </li>
@@ -328,8 +339,8 @@ export default function Home() {
       </section>
 
       <section className="wrap sec faq" style={{ paddingTop: 0 }}>
-        <div className="two">
-          <div>
+        <div className="faq-center">
+          <div className="faq-head">
             <h2>Questions we hear first</h2>
             <p className="lead">
               Something missing?{" "}
