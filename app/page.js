@@ -1,8 +1,53 @@
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  ChevronRight,
+  Code2,
+  Layers,
+  MessageSquare,
+  PenTool,
+  Rocket,
+} from "lucide-react";
 import Link from "next/link";
 import { CountUp, InView } from "../components/Anim";
 import BgVideo from "../components/BgVideo";
+import TechBackdrop from "../components/TechBackdrop";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
+import { serviceIcons } from "../lib/icons";
+
+const offerVisuals = {
+  websites: {
+    image: "/images/services/single-page-websites.jpg",
+    Icon: Code2,
+    accent: "#2563eb",
+    softBg: "#eff6ff",
+    pillBg: "#dbeafe",
+    pillText: "#1d4ed8",
+  },
+  industry: {
+    image: "/images/services/real-estate-websites.jpg",
+    Icon: Layers,
+    accent: "#7c3aed",
+    softBg: "#f5f3ff",
+    pillBg: "#ede9fe",
+    pillText: "#6d28d9",
+  },
+  marketing: {
+    image: "/images/services/digital-marketing.jpg",
+    Icon: BarChart3,
+    accent: "#0d9488",
+    softBg: "#f0fdfa",
+    pillBg: "#ccfbf1",
+    pillText: "#0f766e",
+  },
+};
+
+const stepIcons = [MessageSquare, PenTool, Code2, Rocket];
+const blogImages = [
+  "/images/projects/ecommerce.jpg",
+  "/images/projects/booking.jpg",
+  "/images/projects/ai-analytics.jpg",
+];
 
 const tools = [...new Set(services.flatMap((s) => s.stack))];
 const industries = services.filter((s) => s.category === "industry");
@@ -68,27 +113,65 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap sec offer" aria-labelledby="offer-title">
-        <h2 id="offer-title">What we build, and how fast</h2>
-        <p className="sub">Typical delivery time for each service.</p>
-        <div className="offer-grid">
-          {serviceCategories.map((cat) => (
-            <div className="offer-card" key={cat.id}>
-              <h3>{cat.title}</h3>
-              <ul>
-                {services
-                  .filter((s) => s.category === cat.id)
-                  .map((s) => (
-                    <li key={s.slug}>
-                      <Link href={`/services/${s.slug}`}>
-                        <span>{s.title.replace(/ \(.*\)/, "")}</span>
-                        <b>{s.timeline.replace(/ \(.*\)/, "")}</b>
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
+      <section className="offer-band" aria-labelledby="offer-title">
+        <TechBackdrop variant="light" />
+        <div className="wrap sec offer">
+          <div className="offer-intro">
+            <span className="eyebrow">Transparent timelines</span>
+            <h2 id="offer-title">What we build, and how fast</h2>
+            <p className="sub">Typical delivery time for each service, with a clear plan before we start.</p>
+          </div>
+          <div className="offer-grid">
+            {serviceCategories.map((cat) => {
+              const vis = offerVisuals[cat.id] || offerVisuals.websites;
+              const CatIcon = vis.Icon;
+              return (
+                <div
+                  className="offer-card"
+                  key={cat.id}
+                  style={{
+                    "--offer-accent": vis.accent,
+                    "--offer-soft": vis.softBg,
+                    "--offer-pill-bg": vis.pillBg,
+                    "--offer-pill-text": vis.pillText,
+                  }}
+                >
+                  <div className="offer-media">
+                    <img src={vis.image} alt={cat.title} loading="lazy" />
+                    <div className="offer-media-scrim" />
+                    <span className="offer-icon-badge">
+                      <CatIcon size={20} aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="offer-body">
+                    <h3>{cat.title}</h3>
+                    <p className="offer-blurb">{cat.blurb}</p>
+                    <ul>
+                      {services
+                        .filter((s) => s.category === cat.id)
+                        .map((s) => {
+                          const SvcIcon = serviceIcons[s.slug] || CatIcon;
+                          return (
+                            <li key={s.slug}>
+                              <Link href={`/services/${s.slug}`}>
+                                <span className="offer-row-left">
+                                  <SvcIcon size={16} aria-hidden="true" />
+                                  <span>{s.title.replace(/ \(.*\)/, "")}</span>
+                                </span>
+                                <span className="offer-row-right">
+                                  <b>{s.timeline.replace(/ \(.*\)/, "")}</b>
+                                  <ChevronRight size={14} aria-hidden="true" />
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -104,41 +187,57 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="wrap sec" id="services">
-        <div className="shead">
-          <h2>One team for your website and the marketing that fills it with visitors.</h2>
-          <p className="lead">
-            Pick a website, add an industry-specific build, or hand us your Instagram, SEO
-            and ads. Each service page lists what is included.
-          </p>
-        </div>
-        {serviceCategories.map((cat) => {
-          const list = services.filter((s) => s.category === cat.id);
-          return (
-            <div className="svc-group" key={cat.id}>
-              <div className="svc-head">
-                <h3>{cat.title}</h3>
-                <p>{cat.blurb}</p>
+      <section className="svc-section" id="services">
+        <TechBackdrop variant="light" />
+        <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
+          <div className="shead">
+            <h2>One team for your website and the marketing that fills it with visitors.</h2>
+            <p className="lead">
+              Pick a website, add an industry-specific build, or hand us your Instagram, SEO
+              and ads. Each service page lists what is included.
+            </p>
+          </div>
+          {serviceCategories.map((cat) => {
+            const list = services.filter((s) => s.category === cat.id);
+            const vis = offerVisuals[cat.id] || offerVisuals.websites;
+            return (
+              <div className="svc-group" key={cat.id}>
+                <div className="svc-head">
+                  <h3>{cat.title}</h3>
+                  <p>{cat.blurb}</p>
+                </div>
+                <InView className={`svc-grid cols-${list.length === 3 ? 3 : 2}`}>
+                  {list.map((s) => {
+                    const SvcIcon = serviceIcons[s.slug] || vis.Icon;
+                    return (
+                      <Link key={s.slug} href={`/services/${s.slug}`} className="svc-card">
+                        <div className="svc-thumb">
+                          <img src={`/images/services/${s.slug}.jpg`} alt={s.title} loading="lazy" />
+                          <span className="svc-thumb-badge" style={{ color: vis.accent }}>
+                            <SvcIcon size={18} aria-hidden="true" />
+                          </span>
+                        </div>
+                        <div className="svc-card-body">
+                          <h4>{s.title}</h4>
+                          <p>{s.summary}</p>
+                          <div className="svc-card-foot">
+                            <span className="time">{s.timeline.replace(/ \(.*\)/, "")}</span>
+                            <ArrowRight size={18} aria-hidden="true" />
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </InView>
               </div>
-              <InView className={`svc-grid cols-${list.length === 3 ? 3 : 2}`}>
-                {list.map((s) => (
-                  <Link key={s.slug} href={`/services/${s.slug}`} className="svc-card">
-                    <h4>{s.title}</h4>
-                    <p>{s.summary}</p>
-                    <div>
-                      <span className="time">{s.timeline.replace(/ \(.*\)/, "")}</span>
-                      <ArrowRight size={18} aria-hidden="true" />
-                    </div>
-                  </Link>
-                ))}
-              </InView>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </section>
 
-      <section className="dark sec">
-        <div className="wrap">
+      <section className="dark sec" style={{ position: "relative", overflow: "hidden" }}>
+        <TechBackdrop variant="dark" />
+        <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
           <div className="shead">
             <h2>Websites with the features your industry actually uses.</h2>
             <p className="lead">
@@ -148,12 +247,17 @@ export default function Home() {
           </div>
           <InView className="ind-list">
             {industries.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`}>
-                <div>
-                  {s.title.replace(" Websites", "")}
-                  <span>{s.stack.slice(0, 2).join(", ")}</span>
+              <Link key={s.slug} href={`/services/${s.slug}`} className="ind-card">
+                <div className="ind-card-media">
+                  <img src={`/images/services/${s.slug}.jpg`} alt={s.title} loading="lazy" />
                 </div>
-                <ArrowRight size={18} aria-hidden="true" />
+                <div className="ind-card-body">
+                  <div>
+                    <strong>{s.title.replace(" Websites", "")}</strong>
+                    <span>{s.stack.slice(0, 2).join(" • ")}</span>
+                  </div>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </div>
               </Link>
             ))}
           </InView>
@@ -166,13 +270,21 @@ export default function Home() {
           <p className="lead">Four steps, with updates along the way.</p>
         </div>
         <InView className="steps">
-          {processSteps.map(([num, title, desc]) => (
-            <div className="step" key={num}>
-              <b>Step {Number(num)}</b>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </div>
-          ))}
+          {processSteps.map(([num, title, desc], idx) => {
+            const StepIcon = stepIcons[idx] || Code2;
+            return (
+              <div className="step" key={num}>
+                <div className="step-top">
+                  <b>Step {Number(num)}</b>
+                  <span className="step-icon">
+                    <StepIcon size={18} aria-hidden="true" />
+                  </span>
+                </div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            );
+          })}
         </InView>
       </section>
 
@@ -181,6 +293,17 @@ export default function Home() {
           <div>
             <h2>What you can expect from us</h2>
             <p className="lead">Clear plans, plain language and a team you can call.</p>
+            <div className="expect-visual">
+              <img
+                src="/images/projects/ai-analytics.jpg"
+                alt="BizBein web engineering and analytics studio"
+                loading="lazy"
+              />
+              <div className="expect-visual-badge">
+                <b>Built in Zirakpur</b>
+                <span>Serving businesses across India</span>
+              </div>
+            </div>
           </div>
           <InView className="facts-wrap"><ul className="facts">
             <li>
@@ -234,13 +357,22 @@ export default function Home() {
           </Link>
         </div>
         <InView className="posts">
-          {blogPosts.map((post) => (
+          {blogPosts.map((post, i) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="post">
-              <small>
-                {post.category}, {post.readTime}
-              </small>
-              <h3>{post.title}</h3>
-              <p>{post.excerpt}</p>
+              <div className="post-media">
+                <img
+                  src={blogImages[i % blogImages.length]}
+                  alt={post.title}
+                  loading="lazy"
+                />
+              </div>
+              <div className="post-body">
+                <small>
+                  {post.category}, {post.readTime}
+                </small>
+                <h3>{post.title}</h3>
+                <p>{post.excerpt}</p>
+              </div>
             </Link>
           ))}
         </InView>

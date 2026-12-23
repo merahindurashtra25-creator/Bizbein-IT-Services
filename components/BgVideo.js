@@ -16,7 +16,7 @@ export default function BgVideo({ name, hd = false }) {
     return () => query.removeEventListener("change", sync);
   }, []);
   return (
-    <video ref={ref} className="bgvid" muted loop playsInline preload="metadata"
+    <video ref={ref} className="bgvid" muted loop playsInline preload="auto"
       poster={`/videos/${name}${hd ? "-hd" : ""}.jpg`} aria-hidden="true" tabIndex={-1}>
       {hd ? (
         <>
