@@ -358,11 +358,39 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
 export const ServiceCarousel = ({ services }: { services: Service[] }) => {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const [api, setApi] = React.useState<CarouselApi>();
+  const [paused, setPaused] = React.useState(false);
+
+  // Move to the next card every 3s. Pauses on hover or keyboard focus, and
+  // stays still for visitors who prefer reduced motion.
+  React.useEffect(() => {
+    if (!api || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: number;
+    const restart = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        api.scrollNext();
+        restart();
+      }, 3000);
+    };
+    restart();
+    api.on("select", restart); // a manual swipe or click restarts the 3s wait
+    return () => {
+      window.clearTimeout(timer);
+      api.off("select", restart);
+    };
+  }, [api, paused]);
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4">
       <Carousel
         ref={ref}
+        setApi={setApi}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
+        onBlur={() => setPaused(false)}
         opts={{
           align: "start",
           loop: true,

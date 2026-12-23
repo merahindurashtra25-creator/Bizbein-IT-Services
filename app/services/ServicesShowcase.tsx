@@ -99,7 +99,7 @@ export default function ServicesShowcase() {
 
   return (
     <main className="w-full bg-background text-foreground">
-      <section className="mx-auto flex w-full max-w-6xl flex-col px-6 pt-16 pb-10">
+      <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-10 text-center">
         <h1 className="text-5xl font-bold tracking-tighter sm:text-6xl">
           Services.
         </h1>
@@ -109,7 +109,7 @@ export default function ServicesShowcase() {
           with timeline and pricing.
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
           <button
             type="button"
             onClick={() => setActiveCategory("all")}
@@ -140,7 +140,7 @@ export default function ServicesShowcase() {
         </div>
 
         {currentCategory && (
-          <p className="mt-4 text-sm text-muted-foreground">
+          <p className="mt-4 text-sm text-muted-foreground mx-auto">
             {currentCategory.blurb}
           </p>
         )}
