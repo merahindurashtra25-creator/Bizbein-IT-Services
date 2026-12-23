@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <main>
       <section className="hero has-video">
-        <BgVideo name="home-robot" />
+        <BgVideo name="home-developer" />
         <div className="wrap">
           <div className="hero-copy">
             <h1>Websites &amp; digital marketing that grow your business.</h1>

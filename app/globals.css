@@ -373,7 +373,7 @@ a.ico:hover{color:var(--saffron)}
 .hero.has-video{background:#dfe5ea;color:var(--ink);padding:0;min-height:min(56.25vw,860px);display:flex;align-items:center}
 .hero.has-video:before{display:none}
 .hero.has-video .bgvid{object-position:right center}
-.hero.has-video:after{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;animation:none;pointer-events:none;background:linear-gradient(90deg,rgba(251,252,254,.86) 0,rgba(251,252,254,.68) 34%,rgba(251,252,254,0) 54%)}
+.hero.has-video:after{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;animation:none;pointer-events:none;background:linear-gradient(90deg,rgba(251,252,254,.94) 0,rgba(251,252,254,.86) 36%,rgba(251,252,254,0) 60%)}
 .hero.has-video .wrap{display:block;width:100%;z-index:1;padding-top:64px;padding-bottom:64px}
 .hero-copy{max-width:540px}
 .hero.has-video .lead{color:var(--mut)}
