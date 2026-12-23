@@ -112,27 +112,29 @@ export default function Home() {
             and ads. Each service page lists what is included.
           </p>
         </div>
-        {serviceCategories.map((cat) => (
-          <div className="index-group" key={cat.id}>
-            <div>
-              <h3>{cat.title}</h3>
-              <p>{cat.blurb}</p>
-            </div>
-            <InView>
-              {services
-                .filter((s) => s.category === cat.id)
-                .map((s) => (
-                  <Link key={s.slug} href={`/services/${s.slug}`} className="index-row">
+        {serviceCategories.map((cat) => {
+          const list = services.filter((s) => s.category === cat.id);
+          return (
+            <div className="svc-group" key={cat.id}>
+              <div className="svc-head">
+                <h3>{cat.title}</h3>
+                <p>{cat.blurb}</p>
+              </div>
+              <InView className={`svc-grid cols-${list.length === 3 ? 3 : 2}`}>
+                {list.map((s) => (
+                  <Link key={s.slug} href={`/services/${s.slug}`} className="svc-card">
+                    <h4>{s.title}</h4>
+                    <p>{s.summary}</p>
                     <div>
-                      <h4>{s.title}</h4>
-                      <p>{s.summary}</p>
+                      <span className="time">{s.timeline.replace(/ \(.*\)/, "")}</span>
+                      <ArrowRight size={18} aria-hidden="true" />
                     </div>
-                    <span className="time">{s.timeline.replace(/ \(.*\)/, "")}</span>
                   </Link>
                 ))}
-            </InView>
-          </div>
-        ))}
+              </InView>
+            </div>
+          );
+        })}
       </section>
 
       <section className="dark sec">
