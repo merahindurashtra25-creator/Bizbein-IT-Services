@@ -327,20 +327,13 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <div className="foot-main">
-          <div>
+        <div className="nf">
+          <div className="nf-brand">
             <Link href="/" className="logo">
-              <Image src="/images/biztech-logo-light.png" alt="BizTech IT Services" width={202} height={44} />
+              <Image src="/images/biztech-logo-light.png" alt="BizTech IT Services" width={230} height={50} />
             </Link>
             <p>Websites &amp; digital marketing that grow your business.</p>
-          </div>
-          <nav aria-label="Footer">
-            <Link href="/">Home</Link>
-            <Link href="/about">About</Link>
-            <Link href="/services">Services</Link>
-            <Link href="/contact">Contact</Link>
-          </nav>
-          <div className="foot-social">
+            <div className="foot-social">
             <a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                 <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z" />
@@ -352,6 +345,35 @@ export function Footer() {
             <a href={`mailto:${company.email}`} aria-label="Email">
               <Mail size={18} aria-hidden="true" />
             </a>
+          </div>
+          </div>
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            <ul className="nf-services">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`}>{s.title.replace(/ \(.*\)/, "")}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <ul>
+              {[...links, ...moreLinks, ["/contact", "Contact"]].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h3>Get in touch</h3>
+            <ul>
+              <li><MapPin size={16} aria-hidden="true" /><span>{company.address}</span></li>
+              <li><Phone size={16} aria-hidden="true" /><a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>{company.phone}</a></li>
+              <li><Mail size={16} aria-hidden="true" /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+            </ul>
           </div>
         </div>
         <div className="foot-bottom">
