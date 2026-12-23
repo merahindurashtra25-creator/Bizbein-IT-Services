@@ -1,7 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { motion, useScroll, useTransform, useReducedMotion, useMotionValueEvent } from "framer-motion";
 
 const CARDS = ".offer-card,.svc-card,.ind-card,.post,.proc-card";
 
@@ -66,54 +65,22 @@ const STAGES = [
   ["Get enquiries", "Visitors call, message or book."],
 ];
 
-/* Scroll-driven illustration: the section pins while the website assembles. */
+/* The GIF carries the heading and steps as artwork, so the same text is repeated for screen readers and search. */
 export function BuildShowcase() {
-  const ref = useRef(null);
-  const still = useReducedMotion();
-  const [stage, setStage] = useState(0);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  useMotionValueEvent(p, "change", (v) => setStage(Math.min(3, Math.floor(v * 4))));
-  const s = still ? 3 : stage;
-  const paint = useTransform(p, [.2, .42], [0, 1]);
-  const line = useTransform(p, [.48, .72], [0, 1]);
-  const blocks = [[40, 70, 250, 130], [305, 70, 215, 130], [40, 215, 150, 105], [205, 215, 150, 105], [370, 215, 150, 105]];
-  const fills = ["#0b6b85", "#4fc3dc", "#d7eaf0", "#c4e3ec", "#e6eff2"];
   return (
-    <section ref={ref} className={`fx-build ${still ? "still" : ""}`} aria-label="How your website grows your business">
-      <div className="fx-pin">
-        <div className="wrap fx-cols">
-          <div>
-            <h2>From a sketch to your next customer</h2>
-            <ol>
-              {STAGES.map(([t, d], i) => (
-                <li key={t} className={i === s ? "on" : i < s ? "done" : ""}><h3>{t}</h3><p>{d}</p></li>
-              ))}
-            </ol>
-          </div>
-          <svg viewBox="0 0 560 420" aria-hidden="true">
-            <rect x="12" y="12" width="536" height="396" rx="18" fill="#fff" />
-            {[36, 56, 76].map((x, i) => <circle key={x} cx={x} cy="40" r="6" fill={["#f26d6d", "#f59a23", "#35b37e"][i]} />)}
-            <rect x="110" y="30" width="340" height="20" rx="10" fill="#eef2f9" />
-            {blocks.map(([x, y, w, h], i) => (
-              <motion.g key={i} initial={still ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * .12 }}>
-                <rect x={x} y={y} width={w} height={h} rx="10" fill="none" stroke="#9aabd0" strokeDasharray="6 5" />
-                <motion.rect x={x} y={y} width={w} height={h} rx="10" fill={fills[i]} style={{ opacity: still ? 1 : paint }} />
-              </motion.g>
-            ))}
-            <path d="M58 105h170M58 130h130" stroke="#fff" strokeWidth="11" strokeLinecap="round" />
-            <rect x="58" y="158" width="90" height="24" rx="12" fill="#4fc3dc" />
-            <path d="M40 388H520" stroke="#d6deed" />
-            <motion.path d="M40 385C110 380 140 355 200 362S300 330 350 340 450 295 520 270" fill="none" stroke="#0b6b85" strokeWidth="6" strokeLinecap="round" style={{ pathLength: still ? 1 : line }} />
-            {["New call", "New booking", "New message"].map((t, i) => (
-              <motion.g key={t} initial={false} animate={{ opacity: s === 3 ? 1 : 0, x: s === 3 ? 0 : 60 }} transition={{ delay: i * .18, type: "spring" }}>
-                <rect x="370" y={92 + i * 58} width="166" height="44" rx="22" fill="#0e1f2c" />
-                <circle cx="393" cy={114 + i * 58} r="8" fill="#35b37e" />
-                <text x="410" y={119 + i * 58} fill="#fff" fontSize="15" fontWeight="600">{t}</text>
-              </motion.g>
-            ))}
-          </svg>
-        </div>
+    <section className="fx-build" aria-label="How your website grows your business">
+      <div className="sr-only">
+        <h2>From a sketch to your next customer</h2>
+        <ol>
+          {STAGES.map(([t, d]) => (
+            <li key={t}><h3>{t}</h3><p>{d}</p></li>
+          ))}
+        </ol>
       </div>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcSet="/gifs/sketch-to-customer.png" />
+        <img src="/gifs/sketch-to-customer.gif" alt="" width="380" height="508" loading="lazy" />
+      </picture>
     </section>
   );
 }
