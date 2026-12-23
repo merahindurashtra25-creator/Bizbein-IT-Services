@@ -466,3 +466,32 @@ a.ico:hover{color:var(--saffron)}
 .proof div>span{display:block;font-size:19px;font-weight:600;margin-top:4px}
 
 body,button,input,select,textarea{font-family:var(--body)}
+
+/* Home page only: colours picked from the hero video (ice grey, graphite, teal, cyan). */
+body:has(main.home){
+  --ink:#10212e;--mut:#425866;--paper:#f5f9fa;--tint:#e6eff2;--line:#cfdee4;
+  --navy:#0e1f2c;--navy2:#173246;--blue:#0b6b85;--blue-d:#0a5469;
+  --saffron:#0b6b85;--saffron-d:#084f63;--saffron-ink:#0b6b85;
+}
+body:has(main.home) .btn:not(.ghost,.ghost-dark,.white){color:#fff}
+body:has(main.home) .btn.white:hover{color:#fff}
+body:has(main.home) .hero.has-video:after{background:linear-gradient(90deg,rgba(245,249,250,.94) 0,rgba(245,249,250,.86) 36%,rgba(245,249,250,0) 60%)}
+body:has(main.home) .hero .cta .btn:first-child{animation-name:pulse-cyan}
+@keyframes pulse-cyan{0%{box-shadow:0 0 0 0 rgba(47,198,232,.6)}100%{box-shadow:0 0 0 14px rgba(47,198,232,0)}}
+body:has(main.home) .foot .logo small,body:has(main.home) .dark a:hover{color:#5fd4ef}
+body:has(main.home) .band{background:linear-gradient(120deg,#0a5469,#0e1f2c)}
+
+/* Home hero: less empty space under the menu bar; fits the first screen. */
+@media(min-width:901px){
+  .hero.has-video{align-items:flex-start;min-height:min(56.25vw,calc(100svh - 110px),720px)}
+  .hero.has-video .wrap{padding-top:32px;padding-bottom:40px}
+  .hero.has-video .bgvid{object-position:right 30%}
+}
+
+/* Home only: see-through menu bar over the hero video; solid again after scrolling. */
+@media(min-width:981px){
+  body:has(main.home) .hdr:not(.scrolled){background:transparent;border-bottom-color:transparent}
+  body:has(main.home) .hdr{transition:background .2s,box-shadow .2s}
+  body:has(main.home) .hero.has-video{margin-top:-73px;min-height:min(calc(56.25vw + 73px),calc(100svh - 38px),793px)}
+  body:has(main.home) .hero.has-video .wrap{padding-top:105px}
+}

@@ -32,7 +32,7 @@ const faqs = [
 
 export default function Home() {
   return (
-    <main>
+    <main className="home">
       <section className="hero has-video">
         <BgVideo name="home-developer" />
         <div className="wrap">
