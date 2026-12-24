@@ -694,3 +694,10 @@ main.home .post:hover .post-media img{transform:scale(1.06)}
   body:has(main.home) .hdr:not(.scrolled) .logo img{content:url(/images/biztech-logo-light.png)}
   body:has(main.home) .hdr:not(.scrolled) :is(.navlink,.caret){color:#fff}
 }
+
+/* See-through menu bar on every page: frosted glass keeps the links readable. */
+.hdr{background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom-color:rgba(10,23,51,.08)}
+/* Home, top of page (desktop): fully clear over the video, with no blur. */
+@media(min-width:981px){
+  body:has(main.home) .hdr:not(.scrolled){-webkit-backdrop-filter:none;backdrop-filter:none}
+}
