@@ -45,8 +45,8 @@ void main(){
   vec3 c = vec3(texture2D(uMap, uv + o).r, texture2D(uMap, uv).g, texture2D(uMap, uv - o).b);
   float sweep = smoothstep(0.12, 0.0, abs(vUv.x + vUv.y * 0.4 - fract(uTime * 0.35) * 2.2));
   c += sweep * uHover * 0.25;
-  c = mix(vec3(0.02, 0.05, 0.08), c, 0.15 + 0.85 * max(vFront * vFront, uHover));
-  c = mix(c, vec3(0.37, 0.83, 0.94), smoothstep(-0.018, -0.006, d) * (0.25 + 0.75 * uHover));
+  c = mix(vec3(0.21, 0.23, 0.33), c, 0.15 + 0.85 * max(vFront * vFront, uHover));
+  c = mix(c, vec3(0.94, 0.73, 0.16), smoothstep(-0.018, -0.006, d) * (0.25 + 0.75 * uHover));
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -117,7 +117,7 @@ export default function WorkHelix() {
           gl_FragColor = vec4(vColor, a);
         }`,
     });
-    const tints = ["#ffffff", "#b7bcd7", "#c0c4db", "#ff9ed2", "#ffe4a0"].map((c) => new THREE.Color(c));
+    const tints = ["#ffffff", "#b7bcd7", "#c0c4db", "#f0b929", "#ffe4a0"].map((c) => new THREE.Color(c));
     const makeStars = (count, place) => {
       const pos = [], col = [], size = [];
       for (let i = 0; i < count; i++) {
