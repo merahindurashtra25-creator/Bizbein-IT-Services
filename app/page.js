@@ -13,7 +13,6 @@ import { CountUp, InView } from "../components/Anim";
 import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
 import { BuildShowcase, Network } from "../components/Fx";
-import QuickQuote from "../components/QuickQuote";
 import RevealWords from "../components/RevealWords";
 import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
@@ -124,7 +123,6 @@ export default function Home() {
 
       <BuildShowcase />
 
-      <QuickQuote />
 
       <section className="offer-band" aria-labelledby="offer-title">
         <TechBackdrop variant="light" />

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import QuickQuote from "./QuickQuote";
 
 const CARDS = ".offer-card,.svc-card,.ind-card,.post,.proc-card";
 
@@ -76,12 +77,8 @@ export function BuildShowcase() {
               <li key={t}><h3>{t}</h3><p>{d}</p></li>
             ))}
           </ol>
-          <a className="fx-build-cta" href="/contact">Get a quote</a>
         </div>
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcSet="/gifs/sketch-browser.png" />
-          <img src="/gifs/sketch-browser.gif" alt="" width="192" height="295" loading="lazy" />
-        </picture>
+        <QuickQuote />
       </div>
     </section>
   );

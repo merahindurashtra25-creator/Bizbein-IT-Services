@@ -41,20 +41,10 @@ export default function QuickQuote() {
   }
 
   return (
-    <section className="wrap sec qq-center" aria-labelledby="quote-title">
-      <div>
-        <Reveal direction="up">
-          <h2 id="quote-title">Get a free quote</h2>
-          <p className="lead">Leave your number and pick a service. We will call you to understand what you need.</p>
-        </Reveal>
-        <ol className="qq-steps">
-          {["Send your number", "We call within one working day", "Tell us what you need"].map((t, i) => (
-            <li key={t}><Reveal direction="up" delay={0.2 + i * 0.18}><span>{i + 1}</span>{t}</Reveal></li>
-          ))}
-        </ol>
-      </div>
-      <Reveal direction="up" delay={0.15}>
+    <Reveal delay={0.15}>
       <form className="card form qq-form" onSubmit={onSubmit}>
+          <h2 id="quote-title">Get a free quote</h2>
+          <p className="qq-intro">We will call you within one working day.</p>
         <label className="f">Full name<input required autoComplete="name" {...field("name")} /></label>
         <label className="f">Phone number<input required type="tel" autoComplete="tel" {...field("phone")} /></label>
         <label className="f">
@@ -70,7 +60,6 @@ export default function QuickQuote() {
         </button>
         {status.text && <p role="status" className={status.type === "err" ? "msg-err" : "msg-ok"}>{status.text}</p>}
       </form>
-      </Reveal>
-    </section>
+    </Reveal>
   );
 }
