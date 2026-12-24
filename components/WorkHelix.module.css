@@ -1,8 +1,6 @@
 .section { height: 520vh; background: #363a53; color: #fff; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-  background:
-    radial-gradient(ellipse 35% 30% at 72% 18%, #f0b92926, transparent),
-    radial-gradient(ellipse at 50% 55%, #424766 0%, #363a53 55%, #2b2e43 100%); }
+  background: #363a53; }
 .canvas { position: absolute; inset: 0; touch-action: pan-y; user-select: none; cursor: grab; }
 .title { position: absolute; z-index: 1; top: 100px; left: 6vw; margin: 0; color: #fff; }
 .foot { position: absolute; z-index: 1; left: 6vw; right: 6vw; bottom: 80px; display: flex;

@@ -94,61 +94,6 @@ export default function WorkHelix() {
       return mesh;
     });
 
-    const starMat = new THREE.ShaderMaterial({
-      uniforms: { uTime: time, uPx: { value: renderer.getPixelRatio() } },
-      vertexColors: true,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      vertexShader: `
-        attribute float size;
-        uniform float uTime, uPx;
-        varying vec3 vColor;
-        void main(){
-          vColor = color * (0.75 + 0.25 * sin(uTime * 2.0 + position.x * 7.0 + position.y * 13.0));
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = size * uPx * (14.0 / -mv.z);
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: `
-        varying vec3 vColor;
-        void main(){
-          float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
-          gl_FragColor = vec4(vColor, a);
-        }`,
-    });
-    const tints = ["#ffffff", "#b7bcd7", "#c0c4db", "#f0b929", "#ffe4a0"].map((c) => new THREE.Color(c));
-    const makeStars = (count, place) => {
-      const pos = [], col = [], size = [];
-      for (let i = 0; i < count; i++) {
-        const [x, y, z, c, sz] = place(i);
-        pos.push(x, y, z);
-        col.push(c.r, c.g, c.b);
-        size.push(sz);
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      g.setAttribute("size", new THREE.Float32BufferAttribute(size, 1));
-      const points = new THREE.Points(g, starMat);
-      scene.add(points);
-      return points;
-    };
-    const rnd = (n) => (Math.random() - 0.5) * n;
-    const sky = makeStars(1500, () => [rnd(46), rnd(30), rnd(30) - 6, tints[(Math.random() * 5) | 0], 1 + Math.random() ** 4 * 6]);
-    // four spiral arms, warm in the core and violet-blue at the rim
-    const warm = new THREE.Color("#ffe4a0"), pink = new THREE.Color("#a8aece"), blue = new THREE.Color("#838bb9");
-    const galaxy = makeStars(9000, (i) => {
-      const d = Math.random() ** 1.6 * 15;
-      const a = ((i % 4) / 4) * Math.PI * 2 + d * 0.42;
-      const spread = () => rnd(1) ** 3 * (3 + d * 0.9);
-      const c = d < 6 ? warm.clone().lerp(pink, d / 6) : pink.clone().lerp(blue, (d - 6) / 9);
-      return [Math.cos(a) * d + spread(), spread() * 0.35, Math.sin(a) * d + spread(), c, 2 + Math.random() * 3.5];
-    });
-    galaxy.position.set(0, -1, -9);
-    galaxy.rotation.order = "XYZ";
-    galaxy.rotation.x = 0.72;
-
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = el;
       renderer.setSize(w, h);
@@ -212,8 +157,6 @@ export default function WorkHelix() {
       camera.position.x += (mx * 1.2 - camera.position.x) * 0.05;
       camera.position.y += (-my * 0.8 - camera.position.y) * 0.05;
       camera.lookAt(0, 0, 0);
-      galaxy.rotation.y = ms / 30000 + current * 0.22;
-      sky.rotation.y = Math.sin(ms / 50000) * 0.1 + current * 0.03;
       renderer.render(scene, camera);
       setActive(Math.max(0, Math.round(current)));
       raf = requestAnimationFrame(frame);
@@ -235,7 +178,7 @@ export default function WorkHelix() {
       el.removeEventListener("pointercancel", cancel);
       el.removeEventListener("pointerleave", cancel);
       cards.forEach((m) => { m.material.uniforms.uMap.value.dispose(); m.material.dispose(); });
-      geo.dispose(); sky.geometry.dispose(); galaxy.geometry.dispose(); starMat.dispose();
+      geo.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
