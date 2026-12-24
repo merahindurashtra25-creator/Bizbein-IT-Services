@@ -7,7 +7,7 @@ import { awards, company, team } from "../../lib/data";
 export const metadata = {
   title: "About Us",
   description:
-    "Meet the BizTech IT Services team: web developers and digital marketers in Zirakpur, Punjab.",
+    "Meet the BizBein Technologies team: web developers and digital marketers in Zirakpur, Punjab.",
 };
 
 export default function AboutPage() {
@@ -16,7 +16,7 @@ export default function AboutPage() {
       <section className="phero has-video">
         <BgVideo name="about-network" />
         <div className="wrap">
-          <h1 className="h1">About BizTech IT Services</h1>
+          <h1 className="h1">About BizBein Technologies</h1>
           <p className="lead">
             {company.name} is headquartered in {company.city} and builds websites and runs
             digital marketing for businesses across India.

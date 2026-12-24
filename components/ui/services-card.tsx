@@ -250,7 +250,7 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
     <motion.div
       variants={cardVariants}
       className={cn(
-        "group relative flex h-[480px] w-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[0_14px_40px_-12px_rgba(11,26,59,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_50px_-12px_rgba(11,26,59,0.24)]",
+        "group relative flex h-[480px] w-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[0_14px_40px_-12px_rgba(24,27,46,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_50px_-12px_rgba(24,27,46,0.24)]",
         service.accentSurface,
       )}
     >
@@ -300,16 +300,16 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
       {/* Floating Icon Badge */}
       <div className="relative z-10 -mt-9 ml-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-100 bg-white shadow-md">
         <service.icon
-          className={cn("h-6 w-6", service.accentText ?? "text-blue-600")}
+          className={cn("h-6 w-6", service.accentText ?? "text-[#363a53]")}
         />
       </div>
 
       {/* Bottom Content Panel */}
       <div className="relative flex flex-1 flex-col justify-between px-6 pt-3 pb-6 text-left">
         <div>
-          <h3 className="mb-2 text-lg font-extrabold uppercase tracking-tight text-[#0b1a3b] leading-snug">
+          <h3 className="mb-2 text-lg font-extrabold uppercase tracking-tight text-[#181b2e] leading-snug">
             {lead && <span>{lead} </span>}
-            <span className={service.accentText ?? "text-blue-600"}>
+            <span className={service.accentText ?? "text-[#363a53]"}>
               {accent}
             </span>
           </h3>
@@ -323,7 +323,7 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
             <span
               className={cn(
                 "inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all group-hover:gap-2.5",
-                service.accentButton ?? "from-blue-600 to-blue-500",
+                service.accentButton ?? "from-[#363a53] to-[#f0b929]",
               )}
             >
               View Details
@@ -337,7 +337,7 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
           aria-hidden="true"
           className={cn(
             "pointer-events-none absolute right-5 bottom-4 h-16 w-16 opacity-[0.07]",
-            service.accentText ?? "text-blue-600",
+            service.accentText ?? "text-[#363a53]",
           )}
         />
       </div>

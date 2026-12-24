@@ -4,7 +4,7 @@ import { newsItems } from "../../lib/more-data";
 
 export const metadata = {
   title: "News",
-  description: "Latest news and announcements from BizTech IT Services, Zirakpur.",
+  description: "Latest news and announcements from BizBein Technologies, Zirakpur.",
 };
 
 function fmt(d) {
@@ -19,7 +19,7 @@ export default function NewsPage() {
         <Network />
         <div className="wrap">
           <h1 className="h1">News</h1>
-          <p className="lead">Company updates, launches and partnerships from BizTech IT Services.</p>
+          <p className="lead">Company updates, launches and partnerships from BizBein Technologies.</p>
         </div>
       </section>
       <section className="wrap sec">

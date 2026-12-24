@@ -9,14 +9,14 @@
 .fx-build h2{color:#fff;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;margin:0 0 32px;max-width:15ch}
 .fx-build ol{list-style:none;margin:0 0 32px;padding:0;counter-reset:s}
 .fx-build li{counter-increment:s;position:relative;padding:0 0 22px 56px}
-.fx-build li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0d6b82;font-weight:700}
-.fx-build li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:#4fc3dc55}
+.fx-build li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#363b59;font-weight:700}
+.fx-build li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:#7881b355}
 .fx-build h3{color:#fff;margin:4px 0;font-size:1.2rem}
-.fx-build p{color:#b9d3dc;margin:0}
+.fx-build p{color:#bcc0d9;margin:0}
 @media(max-width:860px){.fx-build{padding:48px 16px}.fx-build-in{grid-template-columns:1fr;gap:32px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  :is(.offer-card,.svc-card,.ind-card,.post,.proc-card){position:relative}
- :is(.offer-card,.svc-card,.ind-card,.post,.proc-card)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#0b6b8526,transparent 70%)}
+ :is(.offer-card,.svc-card,.ind-card,.post,.proc-card)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#363b5a26,transparent 70%)}
  main :is(.offer-card,.svc-card,.ind-card,.post,.proc-card):hover{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px)}
  :is(.offer-card,.svc-card,.ind-card,.post,.proc-card):hover::after{opacity:1}
 }
@@ -27,11 +27,11 @@
 .qq-steps{list-style:none;margin:28px 0 0;padding:0}
 .qq-steps li{margin-bottom:16px;font-weight:600}
 .qq-steps li>div{display:flex;align-items:center;gap:14px}
-.qq-steps span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#0d6b82;color:#fff}
+.qq-steps span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#363b59;color:#fff}
 .qq-form input,.qq-form select{transition:border-color .2s,box-shadow .2s}
-.qq-form input:focus,.qq-form select:focus{border-color:#0d6b82;box-shadow:0 0 0 4px #0d6b8226}
+.qq-form input:focus,.qq-form select:focus{border-color:#363b59;box-shadow:0 0 0 4px #363b5926}
 .qq-form .btn{transition:transform .2s,box-shadow .2s}
-.qq-form .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 24px #0d6b8255}
+.qq-form .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 24px #363b5955}
 .qq-form .msg-ok,.qq-form .msg-err{animation:qq-in .35s ease-out}
 @keyframes qq-in{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.qq-form *{animation:none!important;transition:none!important}}
@@ -39,14 +39,14 @@
 .qq-steps span{animation:qq-ring 2.4s ease-out infinite}
 .qq-steps li:nth-child(2) span{animation-delay:.8s}
 .qq-steps li:nth-child(3) span{animation-delay:1.6s}
-@keyframes qq-ring{0%{box-shadow:0 0 0 0 #0d6b8288}45%,100%{box-shadow:0 0 0 12px #0d6b8200}}
+@keyframes qq-ring{0%{box-shadow:0 0 0 0 #363b5988}45%,100%{box-shadow:0 0 0 12px #363b5900}}
 .qq-form .btn{position:relative;overflow:hidden}
 .qq-form .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff5 50%,transparent 65%);transform:translateX(-100%);animation:qq-shine 3.5s ease-in-out infinite}
 @keyframes qq-shine{55%,100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.qq-steps span,.qq-form .btn::after{animation:none!important}}
 
-.fx-build .qq-form{width:100%;max-width:500px;margin:0 auto;padding:32px;color:#0d1f2d;background:#fff;border:0;border-top:6px solid #4fc3dc;border-radius:20px;box-shadow:0 30px 70px #0009,0 0 60px #4fc3dc33}
-.fx-build .qq-form h2{color:#0d1f2d;font-size:1.9rem;margin:0}
-.fx-build .qq-form .qq-intro{color:#46606c;margin:0}
+.fx-build .qq-form{width:100%;max-width:500px;margin:0 auto;padding:32px;color:#141726;background:#fff;border:0;border-top:6px solid #7881b3;border-radius:20px;box-shadow:0 30px 70px #0009,0 0 60px #7881b333}
+.fx-build .qq-form h2{color:#141726;font-size:1.9rem;margin:0}
+.fx-build .qq-form .qq-intro{color:#3c415d;margin:0}
 .fx-build .qq-form .msg-ok{color:#11703f}
 .fx-build .qq-form .msg-err{color:#b42318}

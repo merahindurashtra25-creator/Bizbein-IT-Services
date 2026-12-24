@@ -23,33 +23,33 @@ import { serviceIcons } from "../lib/icons";
 const megaCategoryStyles = {
   websites: {
     Icon: Code2,
-    iconColor: "#1d4ed8",
-    barColor: "#2563eb",
-    rowBg: "#eff6ff",
-    rowHover: "#dbeafe",
-    badgeBg: "#dbeafe",
-    badgeText: "#1d4ed8",
-    arrowColor: "#1d4ed8",
+    iconColor: "#363a53",
+    barColor: "#f0b929",
+    rowBg: "#fdf7e6",
+    rowHover: "#fbedc4",
+    badgeBg: "#fbedc4",
+    badgeText: "#765800",
+    arrowColor: "#363a53",
   },
   industry: {
     Icon: Layers,
-    iconColor: "#7c3aed",
-    barColor: "#7c3aed",
-    rowBg: "#f5f3ff",
-    rowHover: "#ede9fe",
-    badgeBg: "#ede9fe",
-    badgeText: "#6d28d9",
-    arrowColor: "#6d28d9",
+    iconColor: "#363a53",
+    barColor: "#f0b929",
+    rowBg: "#fdf7e6",
+    rowHover: "#fbedc4",
+    badgeBg: "#fbedc4",
+    badgeText: "#765800",
+    arrowColor: "#363a53",
   },
   marketing: {
     Icon: BarChart3,
-    iconColor: "#16a34a",
-    barColor: "#f59e0b",
-    rowBg: "#fff7ed",
-    rowHover: "#ffedd5",
-    badgeBg: "#ffedd5",
-    badgeText: "#d97706",
-    arrowColor: "#ea580c",
+    iconColor: "#363a53",
+    barColor: "#f0b929",
+    rowBg: "#fdf7e6",
+    rowHover: "#fbedc4",
+    badgeBg: "#fbedc4",
+    badgeText: "#765800",
+    arrowColor: "#363a53",
   },
 };
 
@@ -65,13 +65,13 @@ const moreLinks = [
   ["/blog", "Blogs"],
   ["/internships", "Internships"],
   ["/gallery", "Gallery"],
-  ["/life-at-bizbein", "Life at BizTech"],
+  ["/life-at-bizbein", "Life at BizBein"],
 ];
 
 function Logo({ size = 36 }) {
   return (
-    <Link href="/" className="logo" aria-label="BizTech IT Services home">
-      <Image src="/images/biztech-logo.png" alt="BizTech IT Services" width={211} height={46} priority />
+    <Link href="/" className="logo" aria-label="BizBein Technologies home">
+      <Image src="/images/bizbein-tech-logo.png" alt="BizBein Technologies" width={138} height={56} priority />
     </Link>
   );
 }
@@ -238,15 +238,15 @@ export function Header() {
                       {cat.id === "websites" && (
                         <ul className="mega-highlights">
                           <li>
-                            <CheckCircle2 size={15} color="#2563eb" aria-hidden="true" />
+                            <CheckCircle2 size={15} color="#6771a9" aria-hidden="true" />
                             <span>Responsive &amp; Modern Design</span>
                           </li>
                           <li>
-                            <CheckCircle2 size={15} color="#2563eb" aria-hidden="true" />
+                            <CheckCircle2 size={15} color="#6771a9" aria-hidden="true" />
                             <span>Fast &amp; Secure Websites</span>
                           </li>
                           <li>
-                            <CheckCircle2 size={15} color="#2563eb" aria-hidden="true" />
+                            <CheckCircle2 size={15} color="#6771a9" aria-hidden="true" />
                             <span>Business Focused Solutions</span>
                           </li>
                         </ul>
@@ -262,11 +262,11 @@ export function Header() {
                 >
                   <path
                     d="M0,42 C180,14 320,62 520,34 C720,6 840,46 960,22 L960,64 L0,64 Z"
-                    fill="rgba(219, 234, 254, 0.55)"
+                    fill="rgba(231,233,242, 0.55)"
                   />
                   <path
                     d="M0,52 C220,28 420,64 660,36 C810,18 900,48 960,36 L960,64 L0,64 Z"
-                    fill="rgba(191, 219, 254, 0.45)"
+                    fill="rgba(213,216,232, 0.45)"
                   />
                 </svg>
               </div>
@@ -330,7 +330,7 @@ export function Footer() {
         <div className="nf">
           <div className="nf-brand">
             <Link href="/" className="logo">
-              <Image src="/images/biztech-logo-light.png" alt="BizTech IT Services" width={230} height={50} />
+              <Image src="/images/bizbein-tech-logo-light.png" alt="BizBein Technologies" width={158} height={64} />
             </Link>
             <p>Websites &amp; digital marketing that grow your business.</p>
             <div className="foot-social">

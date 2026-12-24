@@ -1,16 +1,16 @@
-.section { height: 520vh; background: #03040c; color: #fff; }
+.section { height: 520vh; background: #05060a; color: #fff; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   background:
-    radial-gradient(ellipse 45% 40% at 18% 30%, #5b2a8c66, transparent),
-    radial-gradient(ellipse 50% 45% at 82% 68%, #0b6b8566, transparent),
+    radial-gradient(ellipse 45% 40% at 18% 30%, #393f6066, transparent),
+    radial-gradient(ellipse 50% 45% at 82% 68%, #363b5a66, transparent),
     radial-gradient(ellipse 35% 30% at 70% 18%, #a0306a40, transparent),
-    radial-gradient(ellipse at 50% 55%, #171543 0%, #03040c 72%); }
+    radial-gradient(ellipse at 50% 55%, #1e223a 0%, #05060a 72%); }
 .canvas { position: absolute; inset: 0; touch-action: pan-y; user-select: none; cursor: grab; }
 .title { position: absolute; z-index: 1; top: 100px; left: 6vw; margin: 0; color: #fff; }
 .foot { position: absolute; z-index: 1; left: 6vw; right: 6vw; bottom: 80px; display: flex;
   justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 .foot p { margin: 0; font-size: clamp(1.2rem, 3vw, 2.2rem); font-weight: 700; }
-.flat { background: #03040c; color: #fff; padding: 72px 6vw; }
+.flat { background: #05060a; color: #fff; padding: 72px 6vw; }
 .flat .stage { position: static; height: auto; background: none; }
 .flat .title, .flat .foot { position: static; }
 .grid { list-style: none; padding: 0; display: grid; gap: 20px; margin: 32px 0;
@@ -19,5 +19,5 @@
 .dots { display: flex; gap: 8px; width: 100%; }
 .dots button { flex: 1; max-width: 40px; height: 18px; border: 0; padding: 0; cursor: pointer;
   background: linear-gradient(transparent 7px, #ffffff44 7px 11px, transparent 11px); }
-.dots button[aria-current="true"] { background: linear-gradient(transparent 7px, #5fd4ef 7px 11px, transparent 11px); }
+.dots button[aria-current="true"] { background: linear-gradient(transparent 7px, #8e96c0 7px 11px, transparent 11px); }
 .grid a { color: #fff; }

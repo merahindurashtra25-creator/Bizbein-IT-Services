@@ -24,26 +24,26 @@ const offerVisuals = {
   websites: {
     image: "/images/services/single-page-websites.jpg",
     Icon: Code2,
-    accent: "#2563eb",
-    softBg: "#eff6ff",
-    pillBg: "#dbeafe",
-    pillText: "#1d4ed8",
+    accent: "#6771a9",
+    softBg: "#f5f5f9",
+    pillBg: "#e7e9f2",
+    pillText: "#58629d",
   },
   industry: {
     image: "/images/services/real-estate-websites.jpg",
     Icon: Layers,
-    accent: "#7c3aed",
-    softBg: "#f5f3ff",
-    pillBg: "#ede9fe",
-    pillText: "#6d28d9",
+    accent: "#757eb2",
+    softBg: "#f7f8fb",
+    pillBg: "#f0f1f7",
+    pillText: "#5d68a4",
   },
   marketing: {
     image: "/images/services/digital-marketing.jpg",
     Icon: BarChart3,
-    accent: "#0d9488",
+    accent: "#393f60",
     softBg: "#f0fdfa",
     pillBg: "#ccfbf1",
-    pillText: "#0f766e",
+    pillText: "#323753",
   },
 };
 
@@ -318,7 +318,7 @@ export default function Home() {
             <div className="expect-visual">
               <img
                 src="/images/projects/ai-analytics.jpg"
-                alt="BizTech web engineering and analytics studio"
+                alt="BizBein web engineering and analytics studio"
                 loading="lazy"
               />
               <div className="expect-visual-badge">

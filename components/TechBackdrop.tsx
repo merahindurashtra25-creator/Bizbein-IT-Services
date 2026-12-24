@@ -14,8 +14,8 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
         }`}
         style={{
           backgroundImage: isDark
-            ? "linear-gradient(to right, rgba(56,189,248,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.18) 1px, transparent 1px)"
-            : "linear-gradient(to right, rgba(27,63,158,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(27,63,158,0.06) 1px, transparent 1px)",
+            ? "linear-gradient(to right, rgba(240,185,41,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(240,185,41,0.18) 1px, transparent 1px)"
+            : "linear-gradient(to right, rgba(57,63,96,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(57,63,96,0.06) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
           maskImage:
             "radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 100%)",
@@ -29,16 +29,16 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
         className="absolute -top-24 -left-24 h-80 w-80 rounded-full blur-3xl animate-[driftSlow_14s_ease-in-out_infinite]"
         style={{
           background: isDark
-            ? "radial-gradient(circle, rgba(14,165,233,0.22), transparent 70%)"
-            : "radial-gradient(circle, rgba(59,130,246,0.14), transparent 70%)",
+            ? "radial-gradient(circle, rgba(89,99,158,0.22), transparent 70%)"
+            : "radial-gradient(circle, rgba(124,132,181,0.14), transparent 70%)",
         }}
       />
       <div
         className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full blur-3xl animate-[driftSlow_18s_ease-in-out_infinite_reverse]"
         style={{
           background: isDark
-            ? "radial-gradient(circle, rgba(245,154,35,0.18), transparent 70%)"
-            : "radial-gradient(circle, rgba(245,154,35,0.12), transparent 70%)",
+            ? "radial-gradient(circle, rgba(245,186,35,0.18), transparent 70%)"
+            : "radial-gradient(circle, rgba(245,186,35,0.12), transparent 70%)",
         }}
       />
 
@@ -52,9 +52,9 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
       >
         <defs>
           <linearGradient id={`trace-${variant}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={isDark ? "#38bdf8" : "#2563eb"} stopOpacity="0" />
-            <stop offset="50%" stopColor={isDark ? "#38bdf8" : "#2563eb"} stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#f59a23" stopOpacity="0" />
+            <stop offset="0%" stopColor={isDark ? "#f0b929" : "#6771a9"} stopOpacity="0" />
+            <stop offset="50%" stopColor={isDark ? "#f0b929" : "#6771a9"} stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#f5ba23" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path

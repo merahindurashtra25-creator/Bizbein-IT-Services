@@ -117,7 +117,7 @@ export default function WorkHelix() {
           gl_FragColor = vec4(vColor, a);
         }`,
     });
-    const tints = ["#ffffff", "#8fdcff", "#b59cff", "#ff9ed2", "#ffd9a0"].map((c) => new THREE.Color(c));
+    const tints = ["#ffffff", "#b7bcd7", "#c0c4db", "#ff9ed2", "#ffe4a0"].map((c) => new THREE.Color(c));
     const makeStars = (count, place) => {
       const pos = [], col = [], size = [];
       for (let i = 0; i < count; i++) {
@@ -137,7 +137,7 @@ export default function WorkHelix() {
     const rnd = (n) => (Math.random() - 0.5) * n;
     const sky = makeStars(1500, () => [rnd(46), rnd(30), rnd(30) - 6, tints[(Math.random() * 5) | 0], 1 + Math.random() ** 4 * 6]);
     // four spiral arms, warm in the core and violet-blue at the rim
-    const warm = new THREE.Color("#ffd9a0"), pink = new THREE.Color("#d477ff"), blue = new THREE.Color("#3d8bff");
+    const warm = new THREE.Color("#ffe4a0"), pink = new THREE.Color("#a8aece"), blue = new THREE.Color("#838bb9");
     const galaxy = makeStars(9000, (i) => {
       const d = Math.random() ** 1.6 * 15;
       const a = ((i % 4) / 4) * Math.PI * 2 + d * 0.42;

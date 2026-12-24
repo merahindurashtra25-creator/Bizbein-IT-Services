@@ -25,9 +25,9 @@ export function Network() {
         if (p.y < 0 || p.y > h) p.vy *= -1;
         for (const q of [...pts.slice(i + 1), { x: mx, y: my }]) {
           const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 120) { ctx.strokeStyle = `rgba(79,195,220,${(1 - d / 120) * .5})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          if (d < 120) { ctx.strokeStyle = `rgba(120,129,179,${(1 - d / 120) * .5})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
         }
-        ctx.fillStyle = "rgba(170,215,228,.8)"; ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+        ctx.fillStyle = "rgba(183,188,215,.8)"; ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
       });
       raf = requestAnimationFrame(draw);
     };

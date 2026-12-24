@@ -1,6 +1,6 @@
-# BizTech IT Services Website
+# BizBein Technologies Website
 
-Next.js 14 (App Router, JavaScript) website for **BizTech IT Services** (Zirakpur, Punjab). The site presents only the IT services the company offers.
+Next.js 14 (App Router, JavaScript) website for **BizBein Technologies** (Zirakpur, Punjab). The site presents only the IT services the company offers.
 
 ## Services shown
 - **Website Development**: Single Page Websites, Multi-Page Websites

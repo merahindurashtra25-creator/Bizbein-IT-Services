@@ -12,8 +12,8 @@ import ServicesHero from "./ServicesHero";
 const cardThemes = [
   {
     gradient: "from-indigo-100 to-blue-200",
-    accentText: "text-indigo-600",
-    accentButton: "from-indigo-600 to-blue-600",
+    accentText: "text-[#363a53]",
+    accentButton: "from-[#363a53] to-[#f0b929]",
     accentSurface: "bg-gradient-to-b from-white via-white to-indigo-50/70",
   },
   {
@@ -30,8 +30,8 @@ const cardThemes = [
   },
   {
     gradient: "from-blue-100 to-sky-200",
-    accentText: "text-blue-600",
-    accentButton: "from-blue-600 to-sky-500",
+    accentText: "text-[#363a53]",
+    accentButton: "from-[#363a53] to-[#f0b929]",
     accentSurface: "bg-gradient-to-b from-white via-white to-blue-50/70",
   },
   {
@@ -42,8 +42,8 @@ const cardThemes = [
   },
   {
     gradient: "from-purple-100 to-violet-200",
-    accentText: "text-violet-600",
-    accentButton: "from-violet-600 to-purple-600",
+    accentText: "text-[#363a53]",
+    accentButton: "from-[#363a53] to-[#f0b929]",
     accentSurface: "bg-gradient-to-b from-white via-white to-violet-50/70",
   },
   {
@@ -55,7 +55,7 @@ const cardThemes = [
   {
     gradient: "from-teal-100 to-cyan-200",
     accentText: "text-teal-600",
-    accentButton: "from-teal-600 to-cyan-500",
+    accentButton: "from-teal-600 to-[#f0b929]",
     accentSurface: "bg-gradient-to-b from-white via-white to-teal-50/70",
   },
   {

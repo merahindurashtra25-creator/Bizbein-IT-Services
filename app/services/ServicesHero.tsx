@@ -7,11 +7,11 @@ import { services } from "@/lib/data";
 
 // name, glow 1, glow 2, particle colour, particle kind
 const SEASONS = [
-  ["Spring", "#5b2b52", "#1d5a5a", "#f58fb0", "leaf"],
-  ["Summer", "#1d3f7a", "#8a6a14", "#ffe9a0", "dot"],
-  ["Monsoon", "#27336b", "#0f6b63", "#7fb4e0", "rain"],
-  ["Autumn", "#5a2442", "#8a3f12", "#e0662a", "leaf"],
-  ["Winter", "#26345c", "#4b6f8c", "#ffffff", "snow"],
+  ["Spring", "#5b2b52", "#2d314a", "#f58fb0", "leaf"],
+  ["Summer", "#393e5e", "#8a6914", "#ffe4a0", "dot"],
+  ["Monsoon", "#373c5b", "#2e324c", "#99a0c6", "rain"],
+  ["Autumn", "#5a2442", "#8a6812", "#e0662a", "leaf"],
+  ["Winter", "#313651", "#393f60", "#ffffff", "snow"],
 ];
 const image = (slug: string) => `/images/services/${slug}.jpg`;
 

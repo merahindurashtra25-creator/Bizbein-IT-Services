@@ -4,7 +4,7 @@ import { galleryItems } from "../../lib/more-data";
 
 export const metadata = {
   title: "Gallery",
-  description: "Photos of BizTech IT Services projects, team and events.",
+  description: "Photos of BizBein Technologies projects, team and events.",
 };
 
 export default function GalleryPage() {

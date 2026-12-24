@@ -12,13 +12,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.bizbein.com";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BizTech IT Services | Website Development & Digital Marketing in Zirakpur",
-    template: "%s | BizTech IT Services",
+    default: "BizBein Technologies | Website Development & Digital Marketing in Zirakpur",
+    template: "%s | BizBein Technologies",
   },
   description:
     "Single-page and multi-page websites for restaurants, hotels, real estate, e-commerce and schools, plus Instagram handling, SEO and digital marketing from Zirakpur, Punjab.",
   keywords: [
-    "BizTech IT Services",
+    "BizBein Technologies",
     "website development Zirakpur",
     "web design Mohali Chandigarh",
     "restaurant website",
@@ -34,14 +34,14 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: "BizTech IT Services",
-    title: "BizTech IT Services | Websites & Digital Marketing",
+    siteName: "BizBein Technologies",
+    title: "BizBein Technologies | Websites & Digital Marketing",
     description:
       "Websites for restaurants, hotels, real estate, e-commerce and schools, plus Instagram, SEO and digital marketing.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BizTech IT Services | Websites & Digital Marketing",
+    title: "BizBein Technologies | Websites & Digital Marketing",
     description:
       "Single-page & multi-page websites, Instagram handling, SEO and digital marketing.",
   },
