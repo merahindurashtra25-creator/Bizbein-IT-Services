@@ -680,3 +680,17 @@ main.home .post:hover .post-media img{transform:scale(1.06)}
 }
 @keyframes proc-line-y{from{scale:1 0}to{scale:1 1}}
 .proc-head .lead{margin:0 auto}
+
+/* Home hero: dark video, so light text and a navy fade (desktop; phones stack the video above the text). */
+@media(min-width:901px){
+  body:has(main.home) .hero.has-video{background:#020617;color:#fff}
+  body:has(main.home) .hero.has-video .bgvid{filter:none}
+  body:has(main.home) .hero.has-video:after{background:linear-gradient(90deg,rgba(2,6,23,.75) 0,rgba(2,6,23,.45) 38%,rgba(2,6,23,0) 56%)}
+  body:has(main.home) .hero.has-video .lead{color:#d5def2}
+  body:has(main.home) .hero.has-video .btn.ghost-dark{color:#fff;border-color:#fff}
+  body:has(main.home) .hero.has-video .btn.ghost-dark:hover{background:#fff;color:#020617}
+}
+@media(min-width:981px){
+  body:has(main.home) .hdr:not(.scrolled) .logo img{content:url(/images/biztech-logo-light.png)}
+  body:has(main.home) .hdr:not(.scrolled) :is(.navlink,.caret){color:#fff}
+}
