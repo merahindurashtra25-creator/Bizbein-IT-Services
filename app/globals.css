@@ -498,19 +498,19 @@ a.ico:hover{color:var(--saffron)}
 
 body,button,input,select,textarea{font-family:var(--body)}
 
-/* Home page only: colours picked from the hero video (ice grey, graphite, teal, cyan). */
+/* Home page only: colours picked from the hero video (navy, royal blue). */
 body:has(main.home){
-  --ink:#10212e;--mut:#425866;--paper:#f5f9fa;--tint:#e6eff2;--line:#cfdee4;
-  --navy:#0e1f2c;--navy2:#173246;--blue:#0b6b85;--blue-d:#0a5469;
-  --saffron:#0b6b85;--saffron-d:#084f63;--saffron-ink:#0b6b85;
+  --ink:#0f1a36;--mut:#46536f;--paper:#f6f8fe;--tint:#e9eefc;--line:#d3dcf2;
+  --navy:#0a1230;--navy2:#16224d;--blue:#2453e6;--blue-d:#1a3fc0;
+  --saffron:#2453e6;--saffron-d:#1a3fc0;--saffron-ink:#2453e6;
 }
 body:has(main.home) .btn:not(.ghost,.ghost-dark,.white){color:#fff}
 body:has(main.home) .btn.white:hover{color:#fff}
-body:has(main.home) .hero.has-video:after{background:linear-gradient(90deg,rgba(245,249,250,.86) 0,rgba(245,249,250,.64) 28%,rgba(245,249,250,.15) 42%,rgba(245,249,250,0) 52%)}
+body:has(main.home) .hero.has-video:after{background:linear-gradient(90deg,rgba(246,248,254,.86) 0,rgba(246,248,254,.64) 28%,rgba(246,248,254,.15) 42%,rgba(246,248,254,0) 52%)}
 body:has(main.home) .hero .cta .btn:first-child{animation-name:pulse-cyan}
-@keyframes pulse-cyan{0%{box-shadow:0 0 0 0 rgba(47,198,232,.6)}100%{box-shadow:0 0 0 14px rgba(47,198,232,0)}}
-body:has(main.home) .foot .logo small,body:has(main.home) .dark a:hover{color:#5fd4ef}
-body:has(main.home) .band{background:linear-gradient(120deg,#0a5469,#0e1f2c)}
+@keyframes pulse-cyan{0%{box-shadow:0 0 0 0 rgba(91,130,255,.6)}100%{box-shadow:0 0 0 14px rgba(91,130,255,0)}}
+body:has(main.home) .foot .logo small,body:has(main.home) .dark a:hover{color:#8fabff}
+body:has(main.home) .band{background:linear-gradient(120deg,#1a3fc0,#0a1230)}
 
 /* Home hero: less empty space under the menu bar; fits the first screen. */
 @media(min-width:901px){
@@ -634,8 +634,8 @@ main.home .post:hover .post-media img{transform:scale(1.06)}
 .nf h3{color:#fff;font-size:16px;margin:0 0 14px}
 .nf ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px}
 .nf li{display:flex;gap:10px;align-items:flex-start}
-.nf li svg{flex:none;margin-top:3px;color:#5fd4ef}
-.nf a:hover{color:#5fd4ef}
+.nf li svg{flex:none;margin-top:3px;color:#8fabff}
+.nf a:hover{color:#8fabff}
 .nf .foot-social{justify-content:flex-start;margin-top:18px}
 @media(max-width:900px){.nf{grid-template-columns:1fr 1fr;gap:32px 24px}.nf>:first-child,.nf>:last-child{grid-column:1/-1}}
 .foot .nf nav{display:block;font-weight:400}
