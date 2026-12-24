@@ -45,7 +45,7 @@ void main(){
   vec3 c = vec3(texture2D(uMap, uv + o).r, texture2D(uMap, uv).g, texture2D(uMap, uv - o).b);
   float sweep = smoothstep(0.12, 0.0, abs(vUv.x + vUv.y * 0.4 - fract(uTime * 0.35) * 2.2));
   c += sweep * uHover * 0.25;
-  c = mix(vec3(0.21, 0.23, 0.33), c, 0.15 + 0.85 * max(vFront * vFront, uHover));
+  c = mix(vec3(1.0), c, 0.15 + 0.85 * max(vFront * vFront, uHover));
   c = mix(c, vec3(0.94, 0.73, 0.16), smoothstep(-0.018, -0.006, d) * (0.25 + 0.75 * uHover));
   gl_FragColor = vec4(c, 1.0);
 }`;
@@ -203,7 +203,7 @@ export default function WorkHelix() {
             <div ref={host} className={s.canvas} aria-hidden="true" />
             <div className={s.foot}>
               <p>{items[active].title}</p>
-              <a className="btn white" href={items[active].href} target="_blank" rel="noopener">{items[active].action}</a>
+              <a className="btn" href={items[active].href} target="_blank" rel="noopener">{items[active].action}</a>
               <div className={s.dots}>
                 {items.map((i, n) => (
                   <button key={i.src} type="button" aria-label={i.title} aria-current={n === active} onClick={() => goTo(n)} />
