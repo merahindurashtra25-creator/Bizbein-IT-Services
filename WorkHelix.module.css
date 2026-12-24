@@ -1,0 +1,19 @@
+.section { height: 520vh; background: #ffffff; color: #363a53; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: #ffffff; }
+.canvas { position: absolute; inset: 0; touch-action: pan-y; user-select: none; cursor: grab; }
+.title { position: absolute; z-index: 1; top: 100px; left: 6vw; margin: 0; color: #363a53; }
+.foot { position: absolute; z-index: 1; left: 6vw; right: 6vw; bottom: 80px; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.foot p { margin: 0; font-size: clamp(1.2rem, 3vw, 2.2rem); font-weight: 700; }
+.flat { background: #ffffff; color: #363a53; padding: 72px 6vw; }
+.flat .stage { position: static; height: auto; background: none; }
+.flat .title, .flat .foot { position: static; }
+.grid { list-style: none; padding: 0; display: grid; gap: 20px; margin: 32px 0;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+.dots { display: flex; gap: 8px; width: 100%; }
+.dots button { flex: 1; max-width: 40px; height: 18px; border: 0; padding: 0; cursor: pointer;
+  background: linear-gradient(transparent 7px, #363a5333 7px 11px, transparent 11px); }
+.dots button[aria-current="true"] { background: linear-gradient(transparent 7px, #f0b929 7px 11px, transparent 11px); }
+.grid a { color: #363a53; }
