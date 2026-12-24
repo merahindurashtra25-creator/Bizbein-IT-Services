@@ -37,3 +37,17 @@
 .qq-form .msg-ok,.qq-form .msg-err{animation:qq-in .35s ease-out}
 @keyframes qq-in{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.qq-form *{animation:none!important;transition:none!important}}
+
+.qq-center{text-align:center}
+.qq-center .lead{max-width:52ch;margin-inline:auto}
+.qq-center .qq-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 36px;margin:28px 0 36px}
+.qq-center .qq-steps li{margin:0}
+.qq-center .qq-form{max-width:640px;margin:0 auto;text-align:left}
+.qq-steps span{animation:qq-ring 2.4s ease-out infinite}
+.qq-steps li:nth-child(2) span{animation-delay:.8s}
+.qq-steps li:nth-child(3) span{animation-delay:1.6s}
+@keyframes qq-ring{0%{box-shadow:0 0 0 0 #0d6b8288}45%,100%{box-shadow:0 0 0 12px #0d6b8200}}
+.qq-form .btn{position:relative;overflow:hidden}
+.qq-form .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff5 50%,transparent 65%);transform:translateX(-100%);animation:qq-shine 3.5s ease-in-out infinite}
+@keyframes qq-shine{55%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.qq-steps span,.qq-form .btn::after{animation:none!important}}
