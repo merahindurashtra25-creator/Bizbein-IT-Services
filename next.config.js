@@ -12,7 +12,7 @@ const nextConfig = {
     return [
       { source: "/demo/restaurant", destination: "/demo/restaurant/index.html", permanent: false },
       { source: "/demo/school", destination: "/demo/school/index.html", permanent: false },
-      { source: "/demo/tender-tots", destination: "/demo/tender-tots/index.html", permanent: false },
+      { source: "/demo/fitness", destination: "/demo/fitness/index.html", permanent: false },
       { source: "/demo/alder-and-vale", destination: "/demo/alder-and-vale/index.html", permanent: false },
       { source: "/demo/ecommerce", destination: "/demo/ecommerce/index.html", permanent: false },
     ];
