@@ -65,22 +65,24 @@ const STAGES = [
   ["Get enquiries", "Visitors call, message or book."],
 ];
 
-/* The GIF carries the heading and steps as artwork, so the same text is repeated for screen readers and search. */
 export function BuildShowcase() {
   return (
-    <section className="fx-build" aria-label="How your website grows your business">
-      <div className="sr-only">
-        <h2>From a sketch to your next customer</h2>
-        <ol>
-          {STAGES.map(([t, d]) => (
-            <li key={t}><h3>{t}</h3><p>{d}</p></li>
-          ))}
-        </ol>
+    <section className="fx-build">
+      <div className="fx-build-in">
+        <div>
+          <h2>From a sketch to your next customer</h2>
+          <ol>
+            {STAGES.map(([t, d]) => (
+              <li key={t}><h3>{t}</h3><p>{d}</p></li>
+            ))}
+          </ol>
+          <a className="fx-build-cta" href="/contact">Get a quote</a>
+        </div>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcSet="/gifs/sketch-browser.png" />
+          <img src="/gifs/sketch-browser.gif" alt="" width="192" height="295" loading="lazy" />
+        </picture>
       </div>
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcSet="/gifs/sketch-to-customer.png" />
-        <img src="/gifs/sketch-to-customer.gif" alt="" width="380" height="508" loading="lazy" />
-      </picture>
     </section>
   );
 }

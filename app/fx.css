@@ -4,9 +4,18 @@
 .fx-word{display:inline-block;animation:fx-word .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*80ms)}
 @keyframes fx-word{from{opacity:0;transform:translateY(.7em) rotate(4deg);filter:blur(8px)}}
 .hero.has-video h1{animation:none}
-.fx-build{display:flex;justify-content:center;padding:72px 20px;background:var(--navy)}
-.fx-build img{display:block;width:100%;max-width:440px;height:auto;border-radius:18px;box-shadow:0 30px 60px #0008}
-@media(max-width:860px){.fx-build{padding:40px 16px}}
+.fx-build{padding:80px 20px;background:var(--navy);color:#fff}
+.fx-build-in{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;max-width:1180px;margin:0 auto}
+.fx-build h2{color:#fff;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;margin:0 0 32px;max-width:15ch}
+.fx-build ol{list-style:none;margin:0 0 32px;padding:0;counter-reset:s}
+.fx-build li{counter-increment:s;position:relative;padding:0 0 22px 56px}
+.fx-build li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0d6b82;font-weight:700}
+.fx-build li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:#4fc3dc55}
+.fx-build h3{color:#fff;margin:4px 0;font-size:1.2rem}
+.fx-build p{color:#b9d3dc;margin:0}
+.fx-build-cta{display:inline-block;padding:14px 26px;border-radius:8px;background:#fff;color:#0d1f2d;font-weight:700}
+.fx-build img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 30px 60px #0008}
+@media(max-width:860px){.fx-build{padding:48px 16px}.fx-build-in{grid-template-columns:1fr;gap:32px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  :is(.offer-card,.svc-card,.ind-card,.post,.proc-card){position:relative}
  :is(.offer-card,.svc-card,.ind-card,.post,.proc-card)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#0b6b8526,transparent 70%)}
@@ -16,3 +25,15 @@
 .proc.rv.in .proc-icon{animation:fx-pop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.22s)}
 @keyframes fx-pop{from{transform:scale(0) rotate(-90deg)}}
 @media(prefers-reduced-motion:reduce){.fx-word,.proc-icon{animation:none!important}}
+
+.qq-steps{list-style:none;margin:28px 0 0;padding:0}
+.qq-steps li{margin-bottom:16px;font-weight:600}
+.qq-steps li>div{display:flex;align-items:center;gap:14px}
+.qq-steps span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#0d6b82;color:#fff}
+.qq-form input,.qq-form select{transition:border-color .2s,box-shadow .2s}
+.qq-form input:focus,.qq-form select:focus{border-color:#0d6b82;box-shadow:0 0 0 4px #0d6b8226}
+.qq-form .btn{transition:transform .2s,box-shadow .2s}
+.qq-form .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 24px #0d6b8255}
+.qq-form .msg-ok,.qq-form .msg-err{animation:qq-in .35s ease-out}
+@keyframes qq-in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.qq-form *{animation:none!important;transition:none!important}}

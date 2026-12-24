@@ -14,6 +14,8 @@ import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
 import { BuildShowcase, Network } from "../components/Fx";
 import QuickQuote from "../components/QuickQuote";
+import RevealWords from "../components/RevealWords";
+import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
@@ -202,11 +204,13 @@ export default function Home() {
         <TechBackdrop variant="light" />
         <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
           <div className="shead">
-            <h2>One team for your website and the marketing that fills it with visitors.</h2>
-            <p className="lead">
+            <h2><RevealWords text="One team for your website and the marketing that fills it with visitors." /></h2>
+            <Reveal direction="right" delay={0.5}>
+              <p className="lead">
               Pick a website, add an industry-specific build, or hand us your Instagram, SEO
               and ads. Each service page lists what is included.
             </p>
+            </Reveal>
           </div>
           {serviceCategories.map((cat) => {
             const list = services.filter((s) => s.category === cat.id);
