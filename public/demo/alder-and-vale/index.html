@@ -214,5 +214,5 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();const f=e.target
 const photos=()=>document.querySelectorAll('svg[data-img]').forEach(v=>{const id=v.dataset.img;v.removeAttribute('data-img');const im=new Image();im.onload=()=>{im.className=v.classList.contains('art')?'ph art':'ph';v.replaceWith(im)};im.alt='Interior photograph';im.src=`https://unsplash.com/photos/${id}/download?force=true&w=1200`});
 new MutationObserver(photos).observe(document.body,{childList:true,subtree:true});photos();
 </script>
-</body>
+<script src="/demo/back.js"></script></body>
 </html>
