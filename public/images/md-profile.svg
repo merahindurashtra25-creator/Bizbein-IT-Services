@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Managing Director Portrait">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#14161c"/>
-      <stop offset="100%" stop-color="#0a1f44"/>
+      <stop offset="0%" stop-color="#14151c"/>
+      <stop offset="100%" stop-color="#1b1e33"/>
     </linearGradient>
   </defs>
   <rect width="240" height="240" rx="24" fill="url(#bg)"/>
   <circle cx="120" cy="88" r="40" fill="#f3d6c6"/>
   <path d="M52 216c8-44 36-68 68-68s60 24 68 68" fill="#ffffff" opacity="0.92"/>
-  <text x="120" y="226" text-anchor="middle" fill="#14161c" font-family="system-ui,sans-serif" font-size="14" font-weight="700">MD · BIZTECH</text>
+  <text x="120" y="226" text-anchor="middle" fill="#14151c" font-family="system-ui,sans-serif" font-size="14" font-weight="700">MD · BIZBEIN</text>
 </svg>
