@@ -9,6 +9,7 @@ import {
   Rocket,
 } from "lucide-react";
 import Link from "next/link";
+import * as Ind from "lucide-react";
 import { CountUp, InView } from "../components/Anim";
 import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
@@ -19,6 +20,21 @@ import Gif from "../components/Gif";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 import { galleryProjects } from "../components/workItems";
+
+const industryGrid = [
+  ["E-commerce", Ind.ShoppingCart, "/services/ecommerce-websites"],
+  ["Restaurants & Hotels", Ind.UtensilsCrossed, "/services/restaurant-hotel-websites"],
+  ["Real Estate", Ind.Building2, "/services/real-estate-websites"],
+  ["Schools & Universities", Ind.GraduationCap, "/services/school-university-websites"],
+  ["Healthcare", Ind.HeartPulse, "/contact"],
+  ["Travel & Tourism", Ind.Plane, "/contact"],
+  ["Finance", Ind.Landmark, "/contact"],
+  ["Automotive", Ind.Car, "/contact"],
+  ["B2B", Ind.Handshake, "/contact"],
+  ["Law Firms", Ind.Scale, "/contact"],
+  ["Fitness", Ind.Dumbbell, "/contact"],
+  ["Manufacturing", Ind.Factory, "/contact"],
+];
 
 const offerVisuals = {
   websites: {
@@ -184,33 +200,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="dark sec" style={{ position: "relative", overflow: "hidden" }}>
-        <TechBackdrop variant="dark" />
-        <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
-          <div className="shead">
-            <div className="gif-head">
-              <Gif name="api" size={72} />
-              <h2>Websites with the features your industry actually uses.</h2>
-            </div>
-            <p className="lead">
-              A restaurant needs a menu and bookings. A school needs admissions and notices.
-              We build each site around those jobs.
-            </p>
+      <section className="dark sec home-ind">
+        <div className="wrap">
+          <div className="home-ind-head">
+            <h2>Whatever your industry, we build for how it works</h2>
+            <p>Websites and digital marketing shaped around your customers. Pick your business to get started.</p>
           </div>
-          <InView className="ind-list">
-            {industries.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} className="ind-card">
-                <div className="ind-card-media">
-                  <img src={`/images/services/${s.slug}.jpg`} alt={s.title} loading="lazy" />
-                </div>
-                <div className="ind-card-body">
-                  <div>
-                    <strong>{s.title.replace(" Websites", "")}</strong>
-                    <span>{s.stack.slice(0, 2).join(" • ")}</span>
-                  </div>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </div>
-              </Link>
+          <InView as="ul" className="ind-anim">
+            {industryGrid.map(([name, Icon, href], i) => (
+              <li key={name} style={{ "--i": i }}>
+                <Link href={href}>
+                  <Icon size={54} strokeWidth={1.3} aria-hidden="true" />
+                  <span>{name}</span>
+                </Link>
+              </li>
             ))}
           </InView>
         </div>
