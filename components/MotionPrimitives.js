@@ -23,7 +23,7 @@ export function ScrollProgressBar() {
         left: 0,
         right: 0,
         height: 3,
-        background: "linear-gradient(90deg, #353a58, #ffc533, #ffcd4d)",
+        background: "linear-gradient(90deg, #1f273f, #9a6200, #9a6200)",
         transformOrigin: "0%",
         scaleX,
         zIndex: 60,

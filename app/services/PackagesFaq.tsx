@@ -70,19 +70,19 @@ export default function PackagesFaq() {
         <h2 className={heading}>Packages</h2>
         <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-3">
           {packages.map((p) => (
-            <li key={p.slug} className="flex flex-col rounded-2xl border-2 border-[#363a53] bg-white p-6 text-[#363a53]">
+            <li key={p.slug} className="flex flex-col rounded-2xl border-2 border-[#1e263d] bg-white p-6 text-[#1e263d]">
               <h3 className="m-0 text-xl font-bold">{p.name}</h3>
               <p className="m-0 mt-2 text-2xl font-bold">{p.price}</p>
               <p className="m-0 mt-1 text-sm opacity-70">{p.timeline}</p>
               <ul className="m-0 my-5 list-none space-y-2 p-0 text-sm">
                 {p.points.map((point) => (
                   <li key={point} className="flex gap-2">
-                    <Check className="h-5 w-5 shrink-0 text-[#d9a014]" aria-hidden="true" />
+                    <Check className="h-5 w-5 shrink-0 text-[#9a6200]" aria-hidden="true" />
                     {point}
                   </li>
                 ))}
               </ul>
-              <Link href={`/contact?service=${p.slug}`} className="mt-auto rounded-lg bg-[#363a53] px-4 py-3 text-center text-sm font-semibold text-white">
+              <Link href={`/contact?service=${p.slug}`} className="mt-auto rounded-lg bg-[#1e263d] px-4 py-3 text-center text-sm font-semibold text-white">
                 Get a quote
               </Link>
             </li>
@@ -95,13 +95,13 @@ export default function PackagesFaq() {
         <p className="m-0 mt-3 text-center text-sm text-muted-foreground">
           Indicative price ranges. Your final price is confirmed in a written plan.
         </p>
-        <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-[#363a53] bg-white text-[#363a53] shadow-[8px_8px_0_#d9a014]">
+        <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] shadow-[8px_8px_0_#9a6200]">
           <table className="w-full min-w-[640px] border-collapse text-sm">
-            <thead className="bg-[#363a53] text-white">
+            <thead className="bg-[#1e263d] text-white">
               <tr>
                 <th scope="col" className="p-5 text-left">Feature</th>
                 {packages.map((p, i) => (
-                  <th key={p.slug} scope="col" className={`p-5 text-base ${i === popular ? "bg-[#d9a014] text-[#181b2e]" : ""}`}>
+                  <th key={p.slug} scope="col" className={`p-5 text-base ${i === popular ? "bg-[#9a6200] text-white" : ""}`}>
                     {p.name}
                     {i === popular && <span className="block text-xs font-medium uppercase tracking-wider">Most popular</span>}
                   </th>
@@ -110,20 +110,20 @@ export default function PackagesFaq() {
             </thead>
             <tbody>
               {rows.map(([label, values]) => (
-                <tr key={label} className="border-t border-[#363a53]/15">
+                <tr key={label} className="border-t border-[#1e263d]/15">
                   <th scope="row" className="p-4 text-left font-semibold">{label}</th>
                   {values.map((v, i) => (
-                    <td key={i} className={`p-4 text-center ${i === popular ? "bg-[#fdf7e6]" : ""} ${label === "Price range" ? "text-base font-bold" : ""}`}>
+                    <td key={i} className={`p-4 text-center ${i === popular ? "bg-[#fff3d6]" : ""} ${label === "Price range" ? "text-base font-bold" : ""}`}>
                       <Cell value={v} />
                     </td>
                   ))}
                 </tr>
               ))}
-              <tr className="border-t border-[#363a53]/15">
+              <tr className="border-t border-[#1e263d]/15">
                 <td />
                 {packages.map((p, i) => (
-                  <td key={p.slug} className={`p-4 text-center ${i === popular ? "bg-[#fdf7e6]" : ""}`}>
-                    <Link href={`/contact?service=${p.slug}`} className="inline-block rounded-full bg-[#363a53] px-5 py-2.5 text-xs font-bold text-white">
+                  <td key={p.slug} className={`p-4 text-center ${i === popular ? "bg-[#fff3d6]" : ""}`}>
+                    <Link href={`/contact?service=${p.slug}`} className="inline-block rounded-full bg-[#1e263d] px-5 py-2.5 text-xs font-bold text-white">
                       Get a quote
                     </Link>
                   </td>
@@ -138,7 +138,7 @@ export default function PackagesFaq() {
         <h2 className={heading}>Frequently asked questions</h2>
         <div className="mt-8 space-y-3">
           {faqs.map(([q, a]) => (
-            <details key={q} className="group rounded-xl border-2 border-[#363a53] bg-white p-5 text-[#363a53]">
+            <details key={q} className="group rounded-xl border-2 border-[#1e263d] bg-white p-5 text-[#1e263d]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                 {q}
                 <Plus className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />

@@ -83,22 +83,22 @@ export default function ServicesShowcase() {
               <li key={s.slug}>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#363a53] bg-white text-[#363a53] transition-shadow hover:shadow-[8px_8px_0_#d9a014] focus-visible:shadow-[8px_8px_0_#d9a014]"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] transition-shadow hover:shadow-[8px_8px_0_#9a6200] focus-visible:shadow-[8px_8px_0_#9a6200]"
                 >
                   <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
-                  <div className="flex flex-1 flex-col gap-3 border-t-2 border-[#363a53] p-5">
+                  <div className="flex flex-1 flex-col gap-3 border-t-2 border-[#1e263d] p-5">
                     <h2 className="m-0 flex items-start gap-3 text-xl font-bold leading-snug">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#d9a014]">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#9a6200] text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <span className="self-center">{s.title}</span>
                     </h2>
-                    <p className="m-0 text-sm leading-relaxed text-[#363a53]/80">{s.summary}</p>
+                    <p className="m-0 text-sm leading-relaxed text-[#1e263d]/80">{s.summary}</p>
                     <p className="m-0 mt-auto flex items-center gap-2 pt-2 text-sm font-semibold">
                       <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
                       {s.timeline}
                     </p>
-                    <span className="flex items-center justify-between rounded-lg bg-[#363a53] px-4 py-3 text-sm font-semibold text-white">
+                    <span className="flex items-center justify-between rounded-lg bg-[#1e263d] px-4 py-3 text-sm font-semibold text-white">
                       View details
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </span>

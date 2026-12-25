@@ -23,33 +23,33 @@ import { serviceIcons } from "../lib/icons";
 const megaCategoryStyles = {
   websites: {
     Icon: Code2,
-    iconColor: "#363a53",
-    barColor: "#d9a014",
-    rowBg: "#fdf7e6",
-    rowHover: "#fbedc4",
-    badgeBg: "#fbedc4",
-    badgeText: "#765800",
-    arrowColor: "#363a53",
+    iconColor: "#1e263d",
+    barColor: "#9a6200",
+    rowBg: "#fff3d6",
+    rowHover: "#ffe9b8",
+    badgeBg: "#ffe9b8",
+    badgeText: "#9a6200",
+    arrowColor: "#1e263d",
   },
   industry: {
     Icon: Layers,
-    iconColor: "#363a53",
-    barColor: "#d9a014",
-    rowBg: "#fdf7e6",
-    rowHover: "#fbedc4",
-    badgeBg: "#fbedc4",
-    badgeText: "#765800",
-    arrowColor: "#363a53",
+    iconColor: "#1e263d",
+    barColor: "#9a6200",
+    rowBg: "#fff3d6",
+    rowHover: "#ffe9b8",
+    badgeBg: "#ffe9b8",
+    badgeText: "#9a6200",
+    arrowColor: "#1e263d",
   },
   marketing: {
     Icon: BarChart3,
-    iconColor: "#363a53",
-    barColor: "#d9a014",
-    rowBg: "#fdf7e6",
-    rowHover: "#fbedc4",
-    badgeBg: "#fbedc4",
-    badgeText: "#765800",
-    arrowColor: "#363a53",
+    iconColor: "#1e263d",
+    barColor: "#9a6200",
+    rowBg: "#fff3d6",
+    rowHover: "#ffe9b8",
+    badgeBg: "#ffe9b8",
+    badgeText: "#9a6200",
+    arrowColor: "#1e263d",
   },
 };
 
@@ -239,15 +239,15 @@ export function Header() {
                       {cat.id === "websites" && (
                         <ul className="mega-highlights">
                           <li>
-                            <CheckCircle2 size={15} color="#6771a9" aria-hidden="true" />
+                            <CheckCircle2 size={15} color="#6776a9" aria-hidden="true" />
                             <span>Responsive &amp; Modern Design</span>
                           </li>
                           <li>
-                            <CheckCircle2 size={15} color="#6771a9" aria-hidden="true" />
+                            <CheckCircle2 size={15} color="#6776a9" aria-hidden="true" />
                             <span>Fast &amp; Secure Websites</span>
                           </li>
                           <li>
-                            <CheckCircle2 size={15} color="#6771a9" aria-hidden="true" />
+                            <CheckCircle2 size={15} color="#6776a9" aria-hidden="true" />
                             <span>Business Focused Solutions</span>
                           </li>
                         </ul>
@@ -263,11 +263,11 @@ export function Header() {
                 >
                   <path
                     d="M0,42 C180,14 320,62 520,34 C720,6 840,46 960,22 L960,64 L0,64 Z"
-                    fill="rgba(231,233,242, 0.55)"
+                    fill="rgba(243,240,233, 0.55)"
                   />
                   <path
                     d="M0,52 C220,28 420,64 660,36 C810,18 900,48 960,36 L960,64 L0,64 Z"
-                    fill="rgba(213,216,232, 0.45)"
+                    fill="rgba(213,217,232, 0.45)"
                   />
                 </svg>
               </div>

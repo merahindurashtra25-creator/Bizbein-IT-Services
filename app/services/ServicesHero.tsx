@@ -8,11 +8,11 @@ import QuickQuote from "@/components/QuickQuote";
 
 // name, glow 1, glow 2, particle colour, particle kind
 const SEASONS = [
-  ["Spring", "#5b2b52", "#2d314a", "#f58fb0", "leaf"],
-  ["Summer", "#393e5e", "#8a6914", "#ffe4a0", "dot"],
-  ["Monsoon", "#373c5b", "#2e324c", "#99a0c6", "rain"],
+  ["Spring", "#5b2b52", "#1a2135", "#f58fb0", "leaf"],
+  ["Summer", "#212944", "#8a6914", "#ffe4a0", "dot"],
+  ["Monsoon", "#202842", "#1b2137", "#99a4c6", "rain"],
   ["Autumn", "#5a2442", "#8a6812", "#e0662a", "leaf"],
-  ["Winter", "#313651", "#393f60", "#ffffff", "snow"],
+  ["Winter", "#1d243a", "#222a45", "#faf8f3", "snow"],
 ];
 const image = (slug: string) => `/images/services/${slug}.jpg`;
 
@@ -216,7 +216,7 @@ export default function ServicesHero() {
   const [name, a, b] = SEASONS[season];
 
   return (
-    <section ref={root} className="relative bg-[#15161b] text-white">
+    <section ref={root} className="relative bg-[#0b0d16] text-white">
       {/* stays on screen only while this section is in view */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       <div className="sticky top-0 h-screen overflow-hidden">
@@ -236,7 +236,7 @@ export default function ServicesHero() {
           <h1 className="font-serif text-[clamp(32px,3.6vw,60px)] leading-[1.1]">We Make Good Websites</h1>
           <div ref={frameBox} aria-hidden="true" className="aspect-video w-full overflow-hidden rounded-2xl border border-white/20 bg-black/25" />
         </div>
-        <div id="enquiry" className="w-full max-w-md self-center justify-self-center text-[#363a53]">
+        <div id="enquiry" className="w-full max-w-md self-center justify-self-center text-[#1e263d]">
           <QuickQuote source="services" />
         </div>
       </div>

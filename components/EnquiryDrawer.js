@@ -52,7 +52,7 @@ export default function EnquiryDrawer({ children }) {
 
       <aside
         aria-label="Free consultation"
-        className={`fixed right-0 top-[106px] z-30 rounded-l-2xl bg-[#363a53] p-1.5 text-white shadow-xl transition-[transform,visibility] duration-500 md:top-28 md:w-72 md:p-5 ${
+        className={`fixed right-0 top-[106px] z-30 rounded-l-2xl bg-[#1e263d] p-1.5 text-white shadow-xl transition-[transform,visibility] duration-500 md:top-28 md:w-72 md:p-5 ${
           inView ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
@@ -69,7 +69,7 @@ export default function EnquiryDrawer({ children }) {
         ref={dialog}
         aria-labelledby="enquiry-title"
         onClick={(e) => e.target === dialog.current && dialog.current.close()}
-        className="fixed inset-0 my-auto ml-auto mr-3 h-fit max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[460px] overflow-y-auto overscroll-contain rounded-2xl border-0 bg-white p-0 text-[#363a53] shadow-2xl backdrop:bg-black/50"
+        className="fixed inset-0 my-auto ml-auto mr-3 h-fit max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[460px] overflow-y-auto overscroll-contain rounded-2xl border-0 bg-white p-0 text-[#1e263d] shadow-2xl backdrop:bg-black/50"
       >
         <form className="form !gap-3 p-5 [&_.f]:!m-0 [&_.f]:!gap-1 [&_.f]:text-sm [&_input]:!py-2 [&_select]:!py-2 [&_textarea]:!py-2" onSubmit={onSubmit}>
           <div className="flex items-center justify-between gap-4">

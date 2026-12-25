@@ -37,7 +37,7 @@ export default function ServiceDetailPage({ params }) {
 
   return (
     <main>
-      <section className="phero">
+      <section className="phero svc">
         <Network />
         <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
           <p className="crumb m-0 lg:col-span-2">
@@ -49,12 +49,12 @@ export default function ServiceDetailPage({ params }) {
               {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={44} />}
               <h1 className="h1 !m-0 !text-3xl sm:!text-4xl xl:!text-5xl !leading-[44px]">{service.title}</h1>
             </div>
-            {extra && <p className="text-xl font-bold text-[#765800]">{extra.tagline}</p>}
+            {extra && <p className="text-xl font-bold text-[#9a6200]">{extra.tagline}</p>}
             <p className="lead">{service.summary}</p>
             <img
               src={`/images/services/${service.slug}.jpg`}
               alt=""
-              className="mt-6 aspect-[16/9] w-full rounded-2xl border-2 border-[#363a53] object-cover shadow-[8px_8px_0_#d9a014]"
+              className="mt-6 aspect-[16/9] w-full rounded-2xl border-2 border-[#1e263d] object-cover shadow-[8px_8px_0_#9a6200]"
             />
           </div>
           <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
@@ -79,8 +79,8 @@ export default function ServiceDetailPage({ params }) {
                 <h2>How it works</h2>
                 <ol className="m-0 mb-10 grid list-none gap-4 p-0 sm:grid-cols-3">
                   {extra.steps.map((step, i) => (
-                    <li key={step} className="rounded-xl border-2 border-[#363a53] p-4">
-                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#d9a014] font-bold">{i + 1}</span>
+                    <li key={step} className="rounded-xl border-2 border-[#1e263d] p-4">
+                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#9a6200] font-bold text-white">{i + 1}</span>
                       {step}
                     </li>
                   ))}
@@ -95,7 +95,7 @@ export default function ServiceDetailPage({ params }) {
               <>
                 <h2 style={{ marginTop: 48 }}>Questions</h2>
                 {extra.faqs.map(([q, a]) => (
-                  <details key={q} className="mb-3 rounded-xl border-2 border-[#363a53] p-4">
+                  <details key={q} className="mb-3 rounded-xl border-2 border-[#1e263d] p-4">
                     <summary className="cursor-pointer font-semibold">{q}</summary>
                     <p className="m-0 mt-2">{a}</p>
                   </details>

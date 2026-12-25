@@ -16,12 +16,12 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "72px",
-          background: "linear-gradient(135deg, #16192b 0%, #353a58 100%)",
-          color: "#ffffff",
+          background: "linear-gradient(135deg, #0e121d 0%, #1f273f 100%)",
+          color: "#faf8f3",
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ fontSize: 28, fontWeight: 700, color: "#ffcd4d" }}>
+        <div style={{ fontSize: 28, fontWeight: 700, color: "#9a6200" }}>
           BIZBEIN TECHNOLOGIES · ZIRAKPUR, PUNJAB
         </div>
         <div style={{ fontSize: 64, fontWeight: 800, marginTop: 18, lineHeight: 1.1 }}>
