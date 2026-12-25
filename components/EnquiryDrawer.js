@@ -69,18 +69,20 @@ export default function EnquiryDrawer({ children }) {
         ref={dialog}
         aria-labelledby="enquiry-title"
         onClick={(e) => e.target === dialog.current && dialog.current.close()}
-        className="fixed inset-y-0 left-auto right-0 m-0 h-full max-h-none w-full max-w-md overflow-y-auto overscroll-contain border-0 bg-white p-0 text-[#363a53] shadow-2xl backdrop:bg-black/50"
+        className="fixed inset-0 my-auto ml-auto mr-3 h-fit max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[460px] overflow-y-auto overscroll-contain rounded-2xl border-0 bg-white p-0 text-[#363a53] shadow-2xl backdrop:bg-black/50"
       >
-        <form className="form p-6" onSubmit={onSubmit}>
+        <form className="form !gap-3 p-5 [&_.f]:!m-0 [&_.f]:!gap-1 [&_.f]:text-sm [&_input]:!py-2 [&_select]:!py-2 [&_textarea]:!py-2" onSubmit={onSubmit}>
           <div className="flex items-center justify-between gap-4">
-            <h2 id="enquiry-title" className="m-0 text-2xl">Send us your enquiry</h2>
+            <h2 id="enquiry-title" className="m-0 text-xl">Send us your enquiry</h2>
             <button type="button" aria-label="Close" className="rounded-full p-2 hover:bg-black/5" onClick={() => dialog.current.close()}>
               <X size={22} aria-hidden="true" />
             </button>
           </div>
           <label className="f">Full name<input required autoComplete="name" {...field("name")} /></label>
-          <label className="f">Email address<input required type="email" autoComplete="email" {...field("email")} /></label>
-          <label className="f">Phone number (optional)<input type="tel" autoComplete="tel" {...field("phone")} /></label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="f">Email<input required type="email" autoComplete="email" {...field("email")} /></label>
+            <label className="f">Phone (optional)<input type="tel" autoComplete="tel" {...field("phone")} /></label>
+          </div>
           <label className="f">
             Service you are interested in
             <select {...field("type")}>
@@ -90,7 +92,7 @@ export default function EnquiryDrawer({ children }) {
           </label>
           <label className="f">
             Tell us about your business and what you need
-            <textarea required rows="4" {...field("message")} />
+            <textarea required rows="3" {...field("message")} />
           </label>
           <RecaptchaBox onVerify={setToken} />
           <button className="btn" disabled={loading} style={{ justifyContent: "center" }}>
