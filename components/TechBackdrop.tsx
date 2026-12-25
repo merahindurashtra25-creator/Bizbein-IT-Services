@@ -14,7 +14,7 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
         }`}
         style={{
           backgroundImage: isDark
-            ? "linear-gradient(to right, rgba(240,185,41,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(240,185,41,0.18) 1px, transparent 1px)"
+            ? "linear-gradient(to right, rgba(217,160,20,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,160,20,0.18) 1px, transparent 1px)"
             : "linear-gradient(to right, rgba(57,63,96,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(57,63,96,0.06) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
           maskImage:
@@ -52,8 +52,8 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
       >
         <defs>
           <linearGradient id={`trace-${variant}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={isDark ? "#f0b929" : "#6771a9"} stopOpacity="0" />
-            <stop offset="50%" stopColor={isDark ? "#f0b929" : "#6771a9"} stopOpacity="0.8" />
+            <stop offset="0%" stopColor={isDark ? "#d9a014" : "#6771a9"} stopOpacity="0" />
+            <stop offset="50%" stopColor={isDark ? "#d9a014" : "#6771a9"} stopOpacity="0.8" />
             <stop offset="100%" stopColor="#f5ba23" stopOpacity="0" />
           </linearGradient>
         </defs>

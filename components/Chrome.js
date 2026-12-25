@@ -24,7 +24,7 @@ const megaCategoryStyles = {
   websites: {
     Icon: Code2,
     iconColor: "#363a53",
-    barColor: "#f0b929",
+    barColor: "#d9a014",
     rowBg: "#fdf7e6",
     rowHover: "#fbedc4",
     badgeBg: "#fbedc4",
@@ -34,7 +34,7 @@ const megaCategoryStyles = {
   industry: {
     Icon: Layers,
     iconColor: "#363a53",
-    barColor: "#f0b929",
+    barColor: "#d9a014",
     rowBg: "#fdf7e6",
     rowHover: "#fbedc4",
     badgeBg: "#fbedc4",
@@ -44,7 +44,7 @@ const megaCategoryStyles = {
   marketing: {
     Icon: BarChart3,
     iconColor: "#363a53",
-    barColor: "#f0b929",
+    barColor: "#d9a014",
     rowBg: "#fdf7e6",
     rowHover: "#fbedc4",
     badgeBg: "#fbedc4",
