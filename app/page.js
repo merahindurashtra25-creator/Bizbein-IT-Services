@@ -16,7 +16,6 @@ import { BuildShowcase, Network } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
 import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
-import WorkHelix from "../components/WorkHelix";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 
@@ -121,8 +120,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      <WorkHelix />
 
       <BuildShowcase />
 
