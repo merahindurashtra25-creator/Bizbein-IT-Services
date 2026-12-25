@@ -45,17 +45,27 @@ export default function AboutPage() {
                 key={member.name}
                 style={{ display: "grid", gridTemplateColumns: "104px 1fr", gap: 20, padding: "22px 0", borderTop: "1px solid var(--line)" }}
               >
-                <Image
-                  src={member.photo}
-                  alt={`${member.name}, ${member.role}`}
-                  width={104}
-                  height={104}
-                  className="avatar"
-                />
+                {member.photo ? (
+                  <Image
+                    src={member.photo}
+                    alt={`${member.name}, ${member.role}`}
+                    width={104}
+                    height={104}
+                    className="avatar"
+                  />
+                ) : (
+                  <div
+                    className="avatar"
+                    aria-hidden="true"
+                    style={{ width: 104, height: 104, display: "grid", placeItems: "center", fontSize: 32, fontWeight: 700, color: "var(--saffron-ink)" }}
+                  >
+                    {member.name.split(" ").map((w) => w[0]).join("")}
+                  </div>
+                )}
                 <div>
                   <h3 style={{ marginBottom: 2 }}>{member.name}</h3>
                   <p style={{ color: "var(--saffron-ink)", fontWeight: 700, margin: "0 0 6px" }}>{member.role}</p>
-                  <p style={{ color: "var(--mut)", marginBottom: 8 }}>{member.bio}</p>
+                  {member.bio && <p style={{ color: "var(--mut)", marginBottom: 8 }}>{member.bio}</p>}
                   <a className="textlink" href={member.linkedin} target="_blank" rel="noopener noreferrer">
                     LinkedIn profile
                   </a>
