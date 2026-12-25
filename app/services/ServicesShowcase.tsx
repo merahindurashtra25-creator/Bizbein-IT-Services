@@ -83,7 +83,7 @@ export default function ServicesShowcase() {
               <li key={s.slug} className="relative hover:z-10 focus-within:z-10">
                 <Link
                   href={`/services/${s.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] transition-[transform,box-shadow] duration-300 hover:scale-[1.06] hover:shadow-[8px_8px_0_#f8b50e] focus-visible:scale-[1.06] focus-visible:shadow-[8px_8px_0_#f8b50e] motion-reduce:transform-none motion-reduce:transition-none"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] transition-transform duration-300 hover:scale-[1.06] focus-visible:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none"
                 >
                   <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
                   <div className="flex flex-1 flex-col gap-3 border-t-2 border-[#1e263d] p-5">
