@@ -6,8 +6,9 @@ import { services } from "../lib/data";
 
 const EMPTY = { name: "", phone: "", type: "General enquiry" };
 
-export default function QuickQuote({ source = "home" }) {
-  const [form, setForm] = useState(EMPTY);
+export default function QuickQuote({ source = "home", service = "" }) {
+  const initial = service ? { ...EMPTY, type: service } : EMPTY;
+  const [form, setForm] = useState(initial);
   const [token, setToken] = useState("");
   const [status, setStatus] = useState({ type: "", text: "" });
   const [loading, setLoading] = useState(false);
@@ -29,7 +30,7 @@ export default function QuickQuote({ source = "home" }) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not send your request.");
-      setForm(EMPTY);
+      setForm(initial);
       setStatus({ type: "ok", text: "Request sent. We will call you within one working day." });
     } catch (err) {
       setStatus({ type: "err", text: err.message });

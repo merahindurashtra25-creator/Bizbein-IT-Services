@@ -2,6 +2,8 @@ import { Network } from "../../../components/Fx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gif from "../../../components/Gif";
+import QuickQuote from "../../../components/QuickQuote";
+import { serviceExtras } from "../../../lib/serviceExtras";
 import { serviceCategories, services } from "../../../lib/data";
 
 const serviceGifs = {
@@ -27,19 +29,31 @@ export default function ServiceDetailPage({ params }) {
   const service = services.find((s) => s.slug === params.slug);
   if (!service) notFound();
   const category = serviceCategories.find((c) => c.id === service.category);
+  const extra = serviceExtras[service.slug];
   const related = services.filter((s) => s.category === service.category && s.slug !== service.slug);
 
   return (
     <main>
       <section className="phero">
         <Network />
-        <div className="wrap">
-          <p className="crumb">
-            <Link href="/services">Services</Link> / {category?.title}
-          </p>
-          {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={72} />}
-          <h1 className="h1">{service.title}</h1>
-          <p className="lead">{service.summary}</p>
+        <div className="wrap grid items-start gap-10 lg:grid-cols-[1fr_380px]">
+          <div>
+            <p className="crumb">
+              <Link href="/services">Services</Link> / {category?.title}
+            </p>
+            {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={72} />}
+            <h1 className="h1">{service.title}</h1>
+            {extra && <p className="text-xl font-bold text-[#765800]">{extra.tagline}</p>}
+            <p className="lead">{service.summary}</p>
+            <img
+              src={`/images/services/${service.slug}.jpg`}
+              alt=""
+              className="mt-6 aspect-[16/9] w-full rounded-2xl border-2 border-[#363a53] object-cover shadow-[8px_8px_0_#d9a014]"
+            />
+          </div>
+          <div id="enquiry">
+            <QuickQuote key={service.slug} source={service.slug} service={service.title} />
+          </div>
         </div>
       </section>
 
@@ -54,8 +68,34 @@ export default function ServiceDetailPage({ params }) {
                 </li>
               ))}
             </ul>
+            {extra && (
+              <>
+                <h2>How it works</h2>
+                <ol className="m-0 mb-10 grid list-none gap-4 p-0 sm:grid-cols-3">
+                  {extra.steps.map((step, i) => (
+                    <li key={step} className="rounded-xl border-2 border-[#363a53] p-4">
+                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#d9a014] font-bold">{i + 1}</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+
             <h2>Ideal for</h2>
             <p className="lead">{service.idealFor}</p>
+
+            {extra && (
+              <>
+                <h2 style={{ marginTop: 48 }}>Questions</h2>
+                {extra.faqs.map(([q, a]) => (
+                  <details key={q} className="mb-3 rounded-xl border-2 border-[#363a53] p-4">
+                    <summary className="cursor-pointer font-semibold">{q}</summary>
+                    <p className="m-0 mt-2">{a}</p>
+                  </details>
+                ))}
+              </>
+            )}
 
             {related.length > 0 && (
               <>
@@ -88,7 +128,7 @@ export default function ServiceDetailPage({ params }) {
               </dd>
             </dl>
             <Link
-              href={`/contact?service=${service.slug}`}
+              href="#enquiry"
               className="btn"
               style={{ marginTop: 24, width: "100%", justifyContent: "center" }}
             >
