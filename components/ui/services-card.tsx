@@ -323,7 +323,7 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
             <span
               className={cn(
                 "inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all group-hover:gap-2.5",
-                service.accentButton ?? "from-[#1e263d] to-[#9a6200]",
+                service.accentButton ?? "from-[#1e263d] to-[#1e263d]",
               )}
             >
               View Details

@@ -83,12 +83,12 @@ export default function ServicesShowcase() {
               <li key={s.slug}>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] transition-shadow hover:shadow-[8px_8px_0_#9a6200] focus-visible:shadow-[8px_8px_0_#9a6200]"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] transition-shadow hover:shadow-[8px_8px_0_#f8b50e] focus-visible:shadow-[8px_8px_0_#f8b50e]"
                 >
                   <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
                   <div className="flex flex-1 flex-col gap-3 border-t-2 border-[#1e263d] p-5">
                     <h2 className="m-0 flex items-start gap-3 text-xl font-bold leading-snug">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#9a6200] text-white">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <span className="self-center">{s.title}</span>

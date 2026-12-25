@@ -9,9 +9,9 @@ import QuickQuote from "@/components/QuickQuote";
 // name, glow 1, glow 2, particle colour, particle kind
 const SEASONS = [
   ["Spring", "#5b2b52", "#1a2135", "#f58fb0", "leaf"],
-  ["Summer", "#212944", "#8a6914", "#ffe4a0", "dot"],
+  ["Summer", "#212944", "#f8b50e66", "#f8b50e", "dot"],
   ["Monsoon", "#202842", "#1b2137", "#99a4c6", "rain"],
-  ["Autumn", "#5a2442", "#8a6812", "#e0662a", "leaf"],
+  ["Autumn", "#5a2442", "#f8b50e66", "#e0662a", "leaf"],
   ["Winter", "#1d243a", "#222a45", "#faf8f3", "snow"],
 ];
 const image = (slug: string) => `/images/services/${slug}.jpg`;

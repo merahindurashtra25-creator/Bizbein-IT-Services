@@ -5,7 +5,7 @@
 .head { position: absolute; z-index: 1; top: 100px; left: 6vw; pointer-events: none; }
 .title { margin: 0; color: #1e263d; }
 .cue { display: inline-flex; align-items: center; gap: 10px; margin: 10px 0 0; font-weight: 600; color: #1e263d; }
-.cue span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #9a6200; animation: nudge 1.4s ease-in-out infinite; }
+.cue span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f8b50e; animation: nudge 1.4s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(6px); } }
 @media (max-width: 600px) { .head { top: 164px; } .title { font-size: 1.6rem; } .cue { font-size: 14px; } }
 .foot { position: absolute; z-index: 1; left: 6vw; right: 6vw; bottom: 80px; display: flex;
@@ -20,5 +20,5 @@
 .dots { display: flex; gap: 8px; width: 100%; }
 .dots button { flex: 1; max-width: 40px; height: 18px; border: 0; padding: 0; cursor: pointer;
   background: linear-gradient(transparent 7px, #1e263d33 7px 11px, transparent 11px); }
-.dots button[aria-current="true"] { background: linear-gradient(transparent 7px, #9a6200 7px 11px, transparent 11px); }
+.dots button[aria-current="true"] { background: linear-gradient(transparent 7px, #f8b50e 7px 11px, transparent 11px); }
 .grid a { color: #1e263d; }

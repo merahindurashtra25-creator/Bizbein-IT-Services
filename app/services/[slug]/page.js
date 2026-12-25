@@ -49,12 +49,12 @@ export default function ServiceDetailPage({ params }) {
               {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={44} />}
               <h1 className="h1 !m-0 !text-3xl sm:!text-4xl xl:!text-5xl !leading-[44px]">{service.title}</h1>
             </div>
-            {extra && <p className="text-xl font-bold text-[#9a6200]">{extra.tagline}</p>}
+            {extra && <p className="text-xl font-bold text-[#1e263d]">{extra.tagline}</p>}
             <p className="lead">{service.summary}</p>
             <img
               src={`/images/services/${service.slug}.jpg`}
               alt=""
-              className="mt-6 aspect-[16/9] w-full rounded-2xl border-2 border-[#1e263d] object-cover shadow-[8px_8px_0_#9a6200]"
+              className="mt-6 aspect-[16/9] w-full rounded-2xl border-2 border-[#1e263d] object-cover shadow-[8px_8px_0_#f8b50e]"
             />
           </div>
           <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
@@ -80,7 +80,7 @@ export default function ServiceDetailPage({ params }) {
                 <ol className="m-0 mb-10 grid list-none gap-4 p-0 sm:grid-cols-3">
                   {extra.steps.map((step, i) => (
                     <li key={step} className="rounded-xl border-2 border-[#1e263d] p-4">
-                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#9a6200] font-bold text-white">{i + 1}</span>
+                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#f8b50e] font-bold text-[#1e263d]">{i + 1}</span>
                       {step}
                     </li>
                   ))}

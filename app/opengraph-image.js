@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ fontSize: 28, fontWeight: 700, color: "#9a6200" }}>
+        <div style={{ fontSize: 28, fontWeight: 700, color: "#1e263d" }}>
           BIZBEIN TECHNOLOGIES · ZIRAKPUR, PUNJAB
         </div>
         <div style={{ fontSize: 64, fontWeight: 800, marginTop: 18, lineHeight: 1.1 }}>

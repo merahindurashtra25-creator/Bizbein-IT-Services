@@ -14,7 +14,7 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
         }`}
         style={{
           backgroundImage: isDark
-            ? "linear-gradient(to right, rgba(154,98,0,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(154,98,0,0.18) 1px, transparent 1px)"
+            ? "linear-gradient(to right, rgba(248,181,14,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(248,181,14,0.18) 1px, transparent 1px)"
             : "linear-gradient(to right, rgba(34,42,69,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,42,69,0.06) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
           maskImage:
@@ -37,8 +37,8 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
         className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full blur-3xl animate-[driftSlow_18s_ease-in-out_infinite_reverse]"
         style={{
           background: isDark
-            ? "radial-gradient(circle, rgba(154,98,0,0.18), transparent 70%)"
-            : "radial-gradient(circle, rgba(154,98,0,0.12), transparent 70%)",
+            ? "radial-gradient(circle, rgba(248,181,14,0.18), transparent 70%)"
+            : "radial-gradient(circle, rgba(248,181,14,0.12), transparent 70%)",
         }}
       />
 
@@ -52,9 +52,9 @@ export default function TechBackdrop({ variant = "light" }: { variant?: "light" 
       >
         <defs>
           <linearGradient id={`trace-${variant}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={isDark ? "#9a6200" : "#6776a9"} stopOpacity="0" />
-            <stop offset="50%" stopColor={isDark ? "#9a6200" : "#6776a9"} stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#9a6200" stopOpacity="0" />
+            <stop offset="0%" stopColor={isDark ? "#f8b50e" : "#6776a9"} stopOpacity="0" />
+            <stop offset="50%" stopColor={isDark ? "#f8b50e" : "#6776a9"} stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#f8b50e" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path

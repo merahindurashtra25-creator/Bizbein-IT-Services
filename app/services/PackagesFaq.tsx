@@ -77,7 +77,7 @@ export default function PackagesFaq() {
               <ul className="m-0 my-5 list-none space-y-2 p-0 text-sm">
                 {p.points.map((point) => (
                   <li key={point} className="flex gap-2">
-                    <Check className="h-5 w-5 shrink-0 text-[#9a6200]" aria-hidden="true" />
+                    <Check className="h-5 w-5 shrink-0 text-[#1e263d]" aria-hidden="true" />
                     {point}
                   </li>
                 ))}
@@ -95,13 +95,13 @@ export default function PackagesFaq() {
         <p className="m-0 mt-3 text-center text-sm text-muted-foreground">
           Indicative price ranges. Your final price is confirmed in a written plan.
         </p>
-        <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] shadow-[8px_8px_0_#9a6200]">
+        <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] shadow-[8px_8px_0_#f8b50e]">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead className="bg-[#1e263d] text-white">
               <tr>
                 <th scope="col" className="p-5 text-left">Feature</th>
                 {packages.map((p, i) => (
-                  <th key={p.slug} scope="col" className={`p-5 text-base ${i === popular ? "bg-[#9a6200] text-white" : ""}`}>
+                  <th key={p.slug} scope="col" className={`p-5 text-base ${i === popular ? "bg-[#f8b50e] text-[#1e263d]" : ""}`}>
                     {p.name}
                     {i === popular && <span className="block text-xs font-medium uppercase tracking-wider">Most popular</span>}
                   </th>
