@@ -1,26 +1,29 @@
 import Link from "next/link";
 import { Check, Minus, Plus } from "lucide-react";
 
-// Change "Custom quote" to your starting price, e.g. "From ₹X".
+// Market price ranges. Edit "price" here; the cards and the table both update.
 const packages = [
   {
     name: "Single Page",
     slug: "single-page-websites",
-    price: "Custom quote",
+    price: "₹8,000 – ₹20,000",
+    best: "Launches and personal brands",
     timeline: "3–7 days",
     points: ["One page with all key sections", "Click-to-call, WhatsApp and enquiry form", "Basic on-page SEO"],
   },
   {
     name: "Business",
     slug: "multi-page-websites",
-    price: "Custom quote",
+    price: "₹25,000 – ₹1,00,000",
+    best: "Growing businesses",
     timeline: "2–4 weeks",
     points: ["Custom design for 5–15 pages", "Admin panel or CMS", "SEO-ready structure and sitemap"],
   },
   {
     name: "Online Store",
     slug: "ecommerce-websites",
-    price: "Custom quote",
+    price: "₹60,000 – ₹3,00,000",
+    best: "Selling online",
     timeline: "4–8 weeks",
     points: ["Catalogue, cart and checkout", "UPI, cards, net banking and COD", "Order, stock and coupon dashboard"],
   },
@@ -28,6 +31,8 @@ const packages = [
 
 // Columns follow the order of the packages above.
 const rows: [string, (string | boolean)[]][] = [
+  ["Price range", packages.map((p) => p.price)],
+  ["Best for", packages.map((p) => p.best)],
   ["Typical timeline", packages.map((p) => p.timeline)],
   ["Pages", ["1", "5–15", "Store pages"]],
   ["Mobile-friendly design", [true, true, true]],
@@ -35,6 +40,9 @@ const rows: [string, (string | boolean)[]][] = [
   ["Blog", [false, true, false]],
   ["Online payments", [false, false, true]],
 ];
+
+// Column highlighted as the recommended choice.
+const popular = 1;
 
 const faqs = [
   ["How much will my website cost?", "It depends on the pages and features you need. Every project starts with a free call, followed by a written plan with timeline and pricing."],
@@ -83,26 +91,44 @@ export default function PackagesFaq() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-14">
-        <h2 className={heading}>Compare</h2>
-        <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-[#363a53] bg-white text-[#363a53]">
-          <table className="w-full min-w-[560px] border-collapse text-sm">
+        <h2 className={heading}>Compare packages</h2>
+        <p className="m-0 mt-3 text-center text-sm text-muted-foreground">
+          Indicative price ranges. Your final price is confirmed in a written plan.
+        </p>
+        <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-[#363a53] bg-white text-[#363a53] shadow-[8px_8px_0_#d9a014]">
+          <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead className="bg-[#363a53] text-white">
               <tr>
-                <th scope="col" className="p-4 text-left">Feature</th>
-                {packages.map((p) => (
-                  <th key={p.slug} scope="col" className="p-4">{p.name}</th>
+                <th scope="col" className="p-5 text-left">Feature</th>
+                {packages.map((p, i) => (
+                  <th key={p.slug} scope="col" className={`p-5 text-base ${i === popular ? "bg-[#d9a014] text-[#181b2e]" : ""}`}>
+                    {p.name}
+                    {i === popular && <span className="block text-xs font-medium uppercase tracking-wider">Most popular</span>}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {rows.map(([label, values]) => (
-                <tr key={label} className="border-t border-[#363a53]/20">
-                  <th scope="row" className="p-4 text-left font-medium">{label}</th>
+                <tr key={label} className="border-t border-[#363a53]/15">
+                  <th scope="row" className="p-4 text-left font-semibold">{label}</th>
                   {values.map((v, i) => (
-                    <td key={i} className="p-4 text-center"><Cell value={v} /></td>
+                    <td key={i} className={`p-4 text-center ${i === popular ? "bg-[#fdf7e6]" : ""} ${label === "Price range" ? "text-base font-bold" : ""}`}>
+                      <Cell value={v} />
+                    </td>
                   ))}
                 </tr>
               ))}
+              <tr className="border-t border-[#363a53]/15">
+                <td />
+                {packages.map((p, i) => (
+                  <td key={p.slug} className={`p-4 text-center ${i === popular ? "bg-[#fdf7e6]" : ""}`}>
+                    <Link href={`/contact?service=${p.slug}`} className="inline-block rounded-full bg-[#363a53] px-5 py-2.5 text-xs font-bold text-white">
+                      Get a quote
+                    </Link>
+                  </td>
+                ))}
+              </tr>
             </tbody>
           </table>
         </div>
