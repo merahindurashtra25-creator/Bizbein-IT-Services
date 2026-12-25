@@ -7,7 +7,7 @@ import Captions from "./Captions";
 import s from "./genz.module.css";
 
 export const metadata = {
-  title: "Gen Z Social Media & Marketing Ideas",
+  title: "Socially Unhinged: Gen Z Social Media Ideas",
   description:
     "Gen Z content and marketing ideas for brands: Reel formats, campaign ideas, what to stop doing. No boring corporate talk.",
   alternates: { canonical: "/genz" },
@@ -39,16 +39,34 @@ const icks = [
   ["Stuffing 5 slang words in one caption", "One, max. Otherwise it’s cringe"],
 ];
 
+const stickers = ["🔥", "👀", "💅", "✨ no cap", "😭", "slay 💖"];
+
+function Marquee({ words, reverse }) {
+  return (
+    <div className={`${s.marquee} ${reverse ? s.reverse : ""}`} aria-hidden="true">
+      <div className={s.track}>
+        {[0, 1].map((copy) => (
+          <span key={copy}>{`${words} ✦ `.repeat(3)}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function GenZPage() {
   return (
     <main className={s.page}>
       <section className={s.hero}>
+        {stickers.map((x) => (
+          <span key={x} className={s.sticker} aria-hidden="true">{x}</span>
+        ))}
         <div className={`wrap ${s.heroGrid}`}>
           <div>
-            <h1 className={s.title}>Your brand’s posts are lowkey mid. Let’s fix that.</h1>
+            <p className={s.brand}>Socially Unhinged</p>
+            <h1 className={s.title}>We’re not here to blend in. We’re here to break the scroll.</h1>
             <p className={s.sub}>
-              Gen Z can smell an ad from a mile away and they WILL scroll. Here’s the tea on
-              social media and marketing that actually slaps. No boomer brochure energy, promise.
+              Your brand’s posts are lowkey mid. Let’s fix that with social media and marketing
+              that actually slaps.
             </p>
             <a href="#plays" className={s.pill}>Show me the tea</a>
           </div>
@@ -56,14 +74,16 @@ export default function GenZPage() {
         </div>
       </section>
 
+      <Marquee words="Break the scroll ✦ Be unhinged ✦ No boring posts" />
+
       <section id="plays" className={`wrap ${s.sec}`}>
         <h2 className={s.h2}>Ideas that understood the assignment</h2>
         <div className={s.plays}>
           {plays.map(([name, text]) => (
-            <article key={name} className={s.play}>
-              <h3>{name}</h3>
+            <details key={name} className={s.play}>
+              <summary><h3>{name}</h3></summary>
               <p>{text}</p>
-            </article>
+            </details>
           ))}
         </div>
       </section>
@@ -110,6 +130,8 @@ export default function GenZPage() {
           <Captions />
         </div>
       </section>
+
+      <Marquee words="Post it ✦ Stay weird ✦ Let the comments cook" reverse />
 
       <section className={s.outro}>
         <div className="wrap">
