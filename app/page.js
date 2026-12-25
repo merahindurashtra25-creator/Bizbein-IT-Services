@@ -19,7 +19,7 @@ import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
-import { galleryProjects } from "../components/workItems";
+import WorkShowcase from "../components/WorkShowcase";
 
 const offerVisuals = {
   websites: {
@@ -187,17 +187,7 @@ export default function Home() {
 
       <IndustryGrid />
 
-      <section className="wrap sec">
-        <h2>Explore our work</h2>
-        <div className="home-work">
-          {galleryProjects.slice(0, 6).map((g) => (
-            <Link key={g.src} href="/gallery">
-              <img src={g.src} alt={g.alt} loading="lazy" />
-              <span>{g.caption}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <WorkShowcase />
 
       <BuildShowcase />
 
