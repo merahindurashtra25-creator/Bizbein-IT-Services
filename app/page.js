@@ -18,6 +18,7 @@ import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
 import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
+import { galleryProjects } from "../components/workItems";
 
 const offerVisuals = {
   websites: {
@@ -121,82 +122,14 @@ export default function Home() {
         </div>
       </section>
 
-      <BuildShowcase />
-
-
-      <section className="offer-band" aria-labelledby="offer-title">
-        <TechBackdrop variant="light" />
-        <div className="wrap sec offer">
-          <div className="offer-intro">
-            <span className="eyebrow">Transparent timelines</span>
-            <h2 id="offer-title">What we build, and how fast</h2>
-            <p className="sub">Typical delivery time for each service, with a clear plan before we start.</p>
-          </div>
-          <div className="offer-grid">
-            {serviceCategories.map((cat) => {
-              const vis = offerVisuals[cat.id] || offerVisuals.websites;
-              const CatIcon = vis.Icon;
-              return (
-                <div
-                  className="offer-card"
-                  key={cat.id}
-                  style={{
-                    "--offer-accent": vis.accent,
-                    "--offer-soft": vis.softBg,
-                    "--offer-pill-bg": vis.pillBg,
-                    "--offer-pill-text": vis.pillText,
-                  }}
-                >
-                  <div className="offer-media">
-                    <img src={vis.image} alt={cat.title} loading="lazy" />
-                    <div className="offer-media-scrim" />
-                    <span className="offer-icon-badge">
-                      <CatIcon size={20} aria-hidden="true" />
-                    </span>
-                  </div>
-                  <div className="offer-body">
-                    <h3>{cat.title}</h3>
-                    <p className="offer-blurb">{cat.blurb}</p>
-                    <ul>
-                      {services
-                        .filter((s) => s.category === cat.id)
-                        .map((s) => {
-                          const SvcIcon = serviceIcons[s.slug] || CatIcon;
-                          return (
-                            <li key={s.slug}>
-                              <Link href={`/services/${s.slug}`}>
-                                <span className="offer-row-left">
-                                  <SvcIcon size={16} aria-hidden="true" />
-                                  <span>{s.title.replace(/ \(.*\)/, "")}</span>
-                                </span>
-                                <span className="offer-row-right">
-                                  <b>{s.timeline.replace(/ \(.*\)/, "")}</b>
-                                  <ChevronRight size={14} aria-hidden="true" />
-                                </span>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                    </ul>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+      <section className="wrap sec home-about">
+        <div>
+          <h2>Websites that look good and bring enquiries</h2>
+          <p className="lead">BizBein Technologies is a Zirakpur team that designs, builds and markets websites for businesses across India. You get one team from the first call to launch and support.</p>
+          <Link className="btn" href="/about">About us</Link>
         </div>
+        <img src="/images/hero-dev.jpg" alt="Developer at work" loading="lazy" />
       </section>
-
-      <div className="marquee" aria-label="Tools and features we work with">
-        <div className="track">
-          {[0, 1].map((k) => (
-            <ul key={k} aria-hidden={k === 1 ? "true" : undefined}>
-              {tools.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
 
       <section className="svc-section" id="services">
         <TechBackdrop variant="light" />
@@ -282,6 +215,21 @@ export default function Home() {
           </InView>
         </div>
       </section>
+
+      <section className="wrap sec">
+        <h2>Explore our work</h2>
+        <div className="home-work">
+          {galleryProjects.slice(0, 6).map((g) => (
+            <Link key={g.src} href="/gallery">
+              <img src={g.src} alt={g.alt} loading="lazy" />
+              <span>{g.caption}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <BuildShowcase />
+
 
       <section className="wrap sec">
         <div className="proc-head">
