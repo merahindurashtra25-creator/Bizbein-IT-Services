@@ -187,7 +187,14 @@ export default function WorkHelix() {
   return (
     <section ref={section} className={flat ? s.flat : s.section} aria-labelledby="work-title">
       <div className={s.stage}>
-        <h2 id="work-title" className={s.title}>See it live</h2>
+        <div className={s.head}>
+          <h2 id="work-title" className={s.title}>Our services, live</h2>
+          {!flat && (
+            <p className={s.cue}>
+              Scroll down to explore services <span aria-hidden="true">↓</span>
+            </p>
+          )}
+        </div>
         {flat ? (
           <ul className={s.grid}>
             {items.map((i) => (

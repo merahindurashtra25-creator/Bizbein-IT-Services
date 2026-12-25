@@ -52,15 +52,15 @@ export default function EnquiryDrawer({ children }) {
 
       <aside
         aria-label="Free consultation"
-        className={`fixed right-0 top-40 z-30 rounded-l-2xl bg-[#363a53] p-3 text-white shadow-xl transition-[transform,visibility] duration-500 md:top-28 md:w-72 md:p-5 ${
+        className={`fixed right-0 top-[106px] z-30 rounded-l-2xl bg-[#363a53] p-1.5 text-white shadow-xl transition-[transform,visibility] duration-500 md:top-28 md:w-72 md:p-5 ${
           inView ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
-        <p className="m-0 hidden text-lg font-bold leading-snug md:block">Not sure which website you need?</p>
+        <p className="m-0 hidden text-lg font-bold leading-snug md:block">Ready to grow your business online?</p>
         <p className="mb-4 mt-2 hidden text-sm text-white/80 md:block">
-          Talk to our team. The first call is free.
+          Websites, SEO and digital marketing. Your first call is free.
         </p>
-        <button type="button" className="btn" onClick={() => dialog.current.showModal()}>
+        <button type="button" className="btn max-md:!px-3 max-md:!py-2 max-md:!text-sm" onClick={() => dialog.current.showModal()}>
           Consult with us <ArrowRight size={18} aria-hidden="true" />
         </button>
       </aside>
