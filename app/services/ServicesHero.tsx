@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import * as THREE from "three";
 import { services } from "@/lib/data";
+import QuickQuote from "@/components/QuickQuote";
 
 // name, glow 1, glow 2, particle colour, particle kind
 const SEASONS = [
@@ -111,12 +112,12 @@ export default function ServicesHero() {
       camera.updateProjectionMatrix();
     };
 
-    // poses along the section: x, y, z, turn, tilt
+    // poses along the section: x, y, z, turn, tilt. Starts on the left, beside the form.
     const poses = [
-      [2.3, -0.6, 1.5, -0.55, 0.22],
-      [0.9, -1, 0, 0.65, 0.38],
-      [0, -0.9, -0.5, -0.6, 0.3],
-      [-1.4, -1.1, 1.5, 0.6, 0.18],
+      [-2.6, -1.4, 1.2, 0.5, 0.22],
+      [2.3, -0.8, 1, -0.6, 0.3],
+      [1.8, -0.9, -0.5, -0.6, 0.3],
+      [1.4, -1.1, 1.5, -0.55, 0.18],
     ];
     const current = [...poses[0]];
     let open = 0;
@@ -152,7 +153,9 @@ export default function ServicesHero() {
       });
       open += (1 - open) * 0.025;
       const narrow = width < 800;
-      laptop.position.set(narrow ? current[0] * 0.2 : current[0], current[1] + (still ? 0 : Math.sin(t / 1100) * 0.08), current[2] - (narrow ? 5 : 0));
+      const fit = narrow ? 1 : Math.min(1, camera.aspect / 1.9); // keeps it in its half on smaller screens
+      laptop.scale.setScalar(fit);
+      laptop.position.set(narrow ? 0 : current[0] * (camera.aspect / 2), current[1] + (still ? 0 : Math.sin(t / 1100) * 0.08), current[2] - (narrow ? 5 : 0));
       laptop.rotation.set(current[4] + (still ? 0 : mouse.y * 0.15), current[3] + (still ? 0 : mouse.x * 0.3), 0);
       lid.rotation.x = 1.5 - open * 1.72;
       const map = textures[hovered.current ?? activeRef.current];
@@ -201,8 +204,14 @@ export default function ServicesHero() {
       </div>
       </div>
 
-      <div className="relative flex min-h-screen flex-col justify-center px-[8vw]">
-        <h1 className="w-min text-right font-serif text-[clamp(56px,9vw,132px)] leading-[0.95]">We Make Good Websites</h1>
+      <div className="relative grid min-h-screen gap-8 px-[6vw] pb-12 pt-24 lg:grid-cols-2">
+        {/* left: heading, with the 3D laptop showing through below it */}
+        <h1 className="pointer-events-none min-h-[60vh] font-serif text-[clamp(40px,4.4vw,76px)] leading-[1.05] lg:min-h-0">
+          We Make Good Websites
+        </h1>
+        <div id="enquiry" className="w-full max-w-md self-center justify-self-center text-[#363a53]">
+          <QuickQuote source="services" />
+        </div>
       </div>
 
       <ul className="relative min-h-screen py-[30vh]">
