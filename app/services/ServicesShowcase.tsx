@@ -8,6 +8,7 @@ import { serviceCategories, services } from "@/lib/data";
 import { serviceIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import ServicesHero from "./ServicesHero";
+import WorkHelix from "@/components/WorkHelix";
 
 const cardThemes = [
   {
@@ -100,6 +101,7 @@ export default function ServicesShowcase() {
 
   return (
     <main className="w-full bg-background text-foreground">
+      <WorkHelix />
       <ServicesHero />
 
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-10 text-center">
