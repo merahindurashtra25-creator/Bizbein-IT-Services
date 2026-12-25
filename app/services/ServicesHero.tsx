@@ -20,6 +20,7 @@ export default function ServicesHero() {
   const root = React.useRef<HTMLElement>(null);
   const gl = React.useRef<HTMLDivElement>(null);
   const fx = React.useRef<HTMLCanvasElement>(null);
+  const frameBox = React.useRef<HTMLDivElement>(null);
   const hovered = React.useRef<number | null>(null);
   const [active, setActive] = React.useState(0);
   const [season, setSeason] = React.useState(0);
@@ -102,7 +103,23 @@ export default function ServicesHero() {
       renderer = null; // no WebGL: titles and particles still work
     }
 
+    // the same laptop, drawn inside the box on the first screen
+    const host = frameBox.current!;
+    let boxRenderer: THREE.WebGLRenderer | null = null;
+    const boxCamera = new THREE.PerspectiveCamera(35, 16 / 9, 0.1, 100);
+    boxCamera.position.z = 7.2;
+    try {
+      boxRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      boxRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      host.appendChild(boxRenderer.domElement);
+    } catch {
+      boxRenderer = null;
+    }
+
     const resize = () => {
+      boxRenderer?.setSize(host.clientWidth, host.clientHeight);
+      boxCamera.aspect = host.clientWidth / host.clientHeight;
+      boxCamera.updateProjectionMatrix();
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       canvas.width = w;
@@ -112,9 +129,9 @@ export default function ServicesHero() {
       camera.updateProjectionMatrix();
     };
 
-    // poses along the section: x, y, z, turn, tilt. Starts on the left, beside the form.
+    // poses along the section: x, y, z, turn, tilt. The first screen shows it in the box instead.
     const poses = [
-      [-2.6, -1.4, 1.2, 0.5, 0.22],
+      [2.3, -0.6, 1.5, -0.55, 0.22],
       [2.3, -0.8, 1, -0.6, 0.3],
       [1.8, -0.9, -0.5, -0.6, 0.3],
       [1.4, -1.1, 1.5, -0.55, 0.18],
@@ -160,7 +177,14 @@ export default function ServicesHero() {
       lid.rotation.x = 1.5 - open * 1.72;
       const map = textures[hovered.current ?? activeRef.current];
       if (screen.map !== map) screen.map = map;
-      renderer?.render(scene, camera);
+      const inBox = host.getBoundingClientRect().bottom > 80;
+      gl.current!.style.opacity = inBox ? "0" : "1";
+      if (inBox) {
+        laptop.scale.setScalar(1);
+        laptop.position.set(0, -1.25, 0);
+        laptop.rotation.set(0.24, still ? 0.35 : 0.35 * Math.sin(t / 2200) + mouse.x * 0.3, 0);
+        boxRenderer?.render(scene, boxCamera);
+      } else renderer?.render(scene, camera);
       frame = requestAnimationFrame(draw);
     };
 
@@ -184,6 +208,8 @@ export default function ServicesHero() {
       textures.forEach((t) => t.dispose());
       renderer?.dispose();
       renderer?.domElement.remove();
+      boxRenderer?.dispose();
+      boxRenderer?.domElement.remove();
     };
   }, []);
 
@@ -205,10 +231,11 @@ export default function ServicesHero() {
       </div>
 
       <div className="relative grid min-h-screen gap-8 px-[6vw] pb-12 pt-24 lg:grid-cols-2">
-        {/* left: heading, with the 3D laptop showing through below it */}
-        <h1 className="pointer-events-none min-h-[60vh] font-serif text-[clamp(40px,4.4vw,76px)] leading-[1.05] lg:min-h-0">
-          We Make Good Websites
-        </h1>
+        {/* left: heading above the boxed 3D laptop */}
+        <div className="flex min-w-0 flex-col justify-center gap-6">
+          <h1 className="font-serif text-[clamp(32px,3.6vw,60px)] leading-[1.1]">We Make Good Websites</h1>
+          <div ref={frameBox} aria-hidden="true" className="aspect-video w-full overflow-hidden rounded-2xl border border-white/20 bg-black/25" />
+        </div>
         <div id="enquiry" className="w-full max-w-md self-center justify-self-center text-[#363a53]">
           <QuickQuote source="services" />
         </div>
