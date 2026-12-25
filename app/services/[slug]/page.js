@@ -8,9 +8,12 @@ import { serviceCategories, services } from "../../../lib/data";
 
 const serviceGifs = {
   "single-page-websites": "desktop",
+  "restaurant-hotel-websites": "heart",
+  "real-estate-websites": "sketch-browser",
+  "school-university-websites": "sketch-to-customer",
   "multi-page-websites": "wordpress",
   "ecommerce-websites": "api",
-  "instagram-handling": "heart",
+  "instagram-handling": "wifi",
   "seo": "spider",
   "digital-marketing": "globe",
 };
@@ -36,13 +39,16 @@ export default function ServiceDetailPage({ params }) {
     <main>
       <section className="phero">
         <Network />
-        <div className="wrap grid items-start gap-10 lg:grid-cols-[1fr_380px]">
+        <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
+          <p className="crumb m-0 lg:col-span-2">
+            <Link href="/services">Services</Link> / {category?.title}
+          </p>
           <div>
-            <p className="crumb">
-              <Link href="/services">Services</Link> / {category?.title}
-            </p>
-            {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={72} />}
-            <h1 className="h1">{service.title}</h1>
+            {/* top padding and height match the quote box heading, so both titles share a line */}
+            <div className="mb-4 flex items-start gap-4 lg:pt-[25px]">
+              {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={44} />}
+              <h1 className="h1 !m-0 !text-3xl sm:!text-4xl xl:!text-5xl !leading-[44px]">{service.title}</h1>
+            </div>
             {extra && <p className="text-xl font-bold text-[#765800]">{extra.tagline}</p>}
             <p className="lead">{service.summary}</p>
             <img
@@ -51,7 +57,7 @@ export default function ServiceDetailPage({ params }) {
               className="mt-6 aspect-[16/9] w-full rounded-2xl border-2 border-[#363a53] object-cover shadow-[8px_8px_0_#d9a014]"
             />
           </div>
-          <div id="enquiry">
+          <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
             <QuickQuote key={service.slug} source={service.slug} service={service.title} />
           </div>
         </div>
