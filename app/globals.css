@@ -776,3 +776,37 @@ body:has(main.home) .home-ind li a:is(:hover,:focus-visible){transform:translate
 .home-work a:is(:hover,:focus-visible) img{transform:scale(1.08)}
 .home-work a:is(:hover,:focus-visible) svg{background:var(--saffron);color:var(--navy);transform:rotate(45deg)}
 @keyframes work-in{from{opacity:0;transform:translateY(24px)}}
+
+/* Home stats strip: navy card that overlaps the hero */
+main.home .proof{background:none;border:0;position:relative;z-index:2;margin-top:-56px}
+main.home .proof .wrap{background:var(--navy);border-radius:18px;border-bottom:5px solid var(--saffron);box-shadow:0 24px 48px -24px rgba(35,38,58,.55);padding-top:12px;padding-bottom:12px}
+body:has(main.home) main.home .proof .wrap>div{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:20px 24px;border:0;border-left:1px solid rgba(255,255,255,.14)}
+body:has(main.home) main.home .proof .wrap>div:first-child{border-left:0}
+main.home .proof .proof-ico{grid-row:span 2;box-sizing:content-box;padding:13px;border-radius:12px;background:var(--saffron);color:var(--navy)}
+body:has(main.home) main.home .proof b{color:#fff;font-size:clamp(30px,3vw,42px)}
+body:has(main.home) main.home .proof .wrap>div>span{color:#d9dcea}
+@media (max-width:900px){
+  body:has(main.home) main.home .proof .wrap>div:nth-child(3){border-left:0}
+}
+@media (max-width:560px){
+  main.home .proof{margin-top:-28px}
+  main.home .proof .wrap{grid-template-columns:repeat(2,1fr)}
+  body:has(main.home) main.home .proof .wrap>div{grid-template-columns:1fr;row-gap:8px;padding:16px 8px;border:0}
+  main.home .proof .proof-ico{grid-row:auto}
+}
+body:has(main.home) main.home .proof b span{color:inherit}
+@media (max-width:560px){main.home .proof .wrap{margin:0 14px;padding-left:12px;padding-right:12px}}
+
+/* Home about: framed developer photo with labels */
+main.home .home-about .dev-frame{position:relative;margin:0;padding:12px;background:var(--navy);border-radius:24px;box-shadow:0 30px 60px -30px rgba(35,38,58,.6)}
+main.home .home-about .dev-frame img{display:block;width:100%;height:auto;margin:0;border-radius:14px;box-shadow:none;filter:saturate(1.08) contrast(1.04)}
+.dev-frame::before{content:"";position:absolute;right:-18px;bottom:-18px;width:55%;height:55%;border:solid var(--saffron);border-width:0 6px 6px 0;border-radius:0 0 30px 0}
+.dev-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 12px 28px -12px rgba(35,38,58,.55)}
+.dev-chip-top{top:32px;left:-22px;background:#fff;color:var(--navy)}
+.dev-chip-bottom{bottom:32px;right:-22px;background:var(--saffron);color:var(--navy)}
+@media (max-width:560px){
+  .dev-chip{font-size:13px;padding:8px 11px}
+  .dev-chip-top{left:4px;top:4px}
+  .dev-chip-bottom{right:4px;bottom:4px}
+  .dev-frame::before{display:none}
+}
