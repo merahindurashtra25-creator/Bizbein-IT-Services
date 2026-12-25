@@ -14,6 +14,7 @@ export default function sitemap() {
     "/internships",
     "/gallery",
     "/life-at-bizbein",
+    "/genz",
     "/privacy-policy",
     "/terms",
   ].map((route) => ({

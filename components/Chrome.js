@@ -66,6 +66,7 @@ const moreLinks = [
   ["/internships", "Internships"],
   ["/gallery", "Gallery"],
   ["/life-at-bizbein", "Life at BizBein"],
+  ["/genz", "Gen Z"],
 ];
 
 function Logo({ size = 36 }) {
