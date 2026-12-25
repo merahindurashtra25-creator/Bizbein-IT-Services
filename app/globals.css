@@ -681,20 +681,6 @@ main.home .post:hover .post-media img{transform:scale(1.06)}
 @keyframes proc-line-y{from{scale:1 0}to{scale:1 1}}
 .proc-head .lead{margin:0 auto}
 
-/* Home hero: dark video, so light text and a navy fade (desktop; phones stack the video above the text). */
-@media(min-width:901px){
-  body:has(main.home) .hero.has-video{background:#080a10;color:#fff}
-  body:has(main.home) .hero.has-video .bgvid{filter:none}
-  body:has(main.home) .hero.has-video:after{background:linear-gradient(90deg,rgba(8,10,16,.75) 0,rgba(8,10,16,.45) 38%,rgba(8,10,16,0) 56%)}
-  body:has(main.home) .hero.has-video .lead{color:#dcdeeb}
-  body:has(main.home) .hero.has-video .btn.ghost-dark{color:#fff;border-color:#fff}
-  body:has(main.home) .hero.has-video .btn.ghost-dark:hover{background:#fff;color:#080a10}
-}
-@media(min-width:981px){
-  body:has(main.home) .hdr:not(.scrolled) .logo img{content:url(/images/bizbein-tech-logo-light.png)}
-  body:has(main.home) .hdr:not(.scrolled) :is(.navlink,.caret){color:#fff}
-}
-
 /* See-through menu bar on every page: frosted glass keeps the links readable. */
 .hdr{background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom-color:rgba(21,24,40,.08)}
 /* Home, top of page (desktop): fully clear over the video, with no blur. */
@@ -740,6 +726,9 @@ main.home .proof b,main.home .proof span{color:var(--navy)}
 @media(max-width:860px){.home-about{grid-template-columns:1fr}.home-work{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.home-work{grid-template-columns:1fr}}
 
-/* darken the bright hero video so the white text stays readable */
-body:has(main.home) .hero.has-video .bgvid{filter:brightness(.55) saturate(1.1)}
-body:has(main.home) .hero.has-video .lead{color:#fff}
+
+/* Home hero stays light: bright video, soft white glow behind navy text */
+body:has(main.home) .hero.has-video{color:var(--ink)}
+body:has(main.home) .hero.has-video .bgvid{filter:none}
+body:has(main.home) .hero.has-video .lead{color:var(--ink);font-weight:500}
+@media(min-width:861px){body:has(main.home) .hero.has-video:after{background:radial-gradient(ellipse 58% 55% at 50% 52%,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,0))}}
