@@ -2,97 +2,19 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Globe } from "lucide-react";
-import { ServiceCarousel, type Service } from "@/components/ui/services-card";
+import { ArrowRight, CalendarDays, Globe } from "lucide-react";
 import { serviceCategories, services } from "@/lib/data";
 import { serviceIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import WorkHelix from "@/components/WorkHelix";
 import EnquiryDrawer from "@/components/EnquiryDrawer";
 
-const cardThemes = [
-  {
-    gradient: "from-indigo-100 to-blue-200",
-    accentText: "text-[#363a53]",
-    accentButton: "from-[#363a53] to-[#f0b929]",
-    accentSurface: "bg-gradient-to-b from-white via-white to-indigo-50/70",
-  },
-  {
-    gradient: "from-emerald-100 to-teal-200",
-    accentText: "text-emerald-600",
-    accentButton: "from-emerald-600 to-teal-500",
-    accentSurface: "bg-gradient-to-b from-white via-white to-emerald-50/70",
-  },
-  {
-    gradient: "from-rose-100 to-orange-200",
-    accentText: "text-rose-600",
-    accentButton: "from-rose-600 to-orange-500",
-    accentSurface: "bg-gradient-to-b from-white via-white to-rose-50/70",
-  },
-  {
-    gradient: "from-blue-100 to-sky-200",
-    accentText: "text-[#363a53]",
-    accentButton: "from-[#363a53] to-[#f0b929]",
-    accentSurface: "bg-gradient-to-b from-white via-white to-blue-50/70",
-  },
-  {
-    gradient: "from-amber-100 to-orange-200",
-    accentText: "text-orange-500",
-    accentButton: "from-orange-500 to-amber-500",
-    accentSurface: "bg-gradient-to-b from-white via-white to-orange-50/70",
-  },
-  {
-    gradient: "from-purple-100 to-violet-200",
-    accentText: "text-[#363a53]",
-    accentButton: "from-[#363a53] to-[#f0b929]",
-    accentSurface: "bg-gradient-to-b from-white via-white to-violet-50/70",
-  },
-  {
-    gradient: "from-pink-100 to-fuchsia-200",
-    accentText: "text-pink-600",
-    accentButton: "from-pink-600 to-rose-500",
-    accentSurface: "bg-gradient-to-b from-white via-white to-pink-50/70",
-  },
-  {
-    gradient: "from-teal-100 to-cyan-200",
-    accentText: "text-teal-600",
-    accentButton: "from-teal-600 to-[#f0b929]",
-    accentSurface: "bg-gradient-to-b from-white via-white to-teal-50/70",
-  },
-  {
-    gradient: "from-orange-100 to-amber-200",
-    accentText: "text-orange-600",
-    accentButton: "from-orange-600 to-amber-500",
-    accentSurface: "bg-gradient-to-b from-white via-white to-amber-50/70",
-  },
-];
-
-const allServiceCards: (Service & { category: string })[] = services.map(
-  (s, i) => {
-    const theme = cardThemes[i % cardThemes.length];
-    return {
-      number: String(i + 1).padStart(3, "0"),
-      title: s.title,
-      description: s.summary,
-      icon: serviceIcons[s.slug] ?? Globe,
-      gradient: theme.gradient,
-      accentText: theme.accentText,
-      accentButton: theme.accentButton,
-      accentSurface: theme.accentSurface,
-      image: `/images/services/${s.slug}.jpg`,
-      href: `/services/${s.slug}`,
-      timeline: s.timeline,
-      category: s.category,
-    };
-  },
-);
-
 export default function ServicesShowcase() {
   const [activeCategory, setActiveCategory] = React.useState<string>("all");
 
   const filteredServices = React.useMemo(() => {
-    if (activeCategory === "all") return allServiceCards;
-    return allServiceCards.filter((s) => s.category === activeCategory);
+    if (activeCategory === "all") return services;
+    return services.filter((s) => s.category === activeCategory);
   }, [activeCategory]);
 
   const currentCategory = serviceCategories.find(
@@ -126,7 +48,7 @@ export default function ServicesShowcase() {
                 : "bg-secondary text-secondary-foreground hover:bg-secondary/80",
             )}
           >
-            All Services ({allServiceCards.length})
+            All Services ({services.length})
           </button>
           {serviceCategories.map((cat) => (
             <button
@@ -152,8 +74,39 @@ export default function ServicesShowcase() {
         )}
       </section>
 
-      <section className="pb-16">
-        <ServiceCarousel key={activeCategory} services={filteredServices} />
+      <section className="mx-auto w-full max-w-6xl px-6 pb-16">
+        <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredServices.map((s) => {
+            const Icon = serviceIcons[s.slug] ?? Globe;
+            return (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#363a53] bg-white text-[#363a53] transition-shadow hover:shadow-[8px_8px_0_#f0b929] focus-visible:shadow-[8px_8px_0_#f0b929]"
+                >
+                  <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                  <div className="flex flex-1 flex-col gap-3 border-t-2 border-[#363a53] p-5">
+                    <h2 className="m-0 flex items-start gap-3 text-xl font-bold leading-snug">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f0b929]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="self-center">{s.title}</span>
+                    </h2>
+                    <p className="m-0 text-sm leading-relaxed text-[#363a53]/80">{s.summary}</p>
+                    <p className="m-0 mt-auto flex items-center gap-2 pt-2 text-sm font-semibold">
+                      <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      {s.timeline}
+                    </p>
+                    <span className="flex items-center justify-between rounded-lg bg-[#363a53] px-4 py-3 text-sm font-semibold text-white">
+                      View details
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="border-t border-border bg-secondary/40">
