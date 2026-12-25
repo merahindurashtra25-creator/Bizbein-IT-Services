@@ -76,7 +76,7 @@ nav.main{display:flex;gap:4px;align-items:center;height:100%}
 .navlink{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;font-weight:600;font-size:16px;background:none;border:0;cursor:pointer;color:var(--ink);font-family:var(--body);border-radius:6px}
 .navlink:hover,.navlink.on{color:var(--blue)}
 .navlink.on{box-shadow:inset 0 -3px 0 var(--saffron);border-radius:0}
-.mega{position:absolute;top:100%;right:-180px;width:min(960px,94vw);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 56px rgba(21,24,40,.14);padding:26px 26px 42px;display:none;grid-template-columns:repeat(3,1fr);gap:24px;overflow:hidden}
+.mega{position:absolute;top:100%;right:-180px;width:min(960px,94vw);background:#fff;border:2px solid var(--navy2);border-radius:18px;box-shadow:0 24px 56px rgba(21,24,40,.14);padding:26px 26px 42px;display:none;grid-template-columns:repeat(3,1fr);gap:24px;overflow:hidden}
 .navitem.open .mega{display:grid}
 .mega-col{position:relative;z-index:1;display:flex;flex-direction:column}
 .mega-head{margin-bottom:10px}
