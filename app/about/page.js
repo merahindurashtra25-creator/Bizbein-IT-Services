@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import Gif from "../../components/Gif";
-import BgVideo from "../../components/BgVideo";
 import { awards, company, team } from "../../lib/data";
 
 export const metadata = {
@@ -14,13 +13,26 @@ export default function AboutPage() {
   return (
     <main>
       <section className="phero has-video">
-        <BgVideo name="about-network" />
-        <div className="wrap">
-          <h1 className="h1">About BizBein Technologies</h1>
-          <p className="lead">
-            {company.name} is headquartered in {company.city} and builds websites and runs
-            digital marketing for businesses across India.
-          </p>
+        <div className="wrap grid items-center gap-8 lg:grid-cols-[2fr_3fr]">
+          <div>
+            <h1 className="h1">About BizBein Technologies</h1>
+            <p className="lead">
+              {company.name} is headquartered in {company.city} and builds websites and runs
+              digital marketing for businesses across India.
+            </p>
+          </div>
+          {/* starts muted so browsers allow autoplay; visitors can turn sound on */}
+          <video
+            className="aspect-video w-full rounded-xl"
+            src="/videos/about-story.mp4"
+            poster="/videos/about-story.jpg"
+            aria-label="How digital marketing helps a clothing store grow"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+          />
         </div>
       </section>
 
