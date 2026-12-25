@@ -66,9 +66,6 @@ export default function AboutPage() {
                   <h3 style={{ marginBottom: 2 }}>{member.name}</h3>
                   <p style={{ color: "var(--saffron-ink)", fontWeight: 700, margin: "0 0 6px" }}>{member.role}</p>
                   {member.bio && <p style={{ color: "var(--mut)", marginBottom: 8 }}>{member.bio}</p>}
-                  <a className="textlink" href={member.linkedin} target="_blank" rel="noopener noreferrer">
-                    LinkedIn profile
-                  </a>
                 </div>
               </div>
             ))}
