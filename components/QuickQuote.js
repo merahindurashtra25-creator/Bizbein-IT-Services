@@ -6,7 +6,7 @@ import { services } from "../lib/data";
 
 const EMPTY = { name: "", phone: "", type: "General enquiry" };
 
-export default function QuickQuote() {
+export default function QuickQuote({ source = "home" }) {
   const [form, setForm] = useState(EMPTY);
   const [token, setToken] = useState("");
   const [status, setStatus] = useState({ type: "", text: "" });
@@ -25,7 +25,7 @@ export default function QuickQuote() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, message: "Quote request from the home page. Please call back.", recaptchaToken: token }),
+        body: JSON.stringify({ ...form, message: `Quote request from the ${source} page. Please call back.`, recaptchaToken: token }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not send your request.");
