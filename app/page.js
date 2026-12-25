@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import IndustryGrid from "../components/IndustryGrid";
 import { CountUp, InView } from "../components/Anim";
+import { Handshake, Building2, LayoutGrid } from "lucide-react";
 import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
 import { BuildShowcase, Network } from "../components/Fx";
@@ -81,6 +82,9 @@ const faqs = [
   ],
 ];
 
+// Same order as `stats` in lib/data.js
+const statIcons = [Rocket, Handshake, Building2, LayoutGrid];
+
 export default function Home() {
   return (
     <main className="home">
@@ -112,14 +116,18 @@ export default function Home() {
 
       <section className="proof" aria-label="Company statistics">
         <div className="wrap">
-          {stats.map(([num, label]) => (
-            <div key={label}>
-              <b>
-                <CountUp value={num} />
-              </b>
-              <span>{label}</span>
-            </div>
-          ))}
+          {stats.map(([num, label], i) => {
+            const Icon = statIcons[i % statIcons.length];
+            return (
+              <div key={label}>
+                <Icon className="proof-ico" size={24} strokeWidth={1.8} aria-hidden="true" />
+                <b>
+                  <CountUp value={num} />
+                </b>
+                <span>{label}</span>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -129,7 +137,11 @@ export default function Home() {
           <p className="lead">BizBein Technologies is a Zirakpur team that designs, builds and markets websites for businesses across India. You get one team from the first call to launch and support.</p>
           <Link className="btn" href="/about">About us</Link>
         </div>
-        <img src="/images/hero-dev.jpg" alt="Developer at work" loading="lazy" />
+        <figure className="dev-frame">
+          <img src="/images/hero-dev.jpg" alt="Developer at work" loading="lazy" />
+          <span className="dev-chip dev-chip-top"><PenTool size={18} aria-hidden="true" />Design and build</span>
+          <span className="dev-chip dev-chip-bottom"><Handshake size={18} aria-hidden="true" />Launch and support</span>
+        </figure>
       </section>
 
       <section className="svc-section" id="services">
