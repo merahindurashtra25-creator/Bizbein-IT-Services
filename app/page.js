@@ -84,7 +84,7 @@ export default function Home() {
   return (
     <main className="home">
       <section className="hero has-video">
-        <BgVideo name="home-tech" />
+        <BgVideo name="home-hero" />
         <div className="wrap">
           <div className="hero-copy">
             <h1>

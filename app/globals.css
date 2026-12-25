@@ -739,3 +739,7 @@ main.home .proof b,main.home .proof span{color:var(--navy)}
 .home-work span{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:var(--navy);color:#fff;font-weight:700;border-top:3px solid var(--saffron)}
 @media(max-width:860px){.home-about{grid-template-columns:1fr}.home-work{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.home-work{grid-template-columns:1fr}}
+
+/* darken the bright hero video so the white text stays readable */
+body:has(main.home) .hero.has-video .bgvid{filter:brightness(.55) saturate(1.1)}
+body:has(main.home) .hero.has-video .lead{color:#fff}
