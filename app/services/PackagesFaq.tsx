@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import Link from "next/link";
 import { Check, Minus, Plus } from "lucide-react";
 
@@ -134,20 +135,7 @@ export default function PackagesFaq() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-3xl px-6 pb-16">
-        <h2 className={heading}>Frequently asked questions</h2>
-        <div className="mt-8 space-y-3">
-          {faqs.map(([q, a]) => (
-            <details key={q} className="group rounded-xl border-2 border-[#1e263d] bg-white p-5 text-[#1e263d]">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                {q}
-                <Plus className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
-              </summary>
-              <p className="m-0 mt-3 text-sm leading-relaxed">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Faq items={faqs} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +9,12 @@ export const metadata = {
   title: "MoUs & Partnerships",
   description: "Memorandums of understanding signed by BizBein Technologies with colleges, skill bodies and partners.",
 };
+
+const faqs = [
+  ["Who do you sign MoUs with?", "Colleges, training bodies and studios."],
+  ["What is an MoU with BizBein for?", "To create jobs, internships and shared projects."],
+  ["How do we start one?", "Write to us through the contact page."],
+];
 
 export default function MousPage() {
   return (
@@ -33,6 +40,8 @@ export default function MousPage() {
           ))}
         </InView>
       </section>
+      <Faq items={faqs} />
+
       <section className="band">
         <div className="wrap">
           <div>

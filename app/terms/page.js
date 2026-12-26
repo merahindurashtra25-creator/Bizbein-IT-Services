@@ -1,7 +1,14 @@
+import Faq from "../../components/Faq";
 import Gif from "../../components/Gif";
 import { company } from "../../lib/data";
 
 export const metadata = { title: "Terms of Service" };
+
+const faqs = [
+  ["Do you guarantee rankings or sales?", "No. Results depend on many factors, so we do not guarantee rankings, follower counts or sales figures."],
+  ["Which law applies to these terms?", "The laws of India, with jurisdiction in SAS Nagar (Mohali), Punjab."],
+  ["Who do I contact about the terms?", "Email info@bizbein.com."],
+];
 
 export default function TermsPage() {
   return (
@@ -28,6 +35,8 @@ export default function TermsPage() {
           Nagar (Mohali), Punjab. Questions? Reach out at {company.email}.
         </p>
       </div>
+      <Faq items={faqs} />
+
     </main>
   );
 }

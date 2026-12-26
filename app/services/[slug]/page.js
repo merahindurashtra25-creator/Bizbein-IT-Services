@@ -1,3 +1,4 @@
+import Faq from "../../../components/Faq";
 import { Network } from "../../../components/Fx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,18 +92,6 @@ export default function ServiceDetailPage({ params }) {
             <h2>Ideal for</h2>
             <p className="lead">{service.idealFor}</p>
 
-            {extra && (
-              <>
-                <h2 style={{ marginTop: 48 }}>Questions</h2>
-                {extra.faqs.map(([q, a]) => (
-                  <details key={q} className="mb-3 rounded-xl border-2 border-[#1e263d] p-4">
-                    <summary className="cursor-pointer font-semibold">{q}</summary>
-                    <p className="m-0 mt-2">{a}</p>
-                  </details>
-                ))}
-              </>
-            )}
-
             {related.length > 0 && (
               <>
                 <h2 style={{ marginTop: 48 }}>Related services</h2>
@@ -154,6 +143,8 @@ export default function ServiceDetailPage({ params }) {
           </aside>
         </div>
       </section>
+      {extra && <Faq items={extra.faqs} />}
+
     </main>
   );
 }

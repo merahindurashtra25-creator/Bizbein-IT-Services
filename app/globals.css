@@ -824,3 +824,11 @@ body .foot .logo small,body .foot a:hover,body .foot-social a:hover,body .nf li 
 :is(a,button,input,select,textarea,summary):focus-visible{box-shadow:0 0 0 5px #1e263d}
 .ind-list a:hover,a.ico:hover{color:#1e263d}
 .foot a.ico:hover,.dark a.ico:hover{color:#f8b50e}
+main.wrap .faq{padding:56px 0 0}
+
+/* Home hero: promo video shown clear (it carries its own captions), copy below it */
+body:has(main.home) main.home .hero.has-video{display:block;margin-top:0;min-height:0;padding:0;background:var(--paper)}
+body:has(main.home) main.home .hero.has-video:after{display:none}
+body:has(main.home) main.home .hero.has-video .bgvid{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 110px);object-fit:contain;object-position:center;filter:none}
+body:has(main.home) main.home .hero.has-video .wrap{display:block;padding-top:32px;padding-bottom:96px}
+main.home .hero .hero-copy{margin-inline:auto;text-align:center}

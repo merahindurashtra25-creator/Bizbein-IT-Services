@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +9,11 @@ export const metadata = {
   title: "Life at BizBein",
   description: "What it is like to work at BizBein Technologies in Zirakpur: culture, values and a typical day.",
 };
+
+const faqs = [
+  ["Where is the office?", "On VIP Road, Zirakpur, Punjab."],
+  ["How can I join the team?", "Check the Careers page for jobs and the Internships page for internships."],
+];
 
 export default function LifePage() {
   return (
@@ -75,6 +81,8 @@ export default function LifePage() {
           ))}
         </InView>
       </section>
+
+      <Faq items={faqs} />
 
       <section className="band">
         <div className="wrap">

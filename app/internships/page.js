@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
 import { InView } from "../../components/Anim";
@@ -8,6 +9,13 @@ export const metadata = {
   title: "Internships",
   description: "Web development, digital marketing and design internships at BizBein Technologies, Zirakpur.",
 };
+
+const faqs = [
+  ["Who can apply?", "Final-year students and fresh graduates."],
+  ["How do I apply?", "Email your resume, college name and a link to any work to info@bizbein.com, with the track you want in the subject line."],
+  ["What happens after I apply?", "We will call you for a short interview and a small task."],
+  ["Will I work on real projects?", "Yes. Interns work on live client projects with a mentor."],
+];
 
 export default function InternshipsPage() {
   return (
@@ -64,6 +72,8 @@ export default function InternshipsPage() {
           </div>
         </div>
       </section>
+
+      <Faq items={faqs} />
 
       <section className="band">
         <div className="wrap">

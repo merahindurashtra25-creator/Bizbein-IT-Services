@@ -1,7 +1,14 @@
+import Faq from "../../components/Faq";
 import Gif from "../../components/Gif";
 import { company } from "../../lib/data";
 
 export const metadata = { title: "Privacy Policy" };
+
+const faqs = [
+  ["Do you sell my information?", "No. We never sell or rent your personal information."],
+  ["Where are submitted records stored?", "In Google Cloud Firestore, protected by role-based access controls, with reCAPTCHA to prevent spam."],
+  ["How do I update or delete my data?", "Email your request to info@bizbein.com."],
+];
 
 export default function PrivacyPolicyPage() {
   return (
@@ -25,6 +32,8 @@ export default function PrivacyPolicyPage() {
           To request updates or deletion of your data, email us at {company.email}.
         </p>
       </div>
+      <Faq items={faqs} />
+
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import Faq from "../../../components/Faq";
 import { Network } from "../../../components/Fx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +13,11 @@ export function generateMetadata({ params }) {
   if (!post) return { title: "Article Not Found" };
   return { title: post.title, description: post.excerpt };
 }
+
+const faqs = [
+  ["Can you do this for my business?", "Yes. Tell us about your business through the contact form and we reply within one working day."],
+  ["Where can I read more?", "All our articles are listed on the Blog page."],
+];
 
 export default function BlogPostPage({ params }) {
   const post = blogPosts.find((p) => p.slug === params.slug);
@@ -43,6 +49,8 @@ export default function BlogPostPage({ params }) {
           </p>
         </article>
       </section>
+      <Faq items={faqs} />
+
     </main>
   );
 }

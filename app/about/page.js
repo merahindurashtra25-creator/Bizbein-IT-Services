@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import Image from "next/image";
 import Link from "next/link";
 import Gif from "../../components/Gif";
@@ -9,6 +10,12 @@ export const metadata = {
   description:
     "Meet the BizBein Technologies team: web developers and digital marketers in Zirakpur, Punjab.",
 };
+
+const faqs = [
+  ["Where is BizBein based?", "Our office is at SCO 42, Second Floor, VIP Road, Zirakpur, SAS Nagar (Mohali), Punjab."],
+  ["What does BizBein do?", "We build websites and run digital marketing, including SEO and Instagram handling."],
+  ["Do you work with clients outside Punjab?", "Yes. We work with businesses across India."],
+];
 
 export default function AboutPage() {
   return (
@@ -88,6 +95,8 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
+
+      <Faq items={faqs} />
 
       <section className="band">
         <div className="wrap">

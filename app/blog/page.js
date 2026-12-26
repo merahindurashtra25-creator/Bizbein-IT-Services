@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
 import { blogPosts } from "../../lib/data";
@@ -6,6 +7,11 @@ export const metadata = {
   title: "Blog & Insights",
   description: "Practical advice on websites, SEO and social media for growing businesses.",
 };
+
+const faqs = [
+  ["What do you write about?", "Practical advice on websites, search visibility and digital marketing for businesses."],
+  ["Can you help me apply what I read?", "Yes. Send us your requirement through the contact form and we reply within one working day."],
+];
 
 export default function BlogPage() {
   return (
@@ -32,6 +38,8 @@ export default function BlogPage() {
           ))}
         </div>
       </section>
+      <Faq items={faqs} />
+
     </main>
   );
 }

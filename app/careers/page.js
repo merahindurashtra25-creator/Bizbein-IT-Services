@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
 import MascotWidget from "../../components/MascotWidget";
@@ -10,6 +11,12 @@ export const metadata = {
   title: "Careers",
   description: "Open jobs at BizBein Technologies in Zirakpur, Punjab: developers, marketers and more.",
 };
+
+const faqs = [
+  ["Where is the team based?", "Our team works from Zirakpur, Punjab."],
+  ["I am a student or fresh graduate. Can I apply?", "Our internship programme is the best way in for those starting out. See the Internships page."],
+  ["Where can I ask about a role?", "Email info@bizbein.com with your resume and the role you are interested in."],
+];
 
 export default function CareersPage() {
   return (
@@ -80,6 +87,8 @@ export default function CareersPage() {
           ))}
         </InView>
       </section>
+
+      <Faq items={faqs} />
 
       <section className="band">
         <div className="wrap">

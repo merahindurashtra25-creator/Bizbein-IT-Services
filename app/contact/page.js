@@ -1,9 +1,16 @@
 "use client";
+import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import { useEffect, useState } from "react";
 import MascotWidget from "../../components/MascotWidget";
 import RecaptchaBox from "../../components/RecaptchaBox";
 import { company, services } from "../../lib/data";
+
+const faqs = [
+  ["How soon will you reply?", "Within one working day."],
+  ["What should I include in my message?", "Your business, what you need and the service you are interested in."],
+  ["Can I email you instead?", "Yes. Write to info@bizbein.com."],
+];
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -152,6 +159,8 @@ export default function ContactPage() {
           )}
         </form>
       </section>
+      <Faq items={faqs} ask={false} />
+
     </main>
   );
 }

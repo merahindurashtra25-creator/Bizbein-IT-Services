@@ -1,3 +1,4 @@
+import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import { InView } from "../../components/Anim";
 import { newsItems } from "../../lib/more-data";
@@ -6,6 +7,11 @@ export const metadata = {
   title: "News",
   description: "Latest news and announcements from BizBein Technologies, Zirakpur.",
 };
+
+const faqs = [
+  ["What is posted here?", "News and announcements from BizBein Technologies."],
+  ["Who do I contact about an announcement?", "Email info@bizbein.com."],
+];
 
 function fmt(d) {
   return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
@@ -35,6 +41,8 @@ export default function NewsPage() {
           ))}
         </InView>
       </section>
+      <Faq items={faqs} />
+
     </main>
   );
 }
