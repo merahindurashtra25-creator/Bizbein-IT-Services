@@ -859,3 +859,10 @@ main.home .proof{margin-top:28px}
   body:has(main.home) main.home .phero.has-video{margin-top:-73px}
   body:has(main.home) main.home .phero.has-video .bgvid{height:calc(100svh - 38px);object-position:center top}
 }
+
+/* Home section headings: yellow lines at the sides */
+main.home :is(.home-about,.shead,.proc-head,.expect-center,.faq-head,.home-work-sec) h2{color:#1e263d;font-weight:800;line-height:1.2}
+main.home :is(.proc-head,.expect-center,.faq-head,.home-work-sec) h2{display:flex;justify-content:center;align-items:center;gap:18px;text-align:center}
+main.home :is(.proc-head,.expect-center,.faq-head,.home-work-sec) h2::before,main.home :is(.proc-head,.expect-center,.faq-head,.home-work-sec) h2::after{content:"";flex:none;width:clamp(20px,5vw,64px);height:4px;border-radius:2px;background:var(--saffron)}
+/* left-aligned headings: one line down the left side */
+main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);padding-left:18px}
