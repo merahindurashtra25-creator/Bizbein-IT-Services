@@ -7,7 +7,7 @@ import { serviceCategories, services } from "@/lib/data";
 import { serviceIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import BgVideo from "@/components/BgVideo";
-import EnquiryDrawer from "@/components/EnquiryDrawer";
+import QuickQuote from "@/components/QuickQuote";
 import PackagesFaq from "./PackagesFaq";
 
 export default function ServicesShowcase() {
@@ -25,10 +25,11 @@ export default function ServicesShowcase() {
   return (
     <main className="w-full bg-background text-foreground">
       <section className="svc-hero">
-        <BgVideo name="services-promo" />
+        <div className="svc-hero-video">
+          <BgVideo name="services-promo" />
+        </div>
+        <QuickQuote source="services" />
       </section>
-
-      <EnquiryDrawer>
 
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-10 text-center">
         <h1 className="text-5xl font-bold tracking-tighter sm:text-6xl">
@@ -76,7 +77,6 @@ export default function ServicesShowcase() {
           </p>
         )}
       </section>
-      </EnquiryDrawer>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-16">
         <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">

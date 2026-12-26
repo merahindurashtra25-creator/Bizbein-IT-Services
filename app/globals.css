@@ -938,12 +938,15 @@ main.home .band .btn:hover{transform:translateY(-2px)}
 /* Services menu: no yellow row highlight */
 .mega a.mega-item{background:transparent}
 .mega a.mega-item:hover,.mega a.mega-item:focus-visible{background:#eceef5}
-/* Services page video hero: whole frame shown, so the captions in the video are never cut off */
-.svc-hero{background:#dfe2ea}
-.svc-hero .bgvid{position:static;display:block;width:100%;height:auto;aspect-ratio:848/478;max-height:calc(100svh - 110px);object-fit:contain}
+/* Services page hero: video on the left, enquiry form on the right. Whole video frame shown, so captions are never cut off */
+.svc-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;padding:16px;background:#dfe2ea}
+.svc-hero-video{min-width:0}
+.svc-hero .bgvid{position:static;display:block;width:100%;height:auto;aspect-ratio:848/478;object-fit:contain;border-radius:12px}
+.svc-hero .qq-form{width:100%;max-width:460px;margin:0 auto;box-sizing:border-box;padding:24px}
+.svc-hero .qq-form h2{margin:0}
+@media(min-width:981px){.svc-hero{grid-template-columns:minmax(0,1fr) 370px;padding:24px}}
 /* Transparent menu bar at the top of the page; light glass once scrolled, so links stay readable */
 @media(min-width:981px){
   .hdr:not(.scrolled){background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-  body:has(.svc-hero) .svc-hero{margin-top:-73px}
-  body:has(.svc-hero) .svc-hero .bgvid{max-height:calc(100svh - 38px)}
+  body:has(.svc-hero) .svc-hero{margin-top:-73px;padding-top:97px}
 }
