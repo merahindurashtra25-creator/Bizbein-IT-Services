@@ -18,7 +18,7 @@ import { BuildShowcase, Network } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
 import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
-import { blogPosts, processSteps, serviceCategories, services, stats } from "../lib/data";
+import { processSteps, serviceCategories, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 import WorkShowcase from "../components/WorkShowcase";
 
@@ -50,11 +50,6 @@ const offerVisuals = {
 };
 
 const stepIcons = [MessageSquare, PenTool, Code2, Rocket];
-const blogImages = [
-  "/images/projects/ecommerce.jpg",
-  "/images/projects/booking.jpg",
-  "/images/projects/ai-analytics.jpg",
-];
 
 const tools = [...new Set(services.flatMap((s) => s.stack))];
 const industries = services.filter((s) => s.category === "industry");
@@ -229,7 +224,7 @@ export default function Home() {
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <div className="two">
+        <div className="expect-center">
           <div>
             <h2>What you can expect from us</h2>
             <p className="lead">Clear plans, plain language and a team you can call.</p>
@@ -293,34 +288,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <div className="row" style={{ alignItems: "end", marginBottom: 32, flexWrap: "wrap" }}>
-          <h2 style={{ margin: 0 }}>From the blog</h2>
-          <Link href="/blog" className="textlink">
-            All articles <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <InView className="posts">
-          {blogPosts.map((post, i) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="post">
-              <div className="post-media">
-                <img
-                  src={blogImages[i % blogImages.length]}
-                  alt={post.title}
-                  loading="lazy"
-                />
-              </div>
-              <div className="post-body">
-                <small>
-                  {post.category}, {post.readTime}
-                </small>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-              </div>
-            </Link>
-          ))}
-        </InView>
-      </section>
 
       <section className="band">
         <Network />

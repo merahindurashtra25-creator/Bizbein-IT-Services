@@ -849,3 +849,9 @@ main.home .proof{margin-top:28px}
   .navitem.split{position:static}
   .navitem.split>.mega{left:0;right:0;margin-inline:auto}
 }
+
+/* Home: "What you can expect" centred, list below */
+.expect-center{max-width:860px;margin-inline:auto}
+.expect-center>div:first-child{text-align:center}
+.expect-center .expect-visual{max-width:720px;margin:24px auto 40px;text-align:left}
+.expect-center .expect-visual img{height:auto;aspect-ratio:16/9}
