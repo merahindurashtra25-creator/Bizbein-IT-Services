@@ -4,7 +4,6 @@ const DEMOS = [
   ["ecommerce", "Online store", "Product catalogue, offers, cart and best sellers."],
   ["restaurant", "Restaurant website", "Menu, story, gallery and table booking."],
   ["alder-and-vale", "Architecture and interiors website", "Services, projects, client words and enquiries."],
-  ["tender-tots", "Photography studio website", "Session types, photo gallery and booking enquiry."],
 ];
 
 export default function WorkShowcase() {
