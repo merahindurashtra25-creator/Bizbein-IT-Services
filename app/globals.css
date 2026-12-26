@@ -1010,3 +1010,16 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 .demo-popup-bar a{background:var(--saffron)}
 .demo-popup-page{max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;background:#faf8f3}
 .demo-popup-page img{display:block;width:100%;height:auto}
+/* Services banner: form matches the image height, white card, compact fields */
+@media(min-width:981px){.svc-hero{align-items:stretch}.svc-hero>:last-child{display:flex;flex-direction:column}.svc-hero .qq-form{flex:1;align-content:center}.svc-hero-media img{height:100%}}
+.svc-hero .qq-form{background:#fff;border:0;border-top:6px solid var(--saffron);border-radius:22px;box-shadow:0 24px 48px -24px rgba(21,26,42,.45);gap:10px}
+.svc-hero .qq-form .f{margin:0;gap:4px;font-size:14px}
+.svc-hero .qq-form :is(input,select){padding-top:9px;padding-bottom:9px}
+.svc-hero .qq-form p{margin:0}
+/* Fill the form's full height from the top, with no empty band */
+.svc-hero .qq-form{padding:30px 26px}
+@media(min-width:981px){.svc-hero .qq-form{align-content:space-between}}
+.svc-hero .qq-form h2{font-size:clamp(24px,2.3vw,34px)}
+.svc-hero .qq-form .f{gap:7px;font-size:15px}
+.svc-hero .qq-form :is(input,select){padding-top:14px;padding-bottom:14px}
+.svc-hero .qq-form .btn{padding-top:16px;padding-bottom:16px}
