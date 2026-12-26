@@ -1000,3 +1000,13 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 .demo-info b{font:700 19px var(--display)}
 .home-work-sec .demo-info p{margin:0;font-size:14px;line-height:1.5;color:#c9cee0}
 .demo-info a{margin-top:auto;background:var(--saffron);color:#1e263d;border-radius:999px;padding:7px 20px;font-weight:700;font-size:14px}
+/* Large demo preview popup */
+.demo-shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.demo-popup{box-sizing:border-box;width:min(1000px,calc(100% - 24px));max-width:none;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--navy);color:#faf8f3}
+.demo-popup::backdrop{background:rgba(13,17,27,.7)}
+.demo-popup-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:3px solid var(--saffron);text-align:left}
+.demo-popup-bar b{flex:1;min-width:0}
+.demo-popup-bar :is(a,button){border:0;border-radius:999px;padding:7px 18px;font:700 14px var(--body);cursor:pointer;background:#faf8f3;color:#1e263d}
+.demo-popup-bar a{background:var(--saffron)}
+.demo-popup-page{max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;background:#faf8f3}
+.demo-popup-page img{display:block;width:100%;height:auto}
