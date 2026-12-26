@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Globe } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
 import { serviceCategories, services } from "@/lib/data";
 import { serviceIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
@@ -82,9 +82,8 @@ export default function ServicesShowcase() {
             const Icon = serviceIcons[s.slug] ?? Globe;
             return (
               <li key={s.slug} className="relative hover:z-10 focus-within:z-10">
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] transition-transform duration-300 hover:scale-[1.06] focus-visible:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none"
+                <div
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] transition-transform duration-300 hover:scale-[1.06] focus-within:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none"
                 >
                   <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
                   <div className="flex flex-1 flex-col gap-3 border-t-2 border-[#1e263d] p-5">
@@ -95,16 +94,19 @@ export default function ServicesShowcase() {
                       <span className="self-center">{s.title}</span>
                     </h2>
                     <p className="m-0 text-sm leading-relaxed text-[#1e263d]/80">{s.summary}</p>
-                    <p className="m-0 mt-auto flex items-center gap-2 pt-2 text-sm font-semibold">
-                      <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      {s.timeline}
-                    </p>
-                    <span className="flex items-center justify-between rounded-lg bg-[#1e263d] px-4 py-3 text-sm font-semibold text-white">
-                      View details
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
+                    <div className="mt-auto flex gap-2 pt-2">
+                      {s.demoUrl && s.demoUrl !== "/demo/fitness" && (
+                        <a href={s.demoUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 rounded-lg bg-[#f8b50e] px-4 py-3 text-sm font-semibold text-[#1e263d]">
+                          Demo
+                        </a>
+                      )}
+                      <Link href={`/services/${s.slug}`} className="flex flex-1 items-center justify-between rounded-lg bg-[#1e263d] px-4 py-3 text-sm font-semibold text-white after:absolute after:inset-0">
+                        View details
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </Link>
+                </div>
               </li>
             );
           })}

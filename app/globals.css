@@ -953,3 +953,9 @@ main:is(.home,.svc) .dh.dh::before,main:is(.home,.svc) .dh.dh::after{content:"";
 main.svc{--background:43 41% 97%;--foreground:225 34% 18%;--secondary:42 29% 93%;--secondary-foreground:225 34% 18%;--muted-foreground:226 34% 20%;--border:228 26% 89%}
 /* White menu bar on every page except home */
 body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--line)}
+
+/* Service cards: demo button, with the rest of the card opening the service page */
+.svc-section .svc-card{position:relative}
+.svc-section .svc-demo{position:relative;z-index:1;background:var(--saffron);color:var(--navy);border-radius:999px;padding:6px 18px;font-weight:700;font-size:13.5px}
+.svc-section .svc-more{margin-left:auto;color:inherit}
+.svc-section .svc-more::after{content:"";position:absolute;inset:0}
