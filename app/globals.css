@@ -941,3 +941,9 @@ main.home .band .btn:hover{transform:translateY(-2px)}
 /* Services page video hero: whole frame shown, so the captions in the video are never cut off */
 .svc-hero{background:#dfe2ea}
 .svc-hero .bgvid{position:static;display:block;width:100%;height:auto;aspect-ratio:848/478;max-height:calc(100svh - 110px);object-fit:contain}
+/* Transparent menu bar at the top of the page; light glass once scrolled, so links stay readable */
+@media(min-width:981px){
+  .hdr:not(.scrolled){background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body:has(.svc-hero) .svc-hero{margin-top:-73px}
+  body:has(.svc-hero) .svc-hero .bgvid{max-height:calc(100svh - 38px)}
+}
