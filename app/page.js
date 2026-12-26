@@ -142,7 +142,7 @@ export default function Home() {
         <TechBackdrop variant="light" />
         <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
           <div className="shead">
-            <h2><RevealWords text="Enhanced services we offer" /></h2>
+            <h2><RevealWords text="The services we provide" /></h2>
             <Reveal direction="right" delay={0.5}>
               <p className="lead">
               One team for your website and the marketing that fills it with visitors. Pick a website, add an industry-specific build, or hand us your Instagram, SEO

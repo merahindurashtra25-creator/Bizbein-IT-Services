@@ -935,3 +935,6 @@ main.home .band .wrap{flex-direction:column;justify-content:center;text-align:ce
 main.home .band h2,main.home .band p{color:#1e263d;margin-left:auto;margin-right:auto;max-width:none}
 main.home .band .btn,main.home .band .btn:hover{background:var(--navy);border-color:var(--navy);color:#faf8f3;box-shadow:none}
 main.home .band .btn:hover{transform:translateY(-2px)}
+/* Services menu: no yellow row highlight */
+.mega a.mega-item{background:transparent}
+.mega a.mega-item:hover,.mega a.mega-item:focus-visible{background:#eceef5}

@@ -212,15 +212,6 @@ export function Header() {
                                 <span className="mega-item-title">{s.title}</span>
                               </span>
                               <span className="mega-item-right">
-                                <span
-                                  className="mega-pill"
-                                  style={{
-                                    background: style.badgeBg,
-                                    color: style.badgeText,
-                                  }}
-                                >
-                                  {s.timeline}
-                                </span>
                                 <ChevronRight size={15} color={style.arrowColor} aria-hidden="true" />
                               </span>
                             </Link>
