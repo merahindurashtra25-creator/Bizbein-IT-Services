@@ -819,6 +819,7 @@ body .foot .logo small,body .foot a:hover,body .foot-social a:hover,body .nf li 
 .work-cats button[aria-pressed="true"],.home-work small{color:#f8b50e}
 /* service detail pages: same off-white from top to bottom */
 .phero.svc{background:var(--paper)}
+.phero.svc:after{display:none}
 
 /* light surfaces: navy ring around the yellow focus outline so it stays visible */
 :is(a,button,input,select,textarea,summary):focus-visible{box-shadow:0 0 0 5px #1e263d}

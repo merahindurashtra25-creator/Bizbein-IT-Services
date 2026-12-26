@@ -1,5 +1,4 @@
 import Faq from "../../../components/Faq";
-import { Network } from "../../../components/Fx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gif from "../../../components/Gif";
@@ -39,7 +38,6 @@ export default function ServiceDetailPage({ params }) {
   return (
     <main>
       <section className="phero svc">
-        <Network />
         <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
           <p className="crumb m-0 lg:col-span-2">
             <Link href="/services">Services</Link> / {category?.title}

@@ -9,12 +9,12 @@ const PROJECTS = [
   { src: "/images/services/school-university-websites.jpg", alt: "School and university website", caption: "School website" },
 ];
 
-const CATS = ["All", "Web", "Apps", "Data & Security"];
+const CATS = ["All", "Web", "Data & Security"];
 // caption: [category, one line]
 const INFO = {
   "E-commerce build": ["Web", "Product listings, cart and a layout that works on phones."],
   "Booking platform": ["Web", "Bookings, customers and reports in one dashboard."],
-  "On-demand services app": ["Apps", "Request a service and follow it on a live map."],
+  "On-demand services": ["Web", "Request a service and follow it on a live map."],
   "Analytics dashboard": ["Data & Security", "Live numbers and video insights at a glance."],
   "Security solution": ["Data & Security", "Threat activity tracked on a single screen."],
   "School website": ["Web", "Admissions, notices and events in one place."],
@@ -26,7 +26,7 @@ export default function WorkShowcase() {
   return (
     <section className="wrap sec home-work-sec">
       <h2>Explore our work</h2>
-      <p>Websites, apps and tech projects. Pick a category to filter the list.</p>
+      <p>Websites and tech projects. Pick a category to filter the list.</p>
       <div className="work-cats" role="group" aria-label="Filter projects">
         {CATS.map((c) => (
           <button type="button" key={c} aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
