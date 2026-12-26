@@ -2,27 +2,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { galleryProjects } from "./workItems";
 
+// image name, title, category, one line
 const PROJECTS = [
-  ...galleryProjects.filter((g) => g.caption !== "Robotics showcase").slice(0, 5),
-  { src: "/images/services/school-university-websites.jpg", alt: "School and university website", caption: "School website" },
-];
+  ["website", "Website development", "Web", "Business, online store and portfolio sites that are fast and SEO friendly."],
+  ["school", "School website", "Web", "Admissions, notices, events and academics in one place."],
+  ["booking", "Travel booking platform", "Web", "Search and book hotels, flights and holiday packages."],
+  ["ondemand", "On-demand website services", "Web", "Add maps, new pages and features to your existing website."],
+  ["analytics", "Analytics dashboard", "Data & Security", "Visitors, video views and conversions on one screen."],
+  ["security", "Security solution", "Data & Security", "Website and data protection with threat monitoring."],
+].map(([img, caption, category, text]) => ({ src: `/images/work/${img}.jpg`, caption, category, text }));
 
 const CATS = ["All", "Web", "Data & Security"];
-// caption: [category, one line]
-const INFO = {
-  "E-commerce build": ["Web", "Product listings, cart and a layout that works on phones."],
-  "Booking platform": ["Web", "Bookings, customers and reports in one dashboard."],
-  "On-demand services": ["Web", "Request a service and follow it on a live map."],
-  "Analytics dashboard": ["Data & Security", "Live numbers and video insights at a glance."],
-  "Security solution": ["Data & Security", "Threat activity tracked on a single screen."],
-  "School website": ["Web", "Admissions, notices and events in one place."],
-};
 
 export default function WorkShowcase() {
   const [cat, setCat] = useState("All");
-  const list = PROJECTS.filter((g) => cat === "All" || INFO[g.caption]?.[0] === cat);
+  const list = PROJECTS.filter((g) => cat === "All" || g.category === cat);
   return (
     <section className="wrap sec home-work-sec">
       <h2>Explore our work</h2>
@@ -35,11 +30,11 @@ export default function WorkShowcase() {
       <div className="home-work">
         {list.map((g, i) => (
           <Link key={`${cat}-${g.src}`} href="/gallery" style={{ "--i": i }}>
-            <figure><img src={g.src} alt={g.alt} loading="lazy" /></figure>
+            <figure><img src={g.src} alt={g.caption} loading="lazy" /></figure>
             <div>
-              {INFO[g.caption] && <small>{INFO[g.caption][0]}</small>}
+              <small>{g.category}</small>
               <b>{g.caption}</b>
-              {INFO[g.caption] && <p>{INFO[g.caption][1]}</p>}
+              <p>{g.text}</p>
               <ArrowUpRight size={20} aria-hidden="true" />
             </div>
           </Link>

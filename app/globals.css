@@ -766,7 +766,7 @@ body:has(main.home) .home-ind li a:is(:hover,:focus-visible){transform:translate
 .home-work{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
 .home-work a{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--navy);color:#faf8f3;transition:transform .3s,box-shadow .3s;animation:work-in .5s ease-out backwards;animation-delay:calc(var(--i) * 80ms)}
 .home-work figure{margin:0;overflow:hidden;border-bottom:3px solid var(--saffron)}
-.home-work img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.home-work img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#eceefb;transition:transform .6s}
 .home-work a>div{position:relative;flex:1;padding:16px 56px 20px 20px}
 .home-work small{color:var(--saffron);font-weight:700;font-size:13px}
 .home-work b{display:block;font:700 19px var(--display);margin:2px 0 6px}
