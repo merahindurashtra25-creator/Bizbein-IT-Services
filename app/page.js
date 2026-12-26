@@ -14,7 +14,7 @@ import { CountUp, InView } from "../components/Anim";
 import { Handshake, Building2, LayoutGrid } from "lucide-react";
 import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
-import { BuildShowcase, Network } from "../components/Fx";
+import { BuildShowcase } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
 import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
@@ -279,7 +279,6 @@ export default function Home() {
 
 
       <section className="band">
-        <Network />
         <div className="wrap">
           <div>
             <h2>Ready to get your business online?</h2>

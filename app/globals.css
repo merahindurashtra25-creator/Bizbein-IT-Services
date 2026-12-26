@@ -696,7 +696,6 @@ main.home .post:hover .post-media img{transform:scale(1.06)}
 
 /* CTA stripe: navy blueprint grid with a slanted saffron panel behind the button */
 .band,body:has(main.home) .band{position:relative;overflow:hidden;isolation:isolate;padding:76px 0;background:var(--navy)}
-.band::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(250,248,243,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(250,248,243,.07) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 65%);mask-image:linear-gradient(90deg,#000,transparent 65%)}
 .band::after{content:"";position:absolute;top:0;bottom:0;right:0;width:38%;z-index:-1;background:var(--saffron);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
 .band h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
 .band p{font-size:19px;max-width:min(46ch,52vw)}
