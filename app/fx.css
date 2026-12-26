@@ -50,3 +50,17 @@
 .fx-build .qq-form .qq-intro{color:#222a45;margin:0}
 .fx-build .qq-form .msg-ok{color:#11703f}
 .fx-build .qq-form .msg-err{color:#b42318}
+/* Light version: centred heading, step cards beside the form */
+.fx-build{background:var(--tint);color:#1e263d;padding:64px 20px}
+.fx-build-in{column-gap:32px;row-gap:32px;align-items:stretch}
+.fx-build-in>div:first-child{display:contents}
+.fx-build h2{grid-column:1/-1;color:#1e263d;max-width:none;margin:0;text-align:center;font-size:clamp(26px,2.6vw,36px)}
+.fx-build ol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
+.fx-build li{padding:24px;background:#faf8f3;border-radius:16px;border-bottom:4px solid var(--saffron)}
+.fx-build li::before{position:static;background:var(--saffron);color:#1e263d;margin-bottom:14px}
+.fx-build li:not(:last-child)::after{display:none}
+.fx-build h3{color:#1e263d}
+.fx-build li p{color:#222a45}
+.fx-build .qq-form{border-top:0;box-shadow:0 12px 32px -16px #0d111b33}
+@media(max-width:860px){.fx-build{padding:44px 16px}}
+@media(max-width:480px){.fx-build ol{grid-template-columns:1fr}}
