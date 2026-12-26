@@ -842,3 +842,9 @@ main.home .proof{margin-top:28px}
 @media(min-width:861px){
   main.home .phero.has-video .bgvid{width:calc(100% / 1.12);height:calc(100svh - 111px);max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center 22%;transform:scaleX(1.12);transform-origin:left}
 }
+
+/* Desktop: centre the Services menu on the page rather than under its link */
+@media(min-width:981px){
+  .navitem.split{position:static}
+  .navitem.split>.mega{left:0;right:0;margin-inline:auto}
+}
