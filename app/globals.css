@@ -977,3 +977,7 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 .svc-section .svc-card h4{flex:1;min-width:0;margin:0;font-size:clamp(13px,1.2vw,16px);line-height:1.25}
 .svc-section .svc-card p{display:none}
 .svc-section .svc-card .svc-card-foot{margin:0;gap:12px;flex:none}
+/* Services hero image: the empty left part of the picture is cropped away; the enquiry form sits on the right */
+.svc-hero{background:#faf8f3}
+.svc-hero-media{min-width:0}
+.svc-hero-media img{display:block;width:100%;height:auto;aspect-ratio:1060/669;object-fit:cover;object-position:right center;border-radius:12px}

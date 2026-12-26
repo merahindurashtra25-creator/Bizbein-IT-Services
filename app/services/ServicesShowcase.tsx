@@ -6,7 +6,6 @@ import { ArrowRight, Globe } from "lucide-react";
 import { serviceCategories, services } from "@/lib/data";
 import { serviceIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
-import BgVideo from "@/components/BgVideo";
 import QuickQuote from "@/components/QuickQuote";
 import PackagesFaq from "./PackagesFaq";
 
@@ -25,8 +24,8 @@ export default function ServicesShowcase() {
   return (
     <main className="svc w-full bg-background text-foreground">
       <section className="svc-hero">
-        <div className="svc-hero-video">
-          <BgVideo name="services-promo" />
+        <div className="svc-hero-media">
+          <img src="/images/services-hero.png" alt="Website development, SEO, digital marketing and social media management" />
         </div>
         <QuickQuote source="services" />
       </section>
