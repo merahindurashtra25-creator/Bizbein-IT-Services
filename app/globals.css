@@ -945,11 +945,6 @@ main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);paddin
 .svc-hero .qq-form{width:100%;max-width:460px;margin:0 auto;box-sizing:border-box;padding:24px}
 .svc-hero .qq-form h2{margin:0}
 @media(min-width:981px){.svc-hero{grid-template-columns:minmax(0,1fr) 370px;padding:24px}}
-/* Transparent menu bar at the top of the page; light glass once scrolled, so links stay readable */
-@media(min-width:981px){
-  .hdr:not(.scrolled){background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-  body:has(.svc-hero) .svc-hero{margin-top:-73px;padding-top:97px}
-}
 
 /* Home and services headings: centred, with a saffron line on each side */
 main:is(.home,.svc) :is(h1,h2).dh.dh{display:flex;justify-content:center;align-items:center;gap:clamp(10px,1.8vw,22px);text-align:center;border:0;padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;max-width:100%}
@@ -957,3 +952,5 @@ main:is(.home,.svc) .dh.dh > span{min-width:0}
 main:is(.home,.svc) .dh.dh::before,main:is(.home,.svc) .dh.dh::after{content:"";flex:none;width:clamp(20px,5vw,64px);height:4px;border-radius:2px;background:var(--saffron)}
 /* Services page: use the same navy, cream and saffron as the home page */
 main.svc{--background:43 41% 97%;--foreground:225 34% 18%;--secondary:42 29% 93%;--secondary-foreground:225 34% 18%;--muted-foreground:226 34% 20%;--border:228 26% 89%}
+/* White menu bar on every page except home */
+body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--line)}
