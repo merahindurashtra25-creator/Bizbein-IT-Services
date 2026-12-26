@@ -5,8 +5,7 @@ import {
   Layers,
   PenTool,
   Rocket,
-  Database,
-  ShieldCheck,
+  MessageSquare,
 } from "lucide-react";
 import Link from "next/link";
 import IndustryGrid from "../components/IndustryGrid";
@@ -49,7 +48,7 @@ const offerVisuals = {
   },
 };
 
-const stepIcons = [PenTool, Code2, Database, ShieldCheck];
+const stepIcons = [MessageSquare, PenTool, Code2, Rocket];
 
 const tools = [...new Set(services.flatMap((s) => s.stack))];
 const industries = services.filter((s) => s.category === "industry");
@@ -202,10 +201,10 @@ export default function Home() {
       <section className="wrap sec">
         <div className="proc-head">
           <h2>How our team works</h2>
-          <p className="lead">Design, development, database and testing, each with a named owner.</p>
+          <p className="lead">Four steps, with updates along the way.</p>
         </div>
         <InView as="ol" className="proc">
-          {processSteps.map(([num, title, desc, owner], idx) => {
+          {processSteps.map(([num, title, desc], idx) => {
             const StepIcon = stepIcons[idx] || Code2;
             return (
               <li className="proc-step" key={num} style={{ "--i": idx }}>
@@ -213,7 +212,7 @@ export default function Home() {
                   <StepIcon size={28} aria-hidden="true" />
                 </span>
                 <div className="proc-card">
-                  <b>{owner}</b>
+                  <b>Step {Number(num)}</b>
                   <h3>{title}</h3>
                   <p>{desc}</p>
                 </div>
