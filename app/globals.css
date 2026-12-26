@@ -826,12 +826,14 @@ body .foot .logo small,body .foot a:hover,body .foot-social a:hover,body .nf li 
 .foot a.ico:hover,.dark a.ico:hover{color:#f8b50e}
 main.wrap .faq{padding:56px 0 0}
 
-/* Home hero: same layout as the About video. Video anchored to the top and copy to the bottom, so the video's captions stay visible */
-main.home .phero.has-video{align-items:flex-end}
-main.home .phero.has-video .bgvid{object-position:center top}
-main.home .phero.has-video .wrap{padding-bottom:80px}
+/* Home hero: whole video visible (never cropped), blurred fill at the sides, copy below */
+main.home .phero.has-video{display:block;padding:0}
+main.home .phero.has-video:before{content:"";position:absolute;inset:-40px;background:url(/videos/home-promo.jpg) center/cover;filter:blur(28px);opacity:.35}
+main.home .phero.has-video:after{display:none}
+main.home .phero.has-video .bgvid{position:relative;display:block;width:100%;height:auto;aspect-ratio:848/478;max-height:calc(100svh - 150px);object-fit:contain}
+main.home .phero.has-video .wrap{padding-top:32px;padding-bottom:40px;text-align:center}
+main.home .phero.has-video .hero-copy{max-width:880px;margin-inline:auto}
 main.home .phero.has-video h1{font-size:clamp(30px,3.4vw,48px)}
-
-/* Home stats bar sits below the video, not over it */
+main.home .phero.has-video .lead{margin-inline:auto}
+main.home .phero.has-video .cta{justify-content:center}
 main.home .proof{margin-top:28px}
-main.home .phero.has-video .wrap{padding-bottom:40px}
