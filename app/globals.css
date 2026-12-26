@@ -866,20 +866,20 @@ main.home :is(.proc-head,.expect-center,.faq-head,.home-work-sec) h2::before,mai
 /* left-aligned headings: one line down the left side */
 main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);padding-left:18px}
 
-/* Home hero: dark video with the headline on the left */
-.home-ai{position:relative;overflow:hidden;background:#050d20;color:#faf8f3}
-.home-ai .bgvid{position:relative;display:block;width:100%;height:auto;aspect-ratio:848/478;object-fit:cover}
+/* Home hero: light video with the headline on the left */
+.home-ai{position:relative;overflow:hidden;background:#edf4fb;color:#1e263d}
+.home-ai .bgvid{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:right center}
 .home-ai .wrap{position:relative;z-index:1;padding-top:28px;padding-bottom:40px}
-.home-ai h1{color:#faf8f3;font-size:clamp(32px,3.6vw,56px);line-height:1.12}
-.home-ai .lead{color:#dce0eb}
+.home-ai h1{color:#1e263d;font-size:clamp(32px,3.4vw,54px);line-height:1.12}
+.home-ai .lead{color:#3d465f}
 .home-ai .cta .btn{background:var(--saffron);border-color:var(--saffron);color:#1e263d}
-.home-ai .cta .btn.ghost-dark{background:transparent;border-color:#faf8f3;color:#faf8f3}
+.home-ai .cta .btn.ghost-dark{background:transparent;border-color:#1e263d;color:#1e263d}
 @media(min-width:981px){
-  .home-ai{margin-top:-73px;min-height:calc(100svh - 38px);display:flex;align-items:center}
-  .home-ai .bgvid{position:absolute;top:73px;right:0;bottom:0;left:auto;width:66%;height:calc(100% - 73px);aspect-ratio:auto;object-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+  .home-ai{margin-top:-73px;min-height:min(calc(56.25vw + 73px),calc(100svh - 38px));display:flex;align-items:center}
+  .home-ai .bgvid{position:absolute;top:73px;left:0;width:100%;height:calc(100% - 73px);aspect-ratio:auto;object-position:right 30%}
+  .home-ai::after{content:"";position:absolute;inset:73px 0 0;pointer-events:none;background:linear-gradient(90deg,rgba(237,244,251,.92) 0,rgba(237,244,251,.75) 30%,rgba(237,244,251,0) 48%)}
   .home-ai .wrap{width:100%;padding-top:105px}
-  .home-ai .hero-copy{max-width:470px}
-  body:has(main.home) .hdr:not(.scrolled) :is(.navlink,.caret){color:#faf8f3}
+  .home-ai .hero-copy{max-width:clamp(370px,36vw,480px)}
 }
 
 /* Footer redesign */
