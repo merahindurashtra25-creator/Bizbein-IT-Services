@@ -71,7 +71,7 @@ export function BuildShowcase() {
     <section className="fx-build">
       <div className="fx-build-in">
         <div>
-          <h2>From a sketch to your next customer</h2>
+          <h2 className="dh"><span>From a sketch to your next customer</span></h2>
           <ol>
             {STAGES.map(([t, d]) => (
               <li key={t}><h3>{t}</h3><p>{d}</p></li>

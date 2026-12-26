@@ -68,7 +68,7 @@ export default function PackagesFaq() {
   return (
     <>
       <section className="mx-auto w-full max-w-6xl px-6 py-14">
-        <h2 className={heading}>Packages</h2>
+        <h2 className={`dh ${heading}`}><span>Packages</span></h2>
         <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-3">
           {packages.map((p) => (
             <li key={p.slug} className="flex flex-col rounded-2xl border-2 border-[#1e263d] bg-white p-6 text-[#1e263d]">
@@ -92,7 +92,7 @@ export default function PackagesFaq() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-14">
-        <h2 className={heading}>Compare packages</h2>
+        <h2 className={`dh ${heading}`}><span>Compare packages</span></h2>
         <p className="m-0 mt-3 text-center text-sm text-muted-foreground">
           Indicative price ranges. Your final price is confirmed in a written plan.
         </p>

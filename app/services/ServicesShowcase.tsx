@@ -32,9 +32,7 @@ export default function ServicesShowcase() {
       </section>
 
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-10 text-center">
-        <h1 className="text-5xl font-bold tracking-tighter sm:text-6xl">
-          Services.
-        </h1>
+        <h1 className="dh text-5xl font-bold tracking-tighter sm:text-6xl"><span>Services.</span></h1>
         <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
           Websites built for your industry, plus the marketing to bring in
           customers. Every project starts with a free call and a written plan
@@ -118,7 +116,7 @@ export default function ServicesShowcase() {
       <section className="band">
         <div className="wrap">
           <div>
-            <h2>Not sure which service you need?</h2>
+            <h2 className="dh"><span>Not sure which service you need?</span></h2>
             <p>Describe your business and we will suggest where to start.</p>
           </div>
           <Link className="btn white" href="/contact">

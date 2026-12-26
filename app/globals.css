@@ -950,3 +950,8 @@ main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);paddin
   .hdr:not(.scrolled){background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   body:has(.svc-hero) .svc-hero{margin-top:-73px;padding-top:97px}
 }
+
+/* Home and services headings: centred, with a saffron line on each side */
+main:is(.home,.svc) :is(h1,h2).dh.dh{display:flex;justify-content:center;align-items:center;gap:clamp(10px,1.8vw,22px);text-align:center;border:0;padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;max-width:100%}
+main:is(.home,.svc) .dh.dh > span{min-width:0}
+main:is(.home,.svc) .dh.dh::before,main:is(.home,.svc) .dh.dh::after{content:"";flex:none;width:clamp(20px,5vw,64px);height:4px;border-radius:2px;background:var(--saffron)}

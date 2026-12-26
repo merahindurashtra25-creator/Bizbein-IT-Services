@@ -6,7 +6,7 @@ export default function Faq({ items, title = "Questions we hear first", ask = tr
     <section className="wrap sec faq">
       <div className="faq-center">
         <div className="faq-head">
-          <h2>{title}</h2>
+          <h2 className="dh"><span>{title}</span></h2>
           {ask && (
             <p className="lead">
               Something missing?{" "}

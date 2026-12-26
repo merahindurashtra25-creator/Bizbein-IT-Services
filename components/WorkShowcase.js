@@ -20,7 +20,7 @@ export default function WorkShowcase() {
   const list = PROJECTS.filter((g) => cat === "All" || g.category === cat);
   return (
     <section className="wrap sec home-work-sec">
-      <h2>Enhanced services we offer</h2>
+      <h2 className="dh"><span>Enhanced services we offer</span></h2>
       <p>From new websites to added features, analytics and security. Pick a category to see more.</p>
       <div className="work-cats" role="group" aria-label="Filter projects">
         {CATS.map((c) => (
