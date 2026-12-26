@@ -96,43 +96,36 @@ export default function PackagesFaq() {
         <p className="m-0 mt-3 text-center text-sm text-muted-foreground">
           Indicative price ranges. Your final price is confirmed in a written plan.
         </p>
-        <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-[#1e263d] bg-white text-[#1e263d] shadow-[8px_8px_0_#f8b50e]">
-          <table className="w-full min-w-[640px] border-collapse text-sm">
-            <thead className="bg-[#1e263d] text-white">
-              <tr>
-                <th scope="col" className="p-5 text-left">Feature</th>
-                {packages.map((p, i) => (
-                  <th key={p.slug} scope="col" className={`p-5 text-base ${i === popular ? "bg-[#f8b50e] text-[#1e263d]" : ""}`}>
-                    {p.name}
-                    {i === popular && <span className="block text-xs font-medium uppercase tracking-wider">Most popular</span>}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([label, values]) => (
-                <tr key={label} className="border-t border-[#1e263d]/15">
-                  <th scope="row" className="p-4 text-left font-semibold">{label}</th>
-                  {values.map((v, i) => (
-                    <td key={i} className={`p-4 text-center ${i === popular ? "bg-[#fff3d6]" : ""} ${label === "Price range" ? "text-base font-bold" : ""}`}>
-                      <Cell value={v} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-              <tr className="border-t border-[#1e263d]/15">
-                <td />
-                {packages.map((p, i) => (
-                  <td key={p.slug} className={`p-4 text-center ${i === popular ? "bg-[#fff3d6]" : ""}`}>
-                    <Link href={`/contact?service=${p.slug}`} className="inline-block rounded-full bg-[#1e263d] px-5 py-2.5 text-xs font-bold text-white">
-                      Get a quote
-                    </Link>
-                  </td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ul className="m-0 mt-10 grid list-none items-start gap-6 p-0 md:grid-cols-3">
+          {packages.map((p, i) => {
+            const hot = i === popular;
+            return (
+              <li key={p.slug} className={`flex flex-col rounded-3xl p-7 ${hot ? "bg-[#1e263d] text-white shadow-[0_28px_50px_-20px_rgba(30,38,61,.55)] md:-mt-3" : "border border-[#1e263d]/15 bg-white text-[#1e263d] shadow-[0_18px_40px_-28px_rgba(30,38,61,.45)]"}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="m-0 text-xl font-bold text-inherit">{p.name}</h3>
+                  {hot && <span className="rounded-full bg-[#f8b50e] px-3 py-1 text-xs font-bold text-[#1e263d]">Most popular</span>}
+                </div>
+                <dl className="m-0 mt-5 text-sm">
+                  {rows.map(([label, values]) => {
+                    const price = label === "Price range";
+                    const off = values[i] === false;
+                    return (
+                      <div key={label} className={`flex items-center justify-between gap-3 border-t py-3 ${hot ? "border-white/15" : "border-[#1e263d]/10"} ${price ? "flex-col !items-start" : ""}`}>
+                        <dt className={`m-0 ${price ? "sr-only" : off ? "opacity-45" : "opacity-70"}`}>{label}</dt>
+                        <dd className={`m-0 ${price ? "text-2xl font-bold" : "text-right font-semibold"}`}>
+                          <Cell value={values[i]} />
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <Link href={`/contact?service=${p.slug}`} className={`mt-4 rounded-full px-5 py-3 text-center text-sm font-bold ${hot ? "bg-[#f8b50e] text-[#1e263d]" : "bg-[#1e263d] text-white"}`}>
+                  Get a quote
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <Faq items={faqs} />
