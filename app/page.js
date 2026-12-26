@@ -8,7 +8,6 @@ import {
   MessageSquare,
 } from "lucide-react";
 import Link from "next/link";
-import IndustryGrid from "../components/IndustryGrid";
 import { CountUp, InView } from "../components/Anim";
 import { Handshake, Building2, LayoutGrid } from "lucide-react";
 import BgVideo from "../components/BgVideo";
@@ -179,7 +178,6 @@ export default function Home() {
         </div>
       </section>
 
-      <IndustryGrid />
 
       <WorkShowcase />
 
