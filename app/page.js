@@ -86,14 +86,14 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-copy">
             <h1>
-              {"Website design & development company serving Chandigarh.".split(" ").map((w, i) => (
+              {"Website design & development company in Chandigarh.".split(" ").map((w, i) => (
                 <span key={i}><span className="fx-word" style={{ "--i": i }}>{w}</span>{" "}</span>
               ))}
             </h1>
             <p className="lead">
               Website designing, web development and e-commerce development for hospitality, real estate,
               retail and schools, plus digital marketing, SEO and Instagram handling.
-              Based in Zirakpur near Chandigarh, serving clients across India.
+              Based in Chandigarh, serving clients across India.
             </p>
             <div className="cta">
               <Link className="btn" href="/contact">
@@ -127,7 +127,7 @@ export default function Home() {
       <section className="wrap sec home-about">
         <div>
           <h2>Modern, user-friendly website designs that bring enquiries</h2>
-          <p className="lead">BizBein Technologies is a Zirakpur team for custom website design, web development and digital marketing, serving businesses in Chandigarh and across India. You get one team from the first call to launch and support.</p>
+          <p className="lead">BizBein Technologies is a Chandigarh team for custom website design, web development and digital marketing, serving businesses across India. You get one team from the first call to launch and support.</p>
           <Link className="btn" href="/about">About us</Link>
         </div>
         <figure className="dev-frame">
