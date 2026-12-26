@@ -29,7 +29,7 @@ export default function WorkShowcase() {
       </div>
       <div className="home-work">
         {list.map((g, i) => (
-          <Link key={`${cat}-${g.src}`} href="/gallery" style={{ "--i": i }}>
+          <Link key={`${cat}-${g.src}`} href="/contact" style={{ "--i": i }}>
             <figure><img src={g.src} alt={g.caption} loading="lazy" /></figure>
             <div>
               <small>{g.category}</small>
