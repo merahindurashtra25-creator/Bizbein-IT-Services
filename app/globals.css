@@ -928,3 +928,10 @@ main.home .band h2{font-size:clamp(26px,2.6vw,36px);line-height:1.2;max-width:no
 main.home .band p{font-size:16px}
 main.home .band .btn{padding:13px 26px;font-size:16px}
 .ft-main{padding-top:4px}
+/* Home call-to-action: centred saffron panel in place of the diagonal stripe */
+main.home .band,body:has(main.home) main.home .band{background:#faf8f3;padding:40px 0 48px}
+main.home .band::after{display:none}
+main.home .band .wrap{flex-direction:column;justify-content:center;text-align:center;gap:18px;box-sizing:border-box;max-width:880px;width:calc(100% - 32px);padding:32px 24px;border-radius:20px;background:var(--saffron)}
+main.home .band h2,main.home .band p{color:#1e263d;margin-left:auto;margin-right:auto;max-width:none}
+main.home .band .btn,main.home .band .btn:hover{background:var(--navy);border-color:var(--navy);color:#faf8f3;box-shadow:none}
+main.home .band .btn:hover{transform:translateY(-2px)}
