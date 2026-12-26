@@ -1,7 +1,6 @@
 "use client";
 import {
   BarChart3,
-  CheckCircle2,
   ChevronDown,
   ChevronRight,
   Code2,
@@ -191,15 +190,7 @@ export function Header() {
                   const catServices = services.filter((s) => s.category === cat.id);
                   return (
                     <div className="mega-col" key={cat.id}>
-                      <div className="mega-head">
-                        <span className="mega-cat-title">
-                          <CatIcon size={22} color={style.iconColor} aria-hidden="true" />
-                          {cat.title}
-                        </span>
-                        <span className="mega-bar" style={{ background: style.barColor }} />
-                      </div>
-                      <p className="mega-blurb">{cat.blurb}</p>
-                      <div className="mega-list">
+<div className="mega-list">
                         {catServices.map((s) => {
                           const SvcIcon = serviceIcons[s.slug] || CatIcon;
                           return (
@@ -236,40 +227,9 @@ export function Header() {
                           );
                         })}
                       </div>
-                      {cat.id === "websites" && (
-                        <ul className="mega-highlights">
-                          <li>
-                            <CheckCircle2 size={15} color="#6776a9" aria-hidden="true" />
-                            <span>Responsive &amp; Modern Design</span>
-                          </li>
-                          <li>
-                            <CheckCircle2 size={15} color="#6776a9" aria-hidden="true" />
-                            <span>Fast &amp; Secure Websites</span>
-                          </li>
-                          <li>
-                            <CheckCircle2 size={15} color="#6776a9" aria-hidden="true" />
-                            <span>Business Focused Solutions</span>
-                          </li>
-                        </ul>
-                      )}
                     </div>
                   );
                 })}
-                <svg
-                  className="mega-wave"
-                  viewBox="0 0 960 64"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M0,42 C180,14 320,62 520,34 C720,6 840,46 960,22 L960,64 L0,64 Z"
-                    fill="rgba(243,240,233, 0.55)"
-                  />
-                  <path
-                    d="M0,52 C220,28 420,64 660,36 C810,18 900,48 960,36 L960,64 L0,64 Z"
-                    fill="rgba(213,217,232, 0.45)"
-                  />
-                </svg>
               </div>
             </div>
             {links.map(([href, label]) => {

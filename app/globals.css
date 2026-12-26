@@ -837,3 +837,8 @@ main.home .phero.has-video h1{font-size:clamp(30px,3.4vw,48px)}
 main.home .phero.has-video .lead{margin-inline:auto}
 main.home .phero.has-video .cta{justify-content:center}
 main.home .proof{margin-top:28px}
+
+/* Desktop: video spans the full width and fits the first screen. Widened 12% and trimmed mostly at the bottom so captions and laptop stay visible */
+@media(min-width:861px){
+  main.home .phero.has-video .bgvid{width:calc(100% / 1.12);height:calc(100svh - 111px);max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center 22%;transform:scaleX(1.12);transform-origin:left}
+}
