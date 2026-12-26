@@ -938,3 +938,6 @@ main.home .band .btn:hover{transform:translateY(-2px)}
 /* Services menu: no yellow row highlight */
 .mega a.mega-item{background:transparent}
 .mega a.mega-item:hover,.mega a.mega-item:focus-visible{background:#eceef5}
+/* Services page video hero: whole frame shown, so the captions in the video are never cut off */
+.svc-hero{background:#dfe2ea}
+.svc-hero .bgvid{position:static;display:block;width:100%;height:auto;aspect-ratio:848/478;max-height:calc(100svh - 110px);object-fit:contain}
