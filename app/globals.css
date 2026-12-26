@@ -853,3 +853,9 @@ main.home .proof{margin-top:28px}
 /* Home: "What you can expect" centred, list below */
 .expect-center{max-width:860px;margin-inline:auto}
 .expect-center>div:first-child{text-align:center;margin-bottom:32px}
+
+/* Home, desktop: the video starts behind the clear menu bar (73px header) */
+@media(min-width:981px){
+  body:has(main.home) main.home .phero.has-video{margin-top:-73px}
+  body:has(main.home) main.home .phero.has-video .bgvid{height:calc(100svh - 38px);object-position:center top}
+}
