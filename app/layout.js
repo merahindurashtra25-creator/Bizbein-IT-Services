@@ -12,11 +12,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.bizbein.com";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BizBein Technologies | Website Development & Digital Marketing in Zirakpur",
+    default: "BizBein Technologies | Website Design & Development Company in Chandigarh",
     template: "%s | BizBein Technologies",
   },
   description:
-    "Single-page and multi-page websites for restaurants, hotels, real estate, e-commerce and schools, plus Instagram handling, SEO and digital marketing from Zirakpur, Punjab.",
+    "Website designing, web development, e-commerce development, digital marketing and SEO for businesses in Chandigarh, Mohali and Zirakpur.",
   keywords: [
     "BizBein Technologies",
     "website development Zirakpur",
@@ -25,6 +25,10 @@ export const metadata = {
     "hotel website",
     "real estate website",
     "ecommerce website development",
+    "website design and development company in Chandigarh",
+    "website designing",
+    "web development",
+    "digital marketing and SEO",
     "school website design",
     "Instagram handling",
     "SEO services Punjab",

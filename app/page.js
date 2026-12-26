@@ -86,14 +86,14 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-copy">
             <h1>
-              {"Websites & digital marketing that grow your business.".split(" ").map((w, i) => (
+              {"Website design & development company serving Chandigarh.".split(" ").map((w, i) => (
                 <span key={i}><span className="fx-word" style={{ "--i": i }}>{w}</span>{" "}</span>
               ))}
             </h1>
             <p className="lead">
-              Single-page and multi-page websites for restaurants, hotels, real estate,
-              e-commerce and schools, plus Instagram handling, SEO and digital marketing.
-              Based in Zirakpur, serving clients across India.
+              Website designing, web development and e-commerce development for hospitality, real estate,
+              retail and schools, plus digital marketing, SEO and Instagram handling.
+              Based in Zirakpur near Chandigarh, serving clients across India.
             </p>
             <div className="cta">
               <Link className="btn" href="/contact">
@@ -126,8 +126,8 @@ export default function Home() {
 
       <section className="wrap sec home-about">
         <div>
-          <h2>Websites that look good and bring enquiries</h2>
-          <p className="lead">BizBein Technologies is a Zirakpur team that designs, builds and markets websites for businesses across India. You get one team from the first call to launch and support.</p>
+          <h2>Modern, user-friendly website designs that bring enquiries</h2>
+          <p className="lead">BizBein Technologies is a Zirakpur team for custom website design, web development and digital marketing, serving businesses in Chandigarh and across India. You get one team from the first call to launch and support.</p>
           <Link className="btn" href="/about">About us</Link>
         </div>
         <figure className="dev-frame">
@@ -141,10 +141,10 @@ export default function Home() {
         <TechBackdrop variant="light" />
         <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
           <div className="shead">
-            <h2><RevealWords text="The services we provide" /></h2>
+            <h2><RevealWords text="The digital solutions we provide" /></h2>
             <Reveal direction="right" delay={0.5}>
               <p className="lead">
-              One team for your website and the marketing that fills it with visitors. Pick a website, add an industry-specific build, or hand us your Instagram, SEO
+              One team for your website and the marketing that fills it with visitors. Pick a custom website, add e-commerce development or an industry-specific build, or hand us your Instagram, SEO
               and ads. Each service page lists what is included.
             </p>
             </Reveal>
@@ -266,7 +266,7 @@ export default function Home() {
       <section className="band">
         <div className="wrap">
           <div>
-            <h2>Ready to get your business online?</h2>
+            <h2>Ready to grow your business online?</h2>
             <p>Tell us what you need and we will send a clear plan and quote.</p>
           </div>
           <Link className="btn white" href="/contact">
