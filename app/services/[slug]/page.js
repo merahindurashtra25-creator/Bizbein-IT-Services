@@ -39,9 +39,6 @@ export default function ServiceDetailPage({ params }) {
     <main>
       <section className="phero svc">
         <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
-          <p className="crumb m-0 lg:col-span-2">
-            <Link href="/services">Services</Link> / {category?.title}
-          </p>
           <div>
             {/* top padding and height match the quote box heading, so both titles share a line */}
             <div className="mb-4 flex items-start gap-4 lg:pt-[25px]">
