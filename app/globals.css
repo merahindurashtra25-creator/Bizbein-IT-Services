@@ -969,3 +969,11 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 .dev-slide > img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 @keyframes dev-scroll{0%,25%{transform:translateX(0)}33%,58%{transform:translateX(-100%)}66%,91%{transform:translateX(-200%)}100%{transform:translateX(-300%)}}
 @media(prefers-reduced-motion:reduce){.dev-track{animation:none}}
+/* Home service cards: 80% image, 20% navy strip (title, demo and arrow) */
+.svc-section .svc-card{aspect-ratio:1.28;height:auto}
+.svc-section .svc-card .svc-thumb{flex:0 0 80%;height:80%;box-sizing:border-box}
+.svc-section .svc-card .svc-thumb img{width:100%;height:100%;object-fit:cover}
+.svc-section .svc-card .svc-card-body{flex:1;min-height:0;flex-direction:row;align-items:center;gap:10px;padding:0 16px}
+.svc-section .svc-card h4{flex:1;min-width:0;margin:0;font-size:clamp(13px,1.2vw,16px);line-height:1.25}
+.svc-section .svc-card p{display:none}
+.svc-section .svc-card .svc-card-foot{margin:0;gap:12px;flex:none}
