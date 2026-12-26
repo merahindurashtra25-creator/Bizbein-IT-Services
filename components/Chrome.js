@@ -286,10 +286,15 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot ft">
       <div className="wrap">
-        <div className="nf">
-          <div className="nf-brand">
+        <ul className="ft-contact">
+          <li><MapPin size={20} aria-hidden="true" /><div><b>Visit us</b><span>{company.address}</span></div></li>
+          <li><Phone size={20} aria-hidden="true" /><div><b>Call us</b><a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>{company.phone}</a></div></li>
+          <li><Mail size={20} aria-hidden="true" /><div><b>Email us</b><a href={`mailto:${company.email}`}>{company.email}</a></div></li>
+        </ul>
+        <div className="ft-main">
+          <div>
             <Link href="/" className="logo">
               <Image src="/images/bizbein-tech-logo-light.png" alt="BizBein Technologies" width={158} height={64} />
             </Link>
@@ -310,7 +315,7 @@ export function Footer() {
           </div>
           <nav aria-label="Services">
             <h3>Services</h3>
-            <ul className="nf-services">
+            <ul>
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`}>{s.title.replace(/ \(.*\)/, "")}</Link>
@@ -328,14 +333,6 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div>
-            <h3>Get in touch</h3>
-            <ul>
-              <li><MapPin size={16} aria-hidden="true" /><span>{company.address}</span></li>
-              <li><Phone size={16} aria-hidden="true" /><a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>{company.phone}</a></li>
-              <li><Mail size={16} aria-hidden="true" /><a href={`mailto:${company.email}`}>{company.email}</a></li>
-            </ul>
-          </div>
         </div>
         <div className="foot-bottom">
           <span>© 2026 {company.name} All rights reserved.</span>
