@@ -826,9 +826,8 @@ body .foot .logo small,body .foot a:hover,body .foot-social a:hover,body .nf li 
 .foot a.ico:hover,.dark a.ico:hover{color:#f8b50e}
 main.wrap .faq{padding:56px 0 0}
 
-/* Home hero: promo video shown clear (it carries its own captions), copy below it */
-body:has(main.home) main.home .hero.has-video{display:block;margin-top:0;min-height:0;padding:0;background:var(--paper)}
-body:has(main.home) main.home .hero.has-video:after{display:none}
-body:has(main.home) main.home .hero.has-video .bgvid{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 110px);object-fit:contain;object-position:center;filter:none}
-body:has(main.home) main.home .hero.has-video .wrap{display:block;padding-top:32px;padding-bottom:96px}
-main.home .hero .hero-copy{margin-inline:auto;text-align:center}
+/* Home hero: same layout as the About video. Video anchored to the top and copy to the bottom, so the video's captions stay visible */
+main.home .phero.has-video{align-items:flex-end}
+main.home .phero.has-video .bgvid{object-position:center top}
+main.home .phero.has-video .wrap{padding-bottom:80px}
+main.home .phero.has-video h1{font-size:clamp(30px,3.4vw,48px)}
