@@ -920,7 +920,6 @@ main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);paddin
 @keyframes svc-scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.svc-marquee{overflow-x:auto}.svc-track{animation:none}.svc-track .svc-card[aria-hidden]{display:none}}
 .svc-section .shead h2{border:0!important;padding:0!important}
-.svc-section .shead h2::before{display:none}
 .svc-section .wrap.sec{padding-bottom:32px}
 /* Home call-to-action: smaller strip, type matched to other home headings */
 :is(main.home,main.svc) .band{padding:36px 0}
