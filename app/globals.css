@@ -831,3 +831,7 @@ main.home .phero.has-video{align-items:flex-end}
 main.home .phero.has-video .bgvid{object-position:center top}
 main.home .phero.has-video .wrap{padding-bottom:80px}
 main.home .phero.has-video h1{font-size:clamp(30px,3.4vw,48px)}
+
+/* Home stats bar sits below the video, not over it */
+main.home .proof{margin-top:28px}
+main.home .phero.has-video .wrap{padding-bottom:40px}
