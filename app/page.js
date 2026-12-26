@@ -201,7 +201,7 @@ export default function Home() {
 
       <section className="wrap sec">
         <div className="proc-head">
-          <h2>How a project runs</h2>
+          <h2>How our team works</h2>
           <p className="lead">Four steps, with updates along the way.</p>
         </div>
         <InView as="ol" className="proc">
