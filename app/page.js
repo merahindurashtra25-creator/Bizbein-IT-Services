@@ -82,8 +82,8 @@ const statIcons = [Rocket, Handshake, Building2, LayoutGrid];
 export default function Home() {
   return (
     <main className="home">
-      <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
-        <BgVideo name="home-promo" />
+      <section className="home-ai">
+        <BgVideo name="home-ai" />
         <div className="wrap">
           <div className="hero-copy">
             <h1>
