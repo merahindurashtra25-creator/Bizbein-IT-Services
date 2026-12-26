@@ -986,3 +986,8 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 .svc-hero-media{position:relative;isolation:isolate;box-sizing:border-box;border:10px solid var(--navy2);border-radius:22px;background:var(--navy2);box-shadow:0 24px 48px -24px rgba(21,26,42,.45)}
 .svc-hero-media::after{content:"";position:absolute;z-index:-1;right:-22px;bottom:-22px;width:55%;height:55%;border:solid var(--saffron);border-width:0 6px 6px 0;border-radius:0 0 30px 0}
 .svc-hero-media img{border-radius:12px}
+/* Services menu: navy icons on saffron tiles */
+.mega .mega-item .mega-item-left>svg{box-sizing:border-box;width:32px;height:32px;padding:7px;border-radius:8px;background:var(--saffron);stroke:var(--navy2)}
+.mega .mega-item .mega-item-right>svg{stroke:var(--navy2)}
+/* Services page form: title on one line */
+.svc-hero .qq-form h2{white-space:nowrap;font-size:clamp(22px,2vw,28px);line-height:1.2}
