@@ -899,3 +899,32 @@ main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);paddin
 .ft nav li{break-inside:avoid;padding:5px 0;line-height:1.4}
 @media(max-width:980px){.ft-contact{grid-template-columns:1fr}.ft-main{grid-template-columns:1fr;gap:28px}}
 @media(max-width:420px){.ft nav ul{columns:1}}
+
+/* Enhanced services: navy and saffron cards */
+.svc-section .svc-head{border-left-color:var(--saffron)}
+.svc-section .svc-card{background:var(--navy);border-color:var(--navy2)}
+.svc-section .svc-card:hover,.svc-section .svc-card:focus-visible{border-color:var(--saffron)}
+.svc-section .svc-thumb{height:200px;border-bottom:3px solid var(--saffron)}
+.svc-section .svc-thumb-badge{background:var(--saffron);color:var(--navy)!important}
+.svc-section .svc-card h4{color:#faf8f3}
+.svc-section .svc-card p{color:#c9cede}
+.svc-section .svc-card-foot{color:var(--saffron)}
+.svc-section .svc-card .time{background:rgba(248,181,14,.14);color:var(--saffron)}
+.svc-section .shead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.svc-section .shead h2{border:0;padding:0;margin:0 auto}
+.svc-section .shead .lead{max-width:62ch;margin:0 auto}
+.svc-marquee{position:relative;z-index:1;overflow:hidden;padding:8px 0 72px}
+.svc-track{display:flex;width:max-content;animation:svc-scroll 60s linear infinite}
+.svc-track .svc-card{width:340px;flex:none;margin-right:20px}
+.svc-marquee:hover .svc-track,.svc-marquee:focus-within .svc-track{animation-play-state:paused}
+@keyframes svc-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.svc-marquee{overflow-x:auto}.svc-track{animation:none}.svc-track .svc-card[aria-hidden]{display:none}}
+.svc-section .shead h2{border:0!important;padding:0!important}
+.svc-section .shead h2::before{display:none}
+.svc-section .wrap.sec{padding-bottom:32px}
+/* Home call-to-action: smaller strip, type matched to other home headings */
+main.home .band{padding:36px 0}
+main.home .band h2{font-size:clamp(26px,2.6vw,36px);line-height:1.2;max-width:none;margin-bottom:6px}
+main.home .band p{font-size:16px}
+main.home .band .btn{padding:13px 26px;font-size:16px}
+.ft-main{padding-top:4px}

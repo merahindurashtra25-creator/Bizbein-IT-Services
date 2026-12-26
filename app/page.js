@@ -17,7 +17,7 @@ import { BuildShowcase } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
 import Reveal from "../components/Reveal";
 import Gif from "../components/Gif";
-import { processSteps, serviceCategories, services, stats } from "../lib/data";
+import { processSteps, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 import WorkShowcase from "../components/WorkShowcase";
 
@@ -142,52 +142,40 @@ export default function Home() {
         <TechBackdrop variant="light" />
         <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
           <div className="shead">
-            <h2><RevealWords text="One team for your website and the marketing that fills it with visitors." /></h2>
+            <h2><RevealWords text="Enhanced services we offer" /></h2>
             <Reveal direction="right" delay={0.5}>
               <p className="lead">
-              Pick a website, add an industry-specific build, or hand us your Instagram, SEO
+              One team for your website and the marketing that fills it with visitors. Pick a website, add an industry-specific build, or hand us your Instagram, SEO
               and ads. Each service page lists what is included.
             </p>
             </Reveal>
           </div>
-          {serviceCategories.map((cat) => {
-            const list = services.filter((s) => s.category === cat.id);
-            const vis = offerVisuals[cat.id] || offerVisuals.websites;
-            return (
-              <div className="svc-group" key={cat.id}>
-                <div className="svc-head">
-                  <div className="gif-head">
-                    {cat.id === "websites" && <Gif name="desktop" size={48} />}
-                    <h3>{cat.title}</h3>
-                  </div>
-                  <p>{cat.blurb}</p>
-                </div>
-                <InView className={`svc-grid cols-${list.length === 3 ? 3 : 2}`}>
-                  {list.map((s) => {
-                    const SvcIcon = serviceIcons[s.slug] || vis.Icon;
-                    return (
-                      <Link key={s.slug} href={`/services/${s.slug}`} className="svc-card">
-                        <div className="svc-thumb">
-                          <img src={`/images/services/${s.slug}.jpg`} alt={s.title} loading="lazy" />
-                          <span className="svc-thumb-badge" style={{ color: vis.accent }}>
-                            <SvcIcon size={18} aria-hidden="true" />
-                          </span>
-                        </div>
-                        <div className="svc-card-body">
-                          <h4>{s.title}</h4>
-                          <p>{s.summary}</p>
-                          <div className="svc-card-foot">
-                            <span className="time">{s.timeline.replace(/ \(.*\)/, "")}</span>
-                            <ArrowRight size={18} aria-hidden="true" />
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </InView>
-              </div>
-            );
-          })}
+        </div>
+        <div className="svc-marquee">
+          <div className="svc-track">
+            {[0, 1].map((copy) =>
+              services.map((s) => {
+                const vis = offerVisuals[s.category] || offerVisuals.websites;
+                const SvcIcon = serviceIcons[s.slug] || vis.Icon;
+                return (
+                  <Link key={`${copy}-${s.slug}`} href={`/services/${s.slug}`} className="svc-card" aria-hidden={copy ? true : undefined} tabIndex={copy ? -1 : undefined}>
+                    <div className="svc-thumb">
+                      <img src={`/images/services/${s.slug}.jpg`} alt={s.title} />
+                      <span className="svc-thumb-badge"><SvcIcon size={18} aria-hidden="true" /></span>
+                    </div>
+                    <div className="svc-card-body">
+                      <h4>{s.title}</h4>
+                      <p>{s.summary}</p>
+                      <div className="svc-card-foot">
+                        <span className="time">{s.timeline.replace(/ \(.*\)/, "")}</span>
+                        <ArrowRight size={18} aria-hidden="true" />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })
+            )}
+          </div>
         </div>
       </section>
 

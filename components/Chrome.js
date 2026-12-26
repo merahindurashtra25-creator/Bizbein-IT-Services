@@ -288,11 +288,6 @@ export function Footer() {
   return (
     <footer className="foot ft">
       <div className="wrap">
-        <ul className="ft-contact">
-          <li><MapPin size={20} aria-hidden="true" /><div><b>Visit us</b><span>{company.address}</span></div></li>
-          <li><Phone size={20} aria-hidden="true" /><div><b>Call us</b><a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>{company.phone}</a></div></li>
-          <li><Mail size={20} aria-hidden="true" /><div><b>Email us</b><a href={`mailto:${company.email}`}>{company.email}</a></div></li>
-        </ul>
         <div className="ft-main">
           <div>
             <Link href="/" className="logo">
