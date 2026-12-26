@@ -228,17 +228,6 @@ export default function Home() {
           <div>
             <h2>What you can expect from us</h2>
             <p className="lead">Clear plans, plain language and a team you can call.</p>
-            <div className="expect-visual">
-              <img
-                src="/images/projects/ai-analytics.jpg"
-                alt="BizBein web engineering and analytics studio"
-                loading="lazy"
-              />
-              <div className="expect-visual-badge">
-                <b>Built in Zirakpur</b>
-                <span>Serving businesses across India</span>
-              </div>
-            </div>
           </div>
           <InView className="facts-wrap"><ul className="facts with-gifs">
             <li>
