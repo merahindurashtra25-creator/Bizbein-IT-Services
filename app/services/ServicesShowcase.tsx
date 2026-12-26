@@ -23,7 +23,7 @@ export default function ServicesShowcase() {
   );
 
   return (
-    <main className="w-full bg-background text-foreground">
+    <main className="svc w-full bg-background text-foreground">
       <section className="svc-hero">
         <div className="svc-hero-video">
           <BgVideo name="services-promo" />
@@ -115,22 +115,14 @@ export default function ServicesShowcase() {
 
       <PackagesFaq />
 
-      <section className="border-t border-border bg-secondary/40">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-6 px-6 py-14 sm:flex-row sm:items-center">
+      <section className="band">
+        <div className="wrap">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Not sure which service you need?
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Describe your business and we will suggest where to start.
-            </p>
+            <h2>Not sure which service you need?</h2>
+            <p>Describe your business and we will suggest where to start.</p>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
-          >
-            Talk to our team
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <Link className="btn white" href="/contact">
+            Talk to our team <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>
