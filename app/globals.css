@@ -981,3 +981,8 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 .svc-hero{background:#faf8f3}
 .svc-hero-media{min-width:0}
 .svc-hero-media img{display:block;width:100%;height:auto;aspect-ratio:1060/669;object-fit:cover;object-position:right center;border-radius:12px}
+/* Services hero image in a banner frame */
+.svc-hero{padding-left:max(16px,calc((100% - 1280px)/2));padding-right:max(16px,calc((100% - 1280px)/2));padding-bottom:36px}
+.svc-hero-media{position:relative;isolation:isolate;box-sizing:border-box;border:10px solid var(--navy2);border-radius:22px;background:var(--navy2);box-shadow:0 24px 48px -24px rgba(21,26,42,.45)}
+.svc-hero-media::after{content:"";position:absolute;z-index:-1;right:-22px;bottom:-22px;width:55%;height:55%;border:solid var(--saffron);border-width:0 6px 6px 0;border-radius:0 0 30px 0}
+.svc-hero-media img{border-radius:12px}
