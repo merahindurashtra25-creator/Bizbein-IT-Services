@@ -994,7 +994,7 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 /* Home demo cards: full-page screenshot scrolls inside each card */
 .demo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:28px;text-align:left}
 .demo-grid article{flex:0 1 calc((100% - 44px)/3);min-width:min(100%,280px);display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--navy);color:#faf8f3}
-.demo-shot{aspect-ratio:1;overflow-y:auto;background:#faf8f3;border-bottom:3px solid var(--saffron);scrollbar-width:thin;scrollbar-color:var(--saffron) var(--navy2)}
+.demo-shot{aspect-ratio:16/10;overflow-y:auto;background:#faf8f3;border-bottom:3px solid var(--saffron);scrollbar-width:thin;scrollbar-color:var(--saffron) var(--navy2)}
 .demo-shot img{display:block;width:100%;height:auto}
 .demo-info{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 20px 20px}
 .demo-info b{font:700 19px var(--display)}
