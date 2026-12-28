@@ -1,298 +1,219 @@
-import {
-  ArrowRight,
-  BarChart3,
-  Code2,
-  Layers,
-  PenTool,
-  Rocket,
-  MessageSquare,
-} from "lucide-react";
+import Faq from "../../components/Faq";
+import Image from "next/image";
 import Link from "next/link";
-import { CountUp, InView } from "../components/Anim";
-import { Handshake, Building2, LayoutGrid } from "lucide-react";
-import BgVideo from "../components/BgVideo";
-import TechBackdrop from "../components/TechBackdrop";
-import { BuildShowcase } from "../components/Fx";
-import RevealWords from "../components/RevealWords";
-import Reveal from "../components/Reveal";
-import Gif from "../components/Gif";
-import { processSteps, services, stats } from "../lib/data";
-import { serviceIcons } from "../lib/icons";
-import WorkShowcase from "../components/WorkShowcase";
+import { Code2, HeartHandshake, Layers, Lightbulb, Rocket, Users } from "lucide-react";
+import Gif from "../../components/Gif";
+import BgVideo from "../../components/BgVideo";
+import { awards, company, team } from "../../lib/data";
 
-const offerVisuals = {
-  websites: {
-    image: "/images/services/single-page-websites.jpg",
-    Icon: Code2,
-    accent: "#6776a9",
-    softBg: "#f3f0e9",
-    pillBg: "#f3f0e9",
-    pillText: "#58689d",
-  },
-  industry: {
-    image: "/images/services/real-estate-websites.jpg",
-    Icon: Layers,
-    accent: "#7583b2",
-    softBg: "#faf8f3",
-    pillBg: "#f3f0e9",
-    pillText: "#5d6ea4",
-  },
-  marketing: {
-    image: "/images/services/digital-marketing.jpg",
-    Icon: BarChart3,
-    accent: "#222a45",
-    softBg: "#f0fdfa",
-    pillBg: "#ccfbf1",
-    pillText: "#1d243c",
-  },
+export const metadata = {
+  title: "About Us",
+  description:
+    "Meet the BizBein Technologies team: web developers and digital marketers in Zirakpur, Punjab.",
 };
 
-const stepIcons = [MessageSquare, PenTool, Code2, Rocket];
-
-const tools = [...new Set(services.flatMap((s) => s.stack))];
-const industries = services.filter((s) => s.category === "industry");
-
 const faqs = [
-  [
-    "How long does a website take?",
-    "A single-page website takes about 3–7 days. A multi-page business website takes 2–4 weeks, and e-commerce stores take 4–8 weeks. Real estate and school or university sites usually take 3–6 weeks.",
-  ],
-  [
-    "Should I choose a single-page or a multi-page website?",
-    "Choose a single page to launch fast when you offer one or two things. Choose a multi-page site when you want to rank on Google for several services or need space for detailed content. You can start with one page and grow into a full site later.",
-  ],
-  [
-    "Can my team update the website without a developer?",
-    "Yes. Multi-page websites include an admin panel or CMS, and school and university sites include notice, circular and event sections that staff can update themselves.",
-  ],
-  [
-    "Do you also handle marketing after the website is live?",
-    "Yes. Instagram handling, SEO and digital marketing run monthly. You get a report each month covering reach, rankings or leads, depending on the service.",
-  ],
-  [
-    "How do I get a price?",
-    "Tell us what you need through the contact form. Every project starts with a free call and a written plan with timeline and pricing. We reply within one working day.",
-  ],
+  ["Where is BizBein based?", "Our office is at SCO 42, Second Floor, VIP Road, Zirakpur, SAS Nagar (Mohali), Punjab."],
+  ["What does BizBein do?", "We build websites and run digital marketing, including SEO and Instagram handling."],
+  ["Do you work with clients outside Punjab?", "Yes. We work with businesses across India."],
 ];
 
-// Same order as `stats` in lib/data.js
-const statIcons = [Rocket, Handshake, Building2, LayoutGrid];
+const clientSteps = [
+  ["1. You get in touch", "Send an enquiry through our website, or reach us by phone, email or WhatsApp."],
+  ["2. Free consultation", "We talk about your business, your customers, what you need and your budget."],
+  ["3. Plan and quote", "We send a clear written plan with the scope, timeline and price."],
+  ["4. Confirm the project", "Once you approve, we collect your logo, photos and content and get started."],
+  ["5. Design and build", "You see progress, share feedback and we refine the work with you."],
+  ["6. Launch and support", "We go live, show your team how to use it and stay available for help."],
+];
 
-export default function Home() {
+const reasons = [
+  [Lightbulb, "Creative thinking", "Designs and content shaped around your brand, not copied from a template."],
+  [Code2, "Modern technology", "Fast, mobile-friendly websites built with Next.js and React."],
+  [Users, "One team", "Websites, SEO, Instagram and ads in one place."],
+  [Layers, "Built for your industry", "Options for restaurants, hotels, real estate, schools and online stores."],
+  [Rocket, "Growth mindset", "Monthly reports on marketing work, so you can see what is improving."],
+  [HeartHandshake, "Long-term support", "Help after launch, including training for your team."],
+];
+
+const offerings = [
+  ["Websites we build", ["Single-page", "Multi-page", "Restaurant and hotel", "Real estate", "E-commerce", "School and university"]],
+  ["Growth after launch", ["Instagram handling", "SEO", "Digital marketing"]],
+];
+
+function Cards({ items }) {
   return (
-    <main className="home">
-      <section className="home-ai">
-        <BgVideo name="home-growth" />
+    <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(([title, text]) => (
+        <li key={title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] text-center">
+          <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
+          <p className="m-0 p-5">{text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function AboutPage() {
+  const [founder, ...members] = team;
+
+  return (
+    <main>
+      <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
+        <BgVideo name="about-story" />
         <div className="wrap">
-          <div className="hero-copy">
-            <h1>{"Website design & development company in Chandigarh.".split(" ").map((w, i) => (
-                <span key={i}><span className="fx-word" style={{ "--i": i }}>{w}</span>{" "}</span>
-              ))}</h1>
-            <p className="lead">
-              Website designing, web development and e-commerce development for hospitality, real estate,
-              retail and schools, plus digital marketing, SEO and Instagram handling.
-              Based in Chandigarh, serving clients across India.
-            </p>
-            <div className="cta">
-              <Link className="btn" href="/contact">
-                Get a free quote <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <Link className="btn ghost-dark" href="/services">
-                See all services
-              </Link>
-            </div>
-          </div>
+          <h1 className="h1">About BizBein Technologies</h1>
+          <p className="lead" style={{ maxWidth: 460 }}>
+            {company.name} is headquartered in {company.city} and builds websites and runs
+            digital marketing for businesses across India.
+          </p>
         </div>
       </section>
 
-      <section className="proof" aria-label="Company statistics">
-        <div className="wrap">
-          {stats.map(([num, label], i) => {
-            const Icon = statIcons[i % statIcons.length];
-            return (
-              <div key={label}>
-                <Icon className="proof-ico" size={24} strokeWidth={1.8} aria-hidden="true" />
-                <b>
-                  <CountUp value={num} />
-                </b>
-                <span>{label}</span>
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>Who we are</span></h2>
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="lead !mt-0">
+              BizBein Technologies provides website and digital marketing services that help businesses
+              get found, look credible and win more enquiries.
+            </p>
+            <p>
+              Whether you are starting out or already established, we plan the work around your goals
+              and explain it in plain language.
+            </p>
+            {offerings.map(([label, items]) => (
+              <div key={label} className="mt-6">
+                <h3 className="!mb-3 !mt-0 !text-lg">{label}</h3>
+                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                  {items.map((item) => (
+                    <li key={item} className="rounded-full border-2 border-[#1e263d] px-4 py-1 text-[15px] font-semibold text-[#1e263d]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            );
-          })}
+            ))}
+          </div>
+          <img
+            src="/images/about-services.jpg"
+            alt="BizBein services: website development, SEO, digital marketing and social media management"
+            loading="lazy"
+            className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[10px_10px_0_#f8b50e]"
+          />
         </div>
       </section>
 
-      <section className="wrap sec home-about">
-        <div>
-          <h2>Modern, user-friendly website designs that bring enquiries</h2>
-          <p className="lead">BizBein Technologies is a Chandigarh team for custom website design, web development and digital marketing, serving businesses across India. You get one team from the first call to launch and support.</p>
-          <Link className="btn" href="/about">About us</Link>
-        </div>
-        <div className="dev-slider">
-          <div className="dev-track">
-            <div className="dev-slide">
-        <figure className="dev-frame">
-          <img src="/images/hero-dev.jpg" alt="Developer at work" loading="lazy" />
-          <span className="dev-chip dev-chip-top"><PenTool size={18} aria-hidden="true" />Design and build</span>
-          <span className="dev-chip dev-chip-bottom"><Handshake size={18} aria-hidden="true" />Launch and support</span>
-        </figure>
-            </div>
-            <div className="dev-slide">
-              <img src="/images/slide-web-development.jpg" alt="Website development: design, develop and launch" />
-            </div>
-            <div className="dev-slide">
-              <img src="/images/slide-instagram.jpg" alt="Instagram handling: content planning and management" />
-            </div>
-            <div className="dev-slide" aria-hidden="true">
-        <figure className="dev-frame">
-          <img src="/images/hero-dev.jpg" alt="" />
-          <span className="dev-chip dev-chip-top"><PenTool size={18} aria-hidden="true" />Design and build</span>
-          <span className="dev-chip dev-chip-bottom"><Handshake size={18} aria-hidden="true" />Launch and support</span>
-        </figure>
-            </div>
-          </div>
+      <section className="wrap sec !pb-0">
+        <div className="rounded-3xl bg-[#1e263d] px-6 py-12 text-center sm:px-12">
+          <h2 className="!m-0 !text-[#f8b50e]">Our mission</h2>
+          <p className="mx-auto mb-0 mt-4 max-w-3xl text-2xl font-semibold leading-snug !text-white sm:text-3xl">
+            To help businesses grow online with websites and marketing that are simple to understand and built to get enquiries.
+          </p>
         </div>
       </section>
 
-      <section className="svc-section" id="services">
-        <TechBackdrop variant="light" />
-        <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
-          <div className="shead">
-            <h2 className="dh"><span><RevealWords text="The digital solutions we provide" /></span></h2>
-            <Reveal direction="right" delay={0.5}>
-              <p className="lead">
-              One team for your website and the marketing that fills it with visitors. Pick a custom website, add e-commerce development or an industry-specific build, or hand us your Instagram, SEO
-              and ads. Each service page lists what is included.
-            </p>
-            </Reveal>
-          </div>
-        </div>
-        <div className="svc-marquee">
-          <div className="svc-track">
-            {[0, 1].map((copy) =>
-              services.map((s) => {
-                const vis = offerVisuals[s.category] || offerVisuals.websites;
-                const SvcIcon = serviceIcons[s.slug] || vis.Icon;
-                const demo = s.demoUrl === "/demo/fitness" ? null : s.demoUrl;
-                return (
-                  <div key={`${copy}-${s.slug}`} className="svc-card" aria-hidden={copy ? true : undefined}>
-                    <div className="svc-thumb">
-                      <img src={`/images/services/${s.slug}.jpg`} alt={s.title} />
-                      <span className="svc-thumb-badge"><SvcIcon size={18} aria-hidden="true" /></span>
-                    </div>
-                    <div className="svc-card-body">
-                      <h4>{s.title}</h4>
-                      <p>{s.summary}</p>
-                      <div className="svc-card-foot">
-                        {demo && (
-                          <a className="svc-demo" href={demo} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>Demo</a>
-                        )}
-                        <Link className="svc-more" href={`/services/${s.slug}`} aria-label={`View ${s.title}`} tabIndex={copy ? -1 : undefined}>
-                          <ArrowRight size={18} aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>How we work</span></h2>
+        <Cards items={clientSteps} />
       </section>
 
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>What makes us different</span></h2>
+        <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {reasons.map(([Icon, title, text]) => (
+            <li key={title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e]">
+              <div className="flex items-center gap-3 bg-[#1e263d] px-5 py-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="!m-0 !text-xl !text-white">{title}</h3>
+              </div>
+              <p className="m-0 p-5">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <WorkShowcase />
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>Leadership and team</span></h2>
 
-      <BuildShowcase />
+        <article className="grid items-center gap-8 rounded-3xl bg-[#1e263d] p-6 text-center sm:p-10 md:grid-cols-[260px_1fr] md:text-left">
+          <Image
+            src={founder.photo}
+            alt={`${founder.name}, ${founder.role}`}
+            width={260}
+            height={260}
+            className="mx-auto aspect-square w-full max-w-[260px] rounded-2xl border-4 border-[#f8b50e] object-cover"
+          />
+          <div>
+            <h3 className="!m-0 !text-3xl !text-white">{founder.name}</h3>
+            <p className="mb-4 mt-1 font-bold !text-[#f8b50e]">{founder.role}</p>
+            <p className="m-0 !text-white">{founder.bio}</p>
+          </div>
+        </article>
 
+        <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-2">
+          {members.map((member) => (
+            <li key={member.name} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-6 text-center">
+              <Image
+                src={member.photo}
+                alt={`${member.name}, ${member.role}`}
+                width={144}
+                height={144}
+                className="mx-auto h-36 w-36 rounded-full border-4 border-[#f8b50e] object-cover"
+              />
+              <h3 className="!mb-0 !mt-4 !text-2xl">{member.name}</h3>
+              <p className="mb-3 mt-1 font-bold text-[#1e263d]">{member.role}</p>
+              <p className="m-0">{member.bio}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="wrap sec">
-        <div className="proc-head">
-          <h2 className="dh"><span>How our team works</span></h2>
-          <p className="lead">Four steps, with updates along the way.</p>
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-[#1e263d] p-6 sm:p-8">
+          <div>
+            <div className="gif-head">
+              <Gif name="globe" />
+              <h2>Where we work</h2>
+            </div>
+            <p className="lead !mb-0">{company.address}</p>
+          </div>
+          <ul className="tags">
+            {company.group.map((g) => (
+              <li key={g}>{g}</li>
+            ))}
+          </ul>
         </div>
-        <InView as="ol" className="proc">
-          {processSteps.map(([num, title, desc], idx) => {
-            const StepIcon = stepIcons[idx] || Code2;
-            return (
-              <li className="proc-step" key={num} style={{ "--i": idx }}>
-                <span className="proc-icon">
-                  <StepIcon size={28} aria-hidden="true" />
-                </span>
-                <div className="proc-card">
-                  <b>Step {Number(num)}</b>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                </div>
-              </li>
-            );
-          })}
-        </InView>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <div className="expect-center">
-          <div>
-            <h2 className="dh"><span>What you can expect from us</span></h2>
-            <p className="lead">Clear plans, plain language and a team you can call.</p>
-          </div>
-          <InView className="facts-wrap"><ul className="facts with-gifs">
-            <li>
-              <Gif name="policy" />
-              <strong>Written plan first</strong>
-              <span>Every project starts with a free call and a plan with timeline and pricing.</span>
+        <h2>Recognition</h2>
+        <ul className="facts">
+          {awards.map((a) => (
+            <li key={a.title} style={{ gridTemplateColumns: "200px 1fr" }}>
+              <strong>
+                {a.issuer}, {a.year}
+              </strong>
+              <span>
+                <b style={{ color: "var(--ink)" }}>{a.title}.</b> {a.detail}
+              </span>
             </li>
-            <li>
-              <Gif name="wifi" />
-              <strong>Built for phones</strong>
-              <span>Mobile-first design with click-to-call, WhatsApp and enquiry forms.</span>
-            </li>
-            <li>
-              <Gif name="spider" />
-              <strong>Found on Google</strong>
-              <span>Page titles, meta tags, sitemap and schema markup come with multi-page sites.</span>
-            </li>
-            <li>
-              <Gif name="heart" />
-              <strong>Support after launch</strong>
-              <span>Go-live, training for your team and ongoing support.</span>
-            </li>
-          </ul>
-          </InView>
-        </div>
+          ))}
+        </ul>
       </section>
 
-      <section className="wrap sec faq" style={{ paddingTop: 0 }}>
-        <div className="faq-center">
-          <div className="faq-head">
-            <h2 className="dh"><span>Questions we hear first</span></h2>
-            <p className="lead">
-              Something missing?{" "}
-              <Link href="/contact" className="textlink">
-                Ask us directly
-              </Link>
-            </p>
-          </div>
-          <div>
-            {faqs.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <Faq items={faqs} />
 
       <section className="band">
         <div className="wrap">
           <div>
-            <h2 className="dh"><span>Ready to grow your business online?</span></h2>
-            <p>Tell us what you need and we will send a clear plan and quote.</p>
+            <h2>Work with us</h2>
+            <p>Tell us about your business and we will reply within one working day.</p>
           </div>
           <Link className="btn white" href="/contact">
-            Get a free consultation <ArrowRight size={18} aria-hidden="true" />
+            Contact us
           </Link>
         </div>
       </section>
