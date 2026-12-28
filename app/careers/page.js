@@ -23,9 +23,9 @@ export default function CareersPage() {
     <main className="careers">
       <section className="phero">
         <Network />
-        <div className="wrap with-art">
+        <div className="wrap career-hero">
           <div>
-          <h1 className="h1">Careers at BizBein</h1>
+          <h1 className="h1 dh"><span>Careers at BizBein</span></h1>
           <p className="lead">
             Join a small, friendly team in Zirakpur building websites and growing businesses online.
           </p>
@@ -39,8 +39,8 @@ export default function CareersPage() {
       </section>
 
       <section className="wrap sec" id="openings">
-        <h2>
-          Open positions <span className="count-pill"><CountUp value={String(careerRoles.length)} /></span>
+        <h2 className="dh"><span>
+          Open positions <span className="count-pill"><CountUp value={String(careerRoles.length)} /></span></span>
         </h2>
         <InView className="jobs">
           {careerRoles.map((r) => (
@@ -61,13 +61,13 @@ export default function CareersPage() {
             </article>
           ))}
         </InView>
-        <p style={{ marginTop: 24, color: "var(--mut)" }}>
+        <p style={{ marginTop: 24, color: "var(--mut)", textAlign: "center" }}>
           Do not see your role? Send your resume to <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a> and we will keep it on file.
         </p>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <h2>Why work with us</h2>
+        <h2 className="dh"><span>Why work with us</span></h2>
         <InView as="ul" className="facts">
           {perks.map(([t, d]) => (
             <li key={t}><strong>{t}</strong><span>{d}</span></li>
@@ -76,7 +76,7 @@ export default function CareersPage() {
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <h2>How we hire</h2>
+        <h2 className="dh"><span>How we hire</span></h2>
         <InView className="steps">
           {hiringSteps.map(([n, t, d]) => (
             <div className="step" key={n}>
