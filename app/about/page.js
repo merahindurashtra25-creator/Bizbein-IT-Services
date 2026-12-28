@@ -90,8 +90,8 @@ export default function AboutPage() {
 
       <section className="wrap sec !pb-0">
         <h2 className="dh"><span>Who we are</span></h2>
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
+        <div className="grid items-stretch gap-10 lg:grid-cols-2">
+          <div className="flex flex-col justify-center">
             <p className="lead !mt-0 border-l-[6px] border-[#f8b50e] pl-5 !font-semibold !text-[#1e263d]">
               BizBein Technologies provides website and digital marketing services that help businesses
               get found, look credible and win more enquiries.
@@ -100,10 +100,19 @@ export default function AboutPage() {
               Whether you are starting out or already established, we plan the work around your goals
               and explain it in plain language.
             </p>
+          </div>
+          <img
+            src="/images/about-services.jpg"
+            alt="BizBein services: website development, SEO, digital marketing and social media management"
+            loading="lazy"
+            className="h-full w-full rounded-2xl object-cover shadow-[0_24px_48px_-28px_rgba(21,26,42,.5)]"
+          />
+        </div>
+        <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-3">
             {offerings.map(([label, items]) => (
-              <div key={label} className="mt-6 overflow-hidden rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)]">
+              <div key={label} className={`${items.length > 3 ? "lg:col-span-2" : ""} overflow-hidden rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)]`}>
                 <h3 className="!m-0 bg-[#1e263d] px-5 py-3 !text-lg !text-white">{label}</h3>
-                <ul className="m-0 grid list-none gap-2 p-3 sm:grid-cols-2">
+                <ul className={`m-0 grid list-none gap-2 p-3 ${items.length > 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-3 lg:grid-cols-1"}`}>
                   {items.map(([name, slug]) => {
                     const Icon = serviceIcons[slug] ?? Layers;
                     return (
@@ -123,13 +132,6 @@ export default function AboutPage() {
                 </ul>
               </div>
             ))}
-          </div>
-          <img
-            src="/images/about-services.jpg"
-            alt="BizBein services: website development, SEO, digital marketing and social media management"
-            loading="lazy"
-            className="h-auto w-full rounded-2xl border border-[#d9ddea] shadow-[0_18px_36px_-22px_rgba(21,26,42,.45)]"
-          />
         </div>
       </section>
 
