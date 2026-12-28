@@ -17,6 +17,9 @@ import {
   Phone,
   Sparkles,
   X,
+  Monitor,
+  Megaphone,
+  Building2,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,50 +28,37 @@ import { useEffect, useRef, useState } from "react";
 import { company, serviceCategories, services } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 
-const megaHints = {
-  "single-page-websites": "One page that gets you calls",
-  "multi-page-websites": "Show your full business",
-  "restaurant-hotel-websites": "Menus, rooms and bookings",
-  "real-estate-websites": "Listings that bring leads",
-  "ecommerce-websites": "Catalogue, cart and payments",
-  "school-university-websites": "Admissions and notices",
-  "instagram-handling": "Content and posting",
-  "seo": "Get found on Google",
-  "digital-marketing": "Campaigns and ads",
-};
-
-const megaCategoryStyles = {
-  websites: {
-    Icon: Code2,
-    iconColor: "#1e263d",
-    barColor: "#f8b50e",
-    rowBg: "#fff3d6",
-    rowHover: "#ffe9b8",
-    badgeBg: "#ffe9b8",
-    badgeText: "#1e263d",
-    arrowColor: "#1e263d",
-  },
-  industry: {
-    Icon: Layers,
-    iconColor: "#1e263d",
-    barColor: "#f8b50e",
-    rowBg: "#fff3d6",
-    rowHover: "#ffe9b8",
-    badgeBg: "#ffe9b8",
-    badgeText: "#1e263d",
-    arrowColor: "#1e263d",
-  },
-  marketing: {
-    Icon: BarChart3,
-    iconColor: "#1e263d",
-    barColor: "#f8b50e",
-    rowBg: "#fff3d6",
-    rowHover: "#ffe9b8",
-    badgeBg: "#ffe9b8",
-    badgeText: "#1e263d",
-    arrowColor: "#1e263d",
-  },
-};
+// Services menu. Items without their own page yet go to /contact.
+const megaColumns = [
+  ["Web Development", Monitor, [
+    ["Website Design & Development", "/services"],
+    ["Single Page Websites", "/services/single-page-websites"],
+    ["Multi-Page Websites", "/services/multi-page-websites"],
+    ["WordPress Development", "/contact"],
+    ["E-commerce Development", "/services/ecommerce-websites"],
+    ["Shopify Development", "/contact"],
+  ]],
+  ["Software & Apps", Layers, [
+    ["Custom Web Applications", "/contact"],
+    ["CRM & ERP Development", "/contact"],
+    ["Mobile App Development", "/contact"],
+    ["Website Maintenance & Hosting", "/contact"],
+  ]],
+  ["Digital Marketing", Megaphone, [
+    ["SEO Services", "/services/seo"],
+    ["Social Media Marketing", "/services/instagram-handling"],
+    ["Google Ads Management", "/services/digital-marketing"],
+    ["Digital Marketing Services", "/services/digital-marketing"],
+    ["Graphic Design & Branding", "/contact"],
+  ]],
+  ["Industry Websites", Building2, [
+    ["Hotels & Restaurants", "/services/restaurant-hotel-websites"],
+    ["Real Estate", "/services/real-estate-websites"],
+    ["Schools & Universities", "/services/school-university-websites"],
+    ["Retail & E-commerce", "/services/ecommerce-websites"],
+    ["Industrial Businesses", "/contact"],
+  ]],
+];
 
 const links = [
   ["/about", "About"],
@@ -202,51 +192,30 @@ export function Header() {
                 <ChevronDown size={16} aria-hidden="true" />
               </button>
               <div className="mega" id="services-menu">
-                {serviceCategories.map((cat) => {
-                  const style = megaCategoryStyles[cat.id] || megaCategoryStyles.websites;
-                  const CatIcon = style.Icon;
-                  const catServices = services.filter((s) => s.category === cat.id);
-                  return (
-                    <div className="mega-col" key={cat.id}>
-<p className="mega-heading">{cat.title}</p>
-                      <div className="mega-list">
-                        {catServices.map((s) => {
-                          const SvcIcon = serviceIcons[s.slug] || CatIcon;
-                          return (
-                            <Link
-                              key={s.slug}
-                              href={`/services/${s.slug}`}
-                              className="mega-item"
-                              style={{
-                                "--row-bg": style.rowBg,
-                                "--row-hover": style.rowHover,
-                              }}
-                              onClick={() => {
-                                setMegaOpen(false);
-                                setMobileOpen(false);
-                              }}
-                            >
-                              <span className="mega-item-left">
-                                <SvcIcon size={18} color={style.iconColor} aria-hidden="true" />
-                                <span className="mega-item-title">
-                                  {s.title}
-                                  {megaHints[s.slug] && <small className="mega-hint">{megaHints[s.slug]}</small>}
-                                </span>
-                              </span>
-                              <span className="mega-item-right">
-                                <ChevronRight size={15} color={style.arrowColor} aria-hidden="true" />
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
+                {megaColumns.map(([title, ColIcon, items]) => (
+                  <div className="mega-col" key={title}>
+                    <p className="mega-heading">
+                      <ColIcon size={28} strokeWidth={1.8} aria-hidden="true" /> {title}
+                    </p>
+                    <div className="mega-list">
+                      {items.map(([label, href]) => (
+                        <Link
+                          key={label}
+                          href={href}
+                          className="mega-item"
+                          onClick={() => { setMegaOpen(false); setMobileOpen(false); }}
+                        >
+                          {label}
+                          <ChevronRight size={17} aria-hidden="true" />
+                        </Link>
+                      ))}
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
                 <div className="mega-foot">
-                  <span>Not sure which one you need? We will help you choose.</span>
+                  <span>Need help choosing a service?</span>
                   <span className="mega-foot-links">
-                    {[["/services", "View all services"], ["/contact", "Get a free quote"]].map(([href, label]) => (
+                    {[["/services", "View All Services"], ["/contact", "Get a Free Quote"]].map(([href, label]) => (
                       <Link key={href} href={href} onClick={() => { setMegaOpen(false); setMobileOpen(false); }}>
                         {label}
                       </Link>
