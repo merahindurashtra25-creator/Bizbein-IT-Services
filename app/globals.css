@@ -1143,3 +1143,25 @@ body .cta-strip a{padding:8px 14px;font-size:13px}
   .cta-strip img{aspect-ratio:3.6/1;object-position:right top}
   body .cta-strip h2{font-size:28px}
 }
+
+/* ===== Home first screen: banner text and service strip ===== */
+.home-ai .hero-tag{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#1e263d}
+.home-ai .hero-tag::before{content:"";width:44px;height:3px;border-radius:3px;background:var(--saffron)}
+.home-ai h1{font-weight:800;line-height:1.1;margin:0 0 22px}
+.home-ai h1 span{position:relative;display:inline-block;color:#f2ab00}
+.home-ai h1 span::after{content:"";position:absolute;left:0;bottom:-8px;width:60%;height:4px;border-radius:4px;background:var(--saffron)}
+.home-ai .lead{margin:0 0 20px}
+.home-ai .hero-place{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:13.5px}
+.svc-strip ul{padding-block:18px}
+.svc-strip a{flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:6px 14px;font-size:17px}
+.svc-strip svg{flex-shrink:0;width:30px;height:30px}
+@media(max-width:700px){.svc-strip a{justify-content:flex-start;gap:10px;font-size:14px}.svc-strip svg{width:24px;height:24px}}
+@media(min-width:981px){
+  .home-fold{display:flex;flex-direction:column;margin-top:-73px;height:calc(100svh - 38px);min-height:600px}
+  .home-fold .home-ai{flex:1;min-height:0;margin-top:0}
+  .home-ai .home-hero-img{top:73px;transform:none;width:100%;height:calc(100% - 73px);object-fit:contain;object-position:right center}
+  .home-ai .wrap{padding-block:8px}
+  .home-ai h1{font-size:clamp(30px,min(3.4vw,6.2svh),60px)}
+  .home-ai .lead{font-size:clamp(14px,2.1svh,18px)}
+  .svc-strip ul{padding-block:14px}
+}

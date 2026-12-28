@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { InView } from "../components/Anim";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Megaphone, MapPin } from "lucide-react";
 import TechBackdrop from "../components/TechBackdrop";
 import { BuildShowcase } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
@@ -77,33 +77,37 @@ const faqs = [
 const heroServices = [
   [Code2, ["Web", "Development"], "/services"],
   [ShoppingCart, ["E-commerce", "Solutions"], "/services/ecommerce-websites"],
-  [BarChart3, ["Digital", "Marketing"], "/services/digital-marketing"],
+  [Megaphone, ["Digital", "Marketing"], "/services/digital-marketing"],
   [Layers, ["Custom", "Software"], "/contact"],
 ];
 
 export default function Home() {
   return (
     <main className="home">
+      <div className="home-fold">
       <section className="home-ai">
         <img className="home-hero-img" src="/images/home-hero-banner.jpg" alt="Two colleagues reviewing a home store website on a desktop screen and phone" width={1344} height={540} fetchPriority="high" />
         <div className="wrap">
           <div className="hero-copy">
-            <h1>{"Website design & development company in Chandigarh.".split(" ").map((w, i) => (
-                <span key={i}><span className="fx-word" style={{ "--i": i }}>{w}</span>{" "}</span>
-              ))}</h1>
+            <p className="hero-tag">Your digital technology partner</p>
+            <h1>
+              Website Design &amp; <br />Development <br />Company in <br />
+              <span>Chandigarh</span>
+            </h1>
             <p className="lead">
-              Website designing, web development and e-commerce development for hospitality, real estate,
-              retail and schools, plus digital marketing, SEO and Instagram handling.
-              Based in Chandigarh, serving clients across India.
+              Build a stronger online presence with custom websites, e-commerce solutions, software and digital marketing.
             </p>
             <div className="cta">
               <Link className="btn" href="/contact">
-                Get a free quote <ArrowRight size={18} aria-hidden="true" />
+                Get a Free Quote <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link className="btn ghost-dark" href="/services">
-                See all services
+                Explore Services
               </Link>
             </div>
+            <p className="hero-place">
+              <MapPin size={17} aria-hidden="true" /> Based in Chandigarh Tricity. Serving businesses across India.
+            </p>
           </div>
         </div>
       </section>
@@ -114,12 +118,13 @@ export default function Home() {
             <li key={href}>
               <Link href={href}>
                 <Icon size={34} strokeWidth={2} aria-hidden="true" />
-                <span>{lines[0]}<br />{lines[1]}</span>
+                <span>{lines.join(" ")}</span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
+      </div>
 
       <section className="wrap sec home-about">
         <div>
