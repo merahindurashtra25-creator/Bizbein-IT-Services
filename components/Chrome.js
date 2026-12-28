@@ -20,6 +20,18 @@ import { useEffect, useRef, useState } from "react";
 import { company, serviceCategories, services } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 
+const megaHints = {
+  "single-page-websites": "One page that gets you calls",
+  "multi-page-websites": "Show your full business",
+  "restaurant-hotel-websites": "Menus, rooms and bookings",
+  "real-estate-websites": "Listings that bring leads",
+  "ecommerce-websites": "Catalogue, cart and payments",
+  "school-university-websites": "Admissions and notices",
+  "instagram-handling": "Content and posting",
+  "seo": "Get found on Google",
+  "digital-marketing": "Campaigns and ads",
+};
+
 const megaCategoryStyles = {
   websites: {
     Icon: Code2,
@@ -191,7 +203,8 @@ export function Header() {
                   const catServices = services.filter((s) => s.category === cat.id);
                   return (
                     <div className="mega-col" key={cat.id}>
-<div className="mega-list">
+<p className="mega-heading">{cat.title}</p>
+                      <div className="mega-list">
                         {catServices.map((s) => {
                           const SvcIcon = serviceIcons[s.slug] || CatIcon;
                           return (
@@ -210,7 +223,10 @@ export function Header() {
                             >
                               <span className="mega-item-left">
                                 <SvcIcon size={18} color={style.iconColor} aria-hidden="true" />
-                                <span className="mega-item-title">{s.title}</span>
+                                <span className="mega-item-title">
+                                  {s.title}
+                                  {megaHints[s.slug] && <small className="mega-hint">{megaHints[s.slug]}</small>}
+                                </span>
                               </span>
                               <span className="mega-item-right">
                                 <ChevronRight size={15} color={style.arrowColor} aria-hidden="true" />
@@ -222,6 +238,16 @@ export function Header() {
                     </div>
                   );
                 })}
+                <div className="mega-foot">
+                  <span>Not sure which one you need? We will help you choose.</span>
+                  <span className="mega-foot-links">
+                    {[["/services", "View all services"], ["/contact", "Get a free quote"]].map(([href, label]) => (
+                      <Link key={href} href={href} onClick={() => { setMegaOpen(false); setMobileOpen(false); }}>
+                        {label}
+                      </Link>
+                    ))}
+                  </span>
+                </div>
               </div>
             </div>
             {links.map(([href, label]) => {
