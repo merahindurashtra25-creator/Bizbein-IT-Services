@@ -1165,3 +1165,19 @@ body .cta-strip a{padding:8px 14px;font-size:13px}
   .home-ai .lead{font-size:clamp(14px,2.1svh,18px)}
   .svc-strip ul{padding-block:14px}
 }
+
+/* ===== Tighter spacing between sections, site-wide ===== */
+body main .sec{padding-top:36px;padding-bottom:36px}
+body main .svc-section .wrap.sec{padding-bottom:0}
+body main .shead{margin-bottom:24px}
+body main .svc-rows{padding-bottom:36px}
+body main .fx-build{padding-top:36px;padding-bottom:36px}
+body main section.max-w-6xl{padding-top:32px;padding-bottom:32px}
+body main .work-cats{margin:14px 0 22px}
+body main .faq-head{margin-bottom:18px}
+body main:not(.genz) .band{padding-top:24px;padding-bottom:32px}
+body main .cta-strip{padding-top:16px;padding-bottom:32px}
+@media(max-width:700px){
+  body main .sec,body main .fx-build,body main section.max-w-6xl{padding-top:26px;padding-bottom:26px}
+  body main .svc-rows{padding-bottom:26px}
+}
