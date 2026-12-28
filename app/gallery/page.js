@@ -15,11 +15,11 @@ const faqs = [
 
 export default function GalleryPage() {
   return (
-    <main>
+    <main className="styled">
       <section className="phero">
         <Network />
-        <div className="wrap">
-          <h1 className="h1">Gallery</h1>
+        <div className="wrap career-hero">
+          <h1 className="h1 dh"><span>Gallery</span></h1>
           <p className="lead">A look at our projects, our team and life at the Zirakpur office.</p>
         </div>
       </section>

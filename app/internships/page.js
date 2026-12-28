@@ -19,11 +19,11 @@ const faqs = [
 
 export default function InternshipsPage() {
   return (
-    <main>
+    <main className="styled">
       <section className="phero">
         <Network />
-        <div className="wrap">
-          <h1 className="h1">Internships</h1>
+        <div className="wrap career-hero">
+          <h1 className="h1 dh"><span>Internships</span></h1>
           <p className="lead">
             Work on live client projects with a mentor. Open to final-year students and fresh graduates.
           </p>
@@ -39,7 +39,7 @@ export default function InternshipsPage() {
       </section>
 
       <section className="wrap sec">
-        <h2>Internship tracks</h2>
+        <h2 className="dh"><span>Internship tracks</span></h2>
         <InView className="grid3">
           {internshipTracks.map((t) => (
             <div className="card" key={t.title}>
@@ -57,13 +57,13 @@ export default function InternshipsPage() {
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <div className="two">
           <div>
-            <h2>What you get</h2>
+            <h2 className="dh"><span>What you get</span></h2>
             <InView as="ul" className="list-clean">
               {internshipBenefits.map((b) => <li key={b}>{b}</li>)}
             </InView>
           </div>
           <div>
-            <h2>How to apply</h2>
+            <h2 className="dh"><span>How to apply</span></h2>
             <ol className="list-clean">
               <li>Email your resume, college name and a link to any work to {company.email}.</li>
               <li>Mention the track you want in the subject line.</li>

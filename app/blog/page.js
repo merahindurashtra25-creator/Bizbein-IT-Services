@@ -15,11 +15,11 @@ const faqs = [
 
 export default function BlogPage() {
   return (
-    <main>
+    <main className="styled">
       <section className="phero">
         <Network />
-        <div className="wrap">
-          <h1 className="h1">Blog &amp; insights</h1>
+        <div className="wrap career-hero">
+          <h1 className="h1 dh"><span>Blog &amp; insights</span></h1>
           <p className="lead">
             Practical guides on websites, SEO and social media from our Zirakpur team.
           </p>

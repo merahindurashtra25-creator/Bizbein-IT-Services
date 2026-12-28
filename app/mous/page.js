@@ -18,11 +18,11 @@ const faqs = [
 
 export default function MousPage() {
   return (
-    <main>
+    <main className="styled">
       <section className="phero">
         <Network />
-        <div className="wrap">
-          <h1 className="h1">MoUs &amp; partnerships</h1>
+        <div className="wrap career-hero">
+          <h1 className="h1 dh"><span>MoUs &amp; partnerships</span></h1>
           <p className="lead">
             We sign MoUs with colleges, training bodies and studios to create jobs, internships and shared projects.
           </p>

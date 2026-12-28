@@ -20,11 +20,11 @@ function fmt(d) {
 export default function NewsPage() {
   const items = [...newsItems].sort((a, b) => (a.date < b.date ? 1 : -1));
   return (
-    <main>
+    <main className="styled">
       <section className="phero">
         <Network />
-        <div className="wrap">
-          <h1 className="h1">News</h1>
+        <div className="wrap career-hero">
+          <h1 className="h1 dh"><span>News</span></h1>
           <p className="lead">Company updates, launches and partnerships from BizBein Technologies.</p>
         </div>
       </section>

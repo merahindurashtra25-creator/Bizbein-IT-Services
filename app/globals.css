@@ -1052,3 +1052,12 @@ main:not(.genz) :is(h1,h2).dh.dh{color:#1e263d;font-weight:800;line-height:1.2}
 .careers .career-hero>:last-child{order:-1}
 .careers h2.dh{margin-bottom:32px}
 .careers .job{border:2px solid #1e263d;border-bottom:6px solid var(--saffron);border-radius:16px}
+
+/* News, Blog, MoUs, Internships, Gallery: same look as Careers */
+.styled .career-hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+.styled .career-hero .cta{justify-content:center}
+.styled h2.dh{margin-bottom:32px}
+.styled .card,.styled .post{background:#faf8f3;border:2px solid #1e263d;border-bottom:6px solid var(--saffron);border-radius:16px}
+.styled .post{padding:24px;overflow:hidden}
+.styled .tags[role="group"]{justify-content:center}
+.styled .gal-item{border:2px solid #1e263d;border-bottom:6px solid var(--saffron);border-radius:16px;overflow:hidden}
