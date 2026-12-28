@@ -9,14 +9,14 @@ const banners = {
   "restaurant-hotel-websites": {
     src: "/images/restaurant-banner.jpg",
     alt: "Sample restaurant homepage banner for The Saffron Terrace, with a plated dish and table booking buttons",
-    width: 1600,
-    height: 533,
+    width: 2172,
+    height: 724,
   },
   "multi-page-websites": {
     src: "/images/multi-page-banner.jpg",
     alt: "Sample photography studio homepage banner for StudioFrame, with a camera on a wooden table",
-    width: 1600,
-    height: 533,
+    width: 2172,
+    height: 724,
   },
   "real-estate-websites": {
     src: "/images/real-estate-banner.jpg",
@@ -27,20 +27,20 @@ const banners = {
   "ecommerce-websites": {
     src: "/images/ecommerce-banner.jpg",
     alt: "Sample online store banner for Shopverse, with shoes, a bag, a watch and headphones",
-    width: 1600,
-    height: 533,
+    width: 2172,
+    height: 724,
   },
   "school-university-websites": {
     src: "/images/school-banner.jpg",
     alt: "Sample school homepage banner for Greenfield International School, with two students outside the campus",
-    width: 1600,
-    height: 533,
+    width: 2172,
+    height: 724,
   },
   "single-page-websites": {
     src: "/images/single-page-banner.jpg",
     alt: "Sample portfolio homepage banner for Ava Haust, a web designer and developer",
-    width: 1600,
-    height: 534,
+    width: 2170,
+    height: 725,
   },
 };
 
