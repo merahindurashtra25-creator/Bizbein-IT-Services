@@ -1,5 +1,6 @@
 import Faq from "../../../components/Faq";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import QuickQuote from "../../../components/QuickQuote";
 import { serviceExtras, serviceHighlights } from "../../../lib/serviceExtras";
@@ -59,7 +60,12 @@ export default function ServiceDetailPage({ params }) {
   if (!service) notFound();
   const category = serviceCategories.find((c) => c.id === service.category);
   const extra = serviceExtras[service.slug];
-  const related = services.filter((s) => s.category === service.category && s.slug !== service.slug);
+  // Same category first, then other services, so every page shows three
+  const others = services.filter((s) => s.slug !== service.slug);
+  const related = [
+    ...others.filter((s) => s.category === service.category),
+    ...others.filter((s) => s.category !== service.category),
+  ].slice(0, 3);
 
   return (
     <main>
@@ -126,21 +132,6 @@ export default function ServiceDetailPage({ params }) {
 
             <h2>Ideal for</h2>
             <p className="lead">{service.idealFor}</p>
-
-            {related.length > 0 && (
-              <>
-                <h2 style={{ marginTop: 48 }}>Related services</h2>
-                {related.map((s) => (
-                  <Link key={s.slug} href={`/services/${s.slug}`} className="index-row" style={{ paddingTop: 20 }}>
-                    <div>
-                      <h3 style={{ margin: "0 0 4px" }}>{s.title}</h3>
-                      <p>{s.summary}</p>
-                    </div>
-                    <span className="time">{s.timeline}</span>
-                  </Link>
-                ))}
-              </>
-            )}
           </div>
 
           <aside className="sidebox" aria-label="Service summary">
@@ -177,6 +168,31 @@ export default function ServiceDetailPage({ params }) {
             )}
           </aside>
         </div>
+      </section>
+      <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <h2 className="dh"><span>Related services</span></h2>
+        <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/services/${s.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#d9ddea] bg-white text-[#1e263d] transition hover:-translate-y-1 hover:border-[#1e263d] hover:shadow-lg motion-reduce:transform-none"
+              >
+                <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                <div className="flex flex-1 flex-col gap-2 p-5">
+                  <h3 className="!m-0 !text-xl">{s.title}</h3>
+                  <p className="m-0 text-[15px]">{s.summary}</p>
+                  <span className="mt-auto flex items-center justify-between pt-3 text-sm font-bold">
+                    View service
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-[#1e263d] text-white transition-colors group-hover:bg-[#f8b50e] group-hover:text-[#1e263d]">
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       {extra && <Faq items={extra.faqs} />}
 
