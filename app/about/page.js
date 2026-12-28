@@ -54,14 +54,17 @@ const offerings = [
 
 function Cards({ items }) {
   return (
-    <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(([title, text]) => (
-        <li key={title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] text-center">
-          <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
-          <p className="m-0 p-5">{text}</p>
+    <ol className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(([title, text], i) => (
+        <li key={title} className="rounded-2xl border border-[#d9ddea] bg-white p-6">
+          <span aria-hidden="true" className="mb-4 grid h-10 w-10 place-items-center rounded-full bg-[#1e263d] font-bold text-white">
+            {i + 1}
+          </span>
+          <h3 className="!mb-2 !mt-0 !text-xl">{title.replace(/^\d+\.\s*/, "")}</h3>
+          <p className="m-0">{text}</p>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
@@ -144,14 +147,12 @@ export default function AboutPage() {
         <h2 className="dh"><span>What makes us different</span></h2>
         <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map(([Icon, title, text]) => (
-            <li key={title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e]">
-              <div className="flex items-center gap-3 bg-[#1e263d] px-5 py-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="!m-0 !text-xl !text-white">{title}</h3>
-              </div>
-              <p className="m-0 p-5">{text}</p>
+            <li key={title} className="rounded-2xl border border-[#d9ddea] bg-white p-6">
+              <span className="mb-4 grid h-11 w-11 place-items-center rounded-lg bg-[#1e263d] text-white">
+                <Icon size={22} aria-hidden="true" />
+              </span>
+              <h3 className="!mb-2 !mt-0 !text-xl">{title}</h3>
+              <p className="m-0">{text}</p>
             </li>
           ))}
         </ul>
