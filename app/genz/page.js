@@ -4,6 +4,7 @@ import IdeaMachine from "./IdeaMachine";
 import Hooks from "./Hooks";
 import VibeCheck from "./VibeCheck";
 import Captions from "./Captions";
+import PhoneVideo from "./PhoneVideo";
 import s from "./genz.module.css";
 
 export const metadata = {
@@ -75,6 +76,10 @@ export default function GenZPage() {
       </section>
 
       <Marquee words="Break the scroll ✦ Be unhinged ✦ No boring posts" />
+
+      <section className={`wrap ${s.videoSec}`}>
+        <PhoneVideo />
+      </section>
 
       <section id="plays" className={`wrap ${s.sec}`}>
         <h2 className={s.h2}>Ideas that understood the assignment</h2>

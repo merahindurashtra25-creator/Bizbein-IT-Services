@@ -299,7 +299,7 @@ input,select,textarea{width:100%;padding:13px 14px;border:1px solid #9aa4c6;bord
 /* ===== "More" dropdown, gallery, chips ===== */
 .dropmenu{position:absolute;top:100%;right:0;min-width:220px;background:#faf8f3;border:1px solid var(--line);border-top:3px solid var(--saffron);box-shadow:0 24px 48px rgba(13,17,27,.14);padding:8px 0;display:none}
 .navitem.open .dropmenu{display:block;animation:drop .2s ease-out}
-.dropmenu a{display:block;padding:11px 20px;font-weight:600;font-size:16px}
+.dropmenu a{display:flex;align-items:center;gap:12px;white-space:nowrap;padding:8px 20px;font-weight:600;font-size:16px}
 .dropmenu a:hover,.dropmenu a[aria-current="page"]{color:var(--blue);background:var(--tint)}
 .chip{font:600 15px var(--body);padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:#faf8f3;color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--ink)}
@@ -352,9 +352,10 @@ input,select,textarea{width:100%;padding:13px 14px;border:1px solid #9aa4c6;bord
 .navitem>.navlink:not(.on):hover:after{transform:scaleX(1)}
 .navitem.open .dropmenu a{animation:rise .35s both}
 .navitem.open .dropmenu a:nth-child(2){animation-delay:.04s}.navitem.open .dropmenu a:nth-child(3){animation-delay:.08s}
-.navitem.open .dropmenu a:nth-child(4){animation-delay:.12s}.navitem.open .dropmenu a:nth-child(5){animation-delay:.16s}
+.navitem.open .dropmenu a:nth-child(4){animation-delay:.12s}.navitem.open .dropmenu a:nth-child(5){animation-delay:.16s}.navitem.open .dropmenu a:nth-child(6){animation-delay:.2s}
 .dropmenu a{transition:padding-left .2s,background .2s,color .2s}
 .dropmenu a:hover{padding-left:28px}
+.dropmenu a img,.dropmenu a svg{width:32px;height:32px;flex:none}
 
 /* Buttons: lift and shine */
 .btn{position:relative;overflow:hidden}

@@ -10,6 +10,7 @@ import {
   Menu,
   MessageCircle,
   Phone,
+  Sparkles,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -60,11 +61,11 @@ const links = [
 
 // Items inside the "More" scroll-down menu
 const moreLinks = [
-  ["/mous", "MoUs"],
-  ["/blog", "Blogs"],
-  ["/internships", "Internships"],
-  ["/gallery", "Gallery"],
-  ["/life-at-bizbein", "Life at BizBein"],
+  ["/mous", "MoUs", "/images/menu/mous.png"],
+  ["/blog", "Blogs", "/images/menu/blog.png"],
+  ["/internships", "Internships", "/images/menu/internships.png"],
+  ["/gallery", "Gallery", "/images/menu/gallery.png"],
+  ["/life-at-bizbein", "Life at BizBein", "/images/menu/life.png"],
   ["/genz", "Gen Z"],
 ];
 
@@ -254,12 +255,17 @@ export function Header() {
                 More <ChevronDown size={16} aria-hidden="true" />
               </button>
               <div className="dropmenu" id="more-menu">
-                {moreLinks.map(([href, label]) => (
+                {moreLinks.map(([href, label, icon]) => (
                   <Link
                     key={href}
                     href={href}
                     aria-current={pathname.startsWith(href) ? "page" : undefined}
                   >
+                    {icon ? (
+                      <Image src={icon} alt="" width={32} height={32} />
+                    ) : (
+                      <Sparkles size={32} strokeWidth={1.6} aria-hidden="true" />
+                    )}
                     {label}
                   </Link>
                 ))}
