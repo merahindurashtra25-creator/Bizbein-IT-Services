@@ -26,6 +26,14 @@ const perkIcons = [Rocket, Clock, CalendarCheck, Award];
 export default function CareersPage() {
   return (
     <main className="careers">
+      <img
+        src="/images/careers-banner.jpg"
+        alt="A team gathered around a laptop in the Bizbein Infotech office"
+        width={1672}
+        height={941}
+        fetchPriority="high"
+        className="block h-auto max-h-[calc(100svh-111px)] w-full object-cover object-[center_25%]"
+      />
       <section className="phero !py-5">
         <Network />
         <div className="wrap flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
