@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Award, Building2, MapPin, Code2, HeartHandshake, Layers, Lightbulb, Rocket, Users } from "lucide-react";
 import BgVideo from "../../components/BgVideo";
 import { awards, company, team } from "../../lib/data";
+import { serviceIcons } from "../../lib/icons";
 
 export const metadata = {
   title: "About Us",
@@ -36,8 +37,19 @@ const reasons = [
 ];
 
 const offerings = [
-  ["Websites we build", ["Single-page", "Multi-page", "Restaurant and hotel", "Real estate", "E-commerce", "School and university"]],
-  ["Growth after launch", ["Instagram handling", "SEO", "Digital marketing"]],
+  ["Websites we build", [
+    ["Single-page", "single-page-websites"],
+    ["Multi-page", "multi-page-websites"],
+    ["Restaurant and hotel", "restaurant-hotel-websites"],
+    ["Real estate", "real-estate-websites"],
+    ["E-commerce", "ecommerce-websites"],
+    ["School and university", "school-university-websites"],
+  ]],
+  ["Growth after launch", [
+    ["Instagram handling", "instagram-handling"],
+    ["SEO", "seo"],
+    ["Digital marketing", "digital-marketing"],
+  ]],
 ];
 
 function Cards({ items }) {
@@ -73,7 +85,7 @@ export default function AboutPage() {
         <h2 className="dh"><span>Who we are</span></h2>
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <p className="lead !mt-0">
+            <p className="lead !mt-0 border-l-[6px] border-[#f8b50e] pl-5 !font-semibold !text-[#1e263d]">
               BizBein Technologies provides website and digital marketing services that help businesses
               get found, look credible and win more enquiries.
             </p>
@@ -82,14 +94,25 @@ export default function AboutPage() {
               and explain it in plain language.
             </p>
             {offerings.map(([label, items]) => (
-              <div key={label} className="mt-6">
-                <h3 className="!mb-3 !mt-0 !text-lg">{label}</h3>
-                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                  {items.map((item) => (
-                    <li key={item} className="rounded-full border-2 border-[#1e263d] px-4 py-1 text-[15px] font-semibold text-[#1e263d]">
-                      {item}
-                    </li>
-                  ))}
+              <div key={label} className="mt-6 overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e]">
+                <h3 className="!m-0 bg-[#1e263d] px-5 py-3 !text-lg !text-white">{label}</h3>
+                <ul className="m-0 grid list-none gap-2 p-3 sm:grid-cols-2">
+                  {items.map(([name, slug]) => {
+                    const Icon = serviceIcons[slug] ?? Layers;
+                    return (
+                      <li key={slug}>
+                        <Link
+                          href={`/services/${slug}`}
+                          className="group flex items-center gap-3 rounded-xl p-2 text-[15px] font-semibold text-[#1e263d] transition-colors hover:bg-[#1e263d] hover:text-white"
+                        >
+                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
+                            <Icon size={18} aria-hidden="true" />
+                          </span>
+                          {name}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
