@@ -54,7 +54,7 @@ function Marquee({ words, reverse }) {
 
 export default function GenZPage() {
   return (
-    <main className={s.page}>
+    <main className={`genz ${s.page}`}>
       <section className={s.hero}>
         <div className={`wrap ${s.heroGrid}`}>
           <div>

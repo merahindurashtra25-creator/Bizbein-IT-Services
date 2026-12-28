@@ -953,7 +953,7 @@ main:is(.home,.svc) .dh.dh::before,main:is(.home,.svc) .dh.dh::after{content:"";
 /* Services page: use the same navy, cream and saffron as the home page */
 main.svc{--background:43 41% 97%;--foreground:225 34% 18%;--secondary:42 29% 93%;--secondary-foreground:225 34% 18%;--muted-foreground:226 34% 20%;--border:228 26% 89%}
 /* White menu bar on every page except home */
-body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--line)}
+body:not(:has(main.home)) .hdr{background:#faf8f3;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--line)}
 
 /* Service cards: demo button, with the rest of the card opening the service page */
 .svc-section .svc-card{position:relative}
@@ -1024,3 +1024,21 @@ body:not(:has(main.home)) .hdr{background:#fff;-webkit-backdrop-filter:none;back
 .svc-hero .qq-form .f{gap:7px;font-size:15px}
 .svc-hero .qq-form :is(input,select){padding-top:14px;padding-bottom:14px}
 .svc-hero .qq-form .btn{padding-top:16px;padding-bottom:16px}
+
+/* Gen Z page only: floating sticker-style menu bar */
+body:has(main.genz) .hdr{background:#ff3d9a;border:0;box-shadow:none;padding:10px 0}
+body:has(main.genz) .hdr.scrolled{background:transparent}
+body:has(main.genz) .hdr .row{width:calc(100% - 24px);max-width:1180px;height:68px;padding-inline:18px;background:#fff3dc;border:3px solid #000;border-radius:999px;box-shadow:6px 6px 0 #000}
+body:has(main.genz) .hdr .logo img{height:48px}
+body:has(main.genz) .hdr .btn{background:#ff7a1a;color:#000;border:2px solid #000;border-radius:999px;box-shadow:3px 3px 0 #000}
+body:has(main.genz) .hdr .btn:hover{background:#c9b3ff;color:#000}
+body:has(main.genz) .hdr .navlink:after{display:none}
+@media(min-width:981px){
+  body:has(main.genz) .hdr .navitem>.navlink{border-radius:999px;padding-block:6px;color:#000;box-shadow:none}
+  body:has(main.genz) .hdr .navitem>.navlink:hover{background:#c9b3ff}
+  body:has(main.genz) .hdr .navitem>.navlink.on{background:#000;color:#fff3dc}
+  body:has(main.genz) .hdr .mega,body:has(main.genz) .hdr .dropmenu{border:3px solid #000;border-radius:20px;box-shadow:6px 6px 0 #000;background:#fff3dc}
+}
+@media(max-width:980px){
+  body:has(main.genz) .hdr nav.main{top:100%;left:12px;right:12px;background:#fff3dc;border:3px solid #000;border-radius:24px;box-shadow:6px 6px 0 #000}
+}
