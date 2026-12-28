@@ -1071,3 +1071,13 @@ main:not(.genz) :is(h1,h2).dh.dh{color:#1e263d;font-weight:800;line-height:1.2}
 .mega .mega-foot a{padding:8px 16px;border-radius:6px;border:2px solid var(--saffron);color:#fff;font-weight:700}
 .mega .mega-foot a:last-child{background:var(--saffron);color:#1e263d}
 @media(max-width:980px){.mega{padding:8px 0 8px 12px}.mega-foot{margin:4px 0 0;padding:14px;border-radius:12px}}
+
+/* Home about: four-picture shop story, scrolling in order; the last slide repeats the first */
+@media(min-width:861px){main.home .home-about{grid-template-columns:1fr 1.25fr}}
+main.home .home-about .story-slider{border-radius:18px;box-shadow:0 24px 48px -28px rgba(21,26,42,.5)}
+main.home .story-slider .dev-track{animation:story-scroll 20s ease-in-out infinite}
+main.home .story-slider:hover .dev-track{animation-play-state:paused}
+main.home .story-slider .dev-slide{padding:0}
+main.home .story-slider .dev-slide>img{aspect-ratio:3/2;height:auto;border-radius:0;box-shadow:none;mix-blend-mode:normal}
+@keyframes story-scroll{0%,20%{transform:translateX(0)}25%,45%{transform:translateX(-100%)}50%,70%{transform:translateX(-200%)}75%,95%{transform:translateX(-300%)}100%{transform:translateX(-400%)}}
+@media(prefers-reduced-motion:reduce){main.home .story-slider{overflow-x:auto}main.home .story-slider .dev-track{animation:none}}

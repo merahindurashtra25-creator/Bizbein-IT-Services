@@ -128,28 +128,19 @@ export default function Home() {
           <p className="lead">BizBein Technologies is a Chandigarh team for custom website design, web development and digital marketing, serving businesses across India. You get one team from the first call to launch and support.</p>
           <Link className="btn" href="/about">About us</Link>
         </div>
-        <div className="dev-slider">
+        <div className="dev-slider story-slider">
           <div className="dev-track">
-            <div className="dev-slide">
-        <figure className="dev-frame">
-          <img src="/images/hero-dev.jpg" alt="Developer at work" loading="lazy" />
-          <span className="dev-chip dev-chip-top"><PenTool size={18} aria-hidden="true" />Design and build</span>
-          <span className="dev-chip dev-chip-bottom"><Handshake size={18} aria-hidden="true" />Launch and support</span>
-        </figure>
-            </div>
-            <div className="dev-slide">
-              <img src="/images/slide-web-development.jpg" alt="Website development: design, develop and launch" />
-            </div>
-            <div className="dev-slide">
-              <img src="/images/slide-instagram.jpg" alt="Instagram handling: content planning and management" />
-            </div>
-            <div className="dev-slide" aria-hidden="true">
-        <figure className="dev-frame">
-          <img src="/images/hero-dev.jpg" alt="" />
-          <span className="dev-chip dev-chip-top"><PenTool size={18} aria-hidden="true" />Design and build</span>
-          <span className="dev-chip dev-chip-bottom"><Handshake size={18} aria-hidden="true" />Launch and support</span>
-        </figure>
-            </div>
+            {[
+              [1, "A shop owner worried that sales are limited to local customers"],
+              [2, "The shop owner searching online for an e-commerce website for his shop"],
+              [3, "A BizBein team member showing the shop owner his custom e-commerce website"],
+              [4, "The shop owner celebrating online sales from customers across India"],
+              [1, ""],
+            ].map(([n, alt], i) => (
+              <div className="dev-slide" key={i} aria-hidden={alt ? undefined : true}>
+                <img src={`/images/story-${n}.jpg`} alt={alt} width="1200" height="800" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
