@@ -86,7 +86,7 @@ export default function Home() {
     <main className="home">
       <div className="home-fold">
       <section className="home-ai">
-        <img className="home-hero-img" src="/images/home-hero-banner.jpg" alt="Two colleagues reviewing a home store website on a desktop screen and phone" width={1344} height={540} fetchPriority="high" />
+        <img className="home-hero-img" src="/images/home-hero-team.jpg" alt="Two colleagues reviewing a home store website on a desktop screen and phone" width={1536} height={1024} fetchPriority="high" />
         <div className="wrap">
           <div className="hero-copy">
             <p className="hero-tag">Your digital technology partner</p>

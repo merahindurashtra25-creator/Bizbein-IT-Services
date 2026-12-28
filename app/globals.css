@@ -1221,3 +1221,11 @@ body main .qs .qs-form h2::after{display:none}
 
 /* Quote form heading: dark text on the white box */
 body main .qs form.qs-form h2#quote-title{color:#10152a!important;-webkit-text-fill-color:#10152a;opacity:1;background:none;text-align:left}
+
+/* ===== Home banner photo: right side, equal gap below menu and above strip ===== */
+body .home-ai .home-hero-img{aspect-ratio:3/2;object-fit:cover;object-position:center;width:calc(100% - 32px);height:auto;margin:16px;border-radius:18px}
+@media(min-width:981px){
+  body .home-fold .home-ai{align-items:center;padding-top:73px}
+  body .home-fold .home-ai .wrap{padding-block:8px}
+  body .home-fold .home-ai .home-hero-img{position:absolute;margin:0;transform:none;aspect-ratio:auto;top:93px;right:4vw;left:auto;width:52vw;height:calc(100% - 113px);object-position:center}
+}
