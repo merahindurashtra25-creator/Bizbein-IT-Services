@@ -58,7 +58,6 @@ export default function GenZPage() {
   return (
     <main className={s.page}>
       <section className={s.hero}>
-        <PhoneVideo />
         {stickers.map((x) => (
           <span key={x} className={s.sticker} aria-hidden="true">{x}</span>
         ))}
@@ -72,6 +71,7 @@ export default function GenZPage() {
             </p>
             <a href="#plays" className={s.pill}>Show me the tea</a>
           </div>
+          <PhoneVideo />
         </div>
       </section>
 
