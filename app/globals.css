@@ -1181,3 +1181,9 @@ body main .cta-strip{padding-top:16px;padding-bottom:32px}
   body main .sec,body main .fx-build,body main section.max-w-6xl{padding-top:26px;padding-bottom:26px}
   body main .svc-rows{padding-bottom:26px}
 }
+
+/* ===== Header: smaller logo, aligned left with the banner text ===== */
+body:not(:has(main.genz)) .hdr .logo img{height:46px}
+@media(min-width:981px){
+  body:not(:has(main.genz)) .hdr .row{width:100%;max-width:none;margin:0;box-sizing:border-box;padding-inline:4vw}
+}
