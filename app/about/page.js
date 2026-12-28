@@ -56,12 +56,16 @@ function Cards({ items }) {
   return (
     <ol className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(([title, text], i) => (
-        <li key={title} className="rounded-2xl border border-[#d9ddea] bg-white p-6">
-          <span aria-hidden="true" className="mb-4 grid h-10 w-10 place-items-center rounded-full bg-[#1e263d] font-bold text-white">
+        <li key={title} className="group relative overflow-hidden rounded-2xl border border-[#d9ddea] bg-[#fff] p-6 shadow-[0_16px_32px_-22px_rgba(21,26,42,.45)] transition duration-300 hover:-translate-y-1 hover:bg-[#1e263d] motion-reduce:transform-none">
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-[#f8b50e]" />
+          <span aria-hidden="true" className="absolute -top-3 right-4 text-[96px] font-extrabold leading-none text-[#1e263d]/[.07] transition-colors group-hover:text-white/10">
             {i + 1}
           </span>
-          <h3 className="!mb-2 !mt-0 !text-xl">{title.replace(/^\d+\.\s*/, "")}</h3>
-          <p className="m-0">{text}</p>
+          <span aria-hidden="true" className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-[#f8b50e] text-lg font-extrabold text-[#1e263d]">
+            {i + 1}
+          </span>
+          <h3 className="!mb-2 !mt-0 !text-xl transition-colors group-hover:!text-white">{title.replace(/^\d+\.\s*/, "")}</h3>
+          <p className="relative m-0 transition-colors group-hover:!text-white">{text}</p>
         </li>
       ))}
     </ol>
@@ -147,12 +151,13 @@ export default function AboutPage() {
         <h2 className="dh"><span>What makes us different</span></h2>
         <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map(([Icon, title, text]) => (
-            <li key={title} className="rounded-2xl border border-[#d9ddea] bg-white p-6">
-              <span className="mb-4 grid h-11 w-11 place-items-center rounded-lg bg-[#1e263d] text-white">
-                <Icon size={22} aria-hidden="true" />
+            <li key={title} className="group relative overflow-hidden rounded-2xl border border-[#d9ddea] bg-[#fff] p-6 shadow-[0_16px_32px_-22px_rgba(21,26,42,.45)] transition duration-300 hover:-translate-y-1 hover:bg-[#1e263d] motion-reduce:transform-none">
+              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-[#f8b50e]" />
+              <span className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-[#f8b50e] text-[#1e263d]">
+                <Icon size={24} aria-hidden="true" />
               </span>
-              <h3 className="!mb-2 !mt-0 !text-xl">{title}</h3>
-              <p className="m-0">{text}</p>
+              <h3 className="!mb-2 !mt-0 !text-xl transition-colors group-hover:!text-white">{title}</h3>
+              <p className="relative m-0 transition-colors group-hover:!text-white">{text}</p>
             </li>
           ))}
         </ul>
