@@ -90,9 +90,9 @@ export default function ServiceDetailPage({ params }) {
           <h2>{service.category === "marketing" ? "What we work on" : "What your website can include"}</h2>
           <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {serviceHighlights[service.slug].map(([title, text]) => (
-              <li key={title} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-5">
-                <h3 className="!mb-2 !mt-0 !text-xl">{title}</h3>
-                <p className="m-0">{text}</p>
+              <li key={title} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] overflow-hidden">
+                <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
+                <p className="m-0 p-5">{text}</p>
               </li>
             ))}
           </ul>
@@ -115,8 +115,8 @@ export default function ServiceDetailPage({ params }) {
                 <h2>How it works</h2>
                 <ol className="m-0 mb-10 grid list-none gap-4 p-0 sm:grid-cols-3">
                   {extra.steps.map((step, i) => (
-                    <li key={step} className="rounded-xl border-2 border-[#1e263d] p-4">
-                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#f8b50e] font-bold text-[#1e263d]">{i + 1}</span>
+                    <li key={step} className="rounded-xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-4">
+                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#1e263d] font-bold text-[#f8b50e]">{i + 1}</span>
                       {step}
                     </li>
                   ))}
@@ -144,7 +144,7 @@ export default function ServiceDetailPage({ params }) {
           </div>
 
           <aside className="sidebox" aria-label="Service summary">
-            <h3 style={{ marginBottom: 0 }}>At a glance</h3>
+            <h3 className="!-mx-[26px] !-mt-[26px] !mb-0 rounded-t-md bg-[#1e263d] px-[26px] py-4 !text-white">At a glance</h3>
             <dl style={{ margin: 0 }}>
               <dt>Typical timeline</dt>
               <dd>{service.timeline}</dd>

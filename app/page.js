@@ -1,185 +1,301 @@
-import Faq from "../../../components/Faq";
+import {
+  ArrowRight,
+  BarChart3,
+  Code2,
+  Layers,
+  PenTool,
+  Rocket,
+  MessageSquare,
+} from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import QuickQuote from "../../../components/QuickQuote";
-import { serviceExtras, serviceHighlights } from "../../../lib/serviceExtras";
-import { serviceCategories, services } from "../../../lib/data";
+import { CountUp, InView } from "../components/Anim";
+import { Handshake, Building2, LayoutGrid } from "lucide-react";
+import BgVideo from "../components/BgVideo";
+import TechBackdrop from "../components/TechBackdrop";
+import { BuildShowcase } from "../components/Fx";
+import RevealWords from "../components/RevealWords";
+import Reveal from "../components/Reveal";
+import Gif from "../components/Gif";
+import { processSteps, services, stats } from "../lib/data";
+import { serviceIcons } from "../lib/icons";
+import WorkShowcase from "../components/WorkShowcase";
 
-const banners = {
-  "restaurant-hotel-websites": {
-    src: "/images/restaurant-banner.jpg",
-    alt: "Sample restaurant homepage banner for The Saffron Terrace, with a plated dish and table booking buttons",
-    width: 2172,
-    height: 724,
+const offerVisuals = {
+  websites: {
+    image: "/images/services/single-page-websites.jpg",
+    Icon: Code2,
+    accent: "#6776a9",
+    softBg: "#f3f0e9",
+    pillBg: "#f3f0e9",
+    pillText: "#58689d",
   },
-  "multi-page-websites": {
-    src: "/images/multi-page-banner.jpg",
-    alt: "Sample photography studio homepage banner for StudioFrame, with a camera on a wooden table",
-    width: 2172,
-    height: 724,
+  industry: {
+    image: "/images/services/real-estate-websites.jpg",
+    Icon: Layers,
+    accent: "#7583b2",
+    softBg: "#faf8f3",
+    pillBg: "#f3f0e9",
+    pillText: "#5d6ea4",
   },
-  "real-estate-websites": {
-    src: "/images/real-estate-banner.jpg",
-    alt: "Sample real estate homepage banner for UrbanNest, with a modern villa and a property search bar",
-    width: 2172,
-    height: 724,
-  },
-  "ecommerce-websites": {
-    src: "/images/ecommerce-banner.jpg",
-    alt: "Sample online store banner for Shopverse, with shoes, a bag, a watch and headphones",
-    width: 2172,
-    height: 724,
-  },
-  "school-university-websites": {
-    src: "/images/school-banner.jpg",
-    alt: "Sample school homepage banner for Greenfield International School, with two students outside the campus",
-    width: 2172,
-    height: 724,
-  },
-  "single-page-websites": {
-    src: "/images/single-page-banner.jpg",
-    alt: "Sample portfolio homepage banner for Ava Haust, a web designer and developer",
-    width: 2170,
-    height: 725,
+  marketing: {
+    image: "/images/services/digital-marketing.jpg",
+    Icon: BarChart3,
+    accent: "#222a45",
+    softBg: "#f0fdfa",
+    pillBg: "#ccfbf1",
+    pillText: "#1d243c",
   },
 };
 
-export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
-}
+const stepIcons = [MessageSquare, PenTool, Code2, Rocket];
 
-export function generateMetadata({ params }) {
-  const service = services.find((s) => s.slug === params.slug);
-  if (!service) return { title: "Service Not Found" };
-  return { title: service.title, description: service.summary };
-}
+const tools = [...new Set(services.flatMap((s) => s.stack))];
+const industries = services.filter((s) => s.category === "industry");
 
-export default function ServiceDetailPage({ params }) {
-  const service = services.find((s) => s.slug === params.slug);
-  if (!service) notFound();
-  const category = serviceCategories.find((c) => c.id === service.category);
-  const extra = serviceExtras[service.slug];
-  const related = services.filter((s) => s.category === service.category && s.slug !== service.slug);
+const faqs = [
+  [
+    "How long does a website take?",
+    "A single-page website takes about 3–7 days. A multi-page business website takes 2–4 weeks, and e-commerce stores take 4–8 weeks. Real estate and school or university sites usually take 3–6 weeks.",
+  ],
+  [
+    "Should I choose a single-page or a multi-page website?",
+    "Choose a single page to launch fast when you offer one or two things. Choose a multi-page site when you want to rank on Google for several services or need space for detailed content. You can start with one page and grow into a full site later.",
+  ],
+  [
+    "Can my team update the website without a developer?",
+    "Yes. Multi-page websites include an admin panel or CMS, and school and university sites include notice, circular and event sections that staff can update themselves.",
+  ],
+  [
+    "Do you also handle marketing after the website is live?",
+    "Yes. Instagram handling, SEO and digital marketing run monthly. You get a report each month covering reach, rankings or leads, depending on the service.",
+  ],
+  [
+    "How do I get a price?",
+    "Tell us what you need through the contact form. Every project starts with a free call and a written plan with timeline and pricing. We reply within one working day.",
+  ],
+];
 
+// Same order as `stats` in lib/data.js
+const statIcons = [Rocket, Handshake, Building2, LayoutGrid];
+
+export default function Home() {
   return (
-    <main>
-      {banners[service.slug] && <img {...banners[service.slug]} className="block h-auto w-full" />}
-
-      <section className="phero svc">
-        <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
-          <div className="text-center lg:col-span-2">
-            <h1 className="h1 dh !m-0 !mb-3 !text-3xl !tracking-[-0.01em] sm:!text-4xl xl:!text-[44px]"><span>{service.title}</span></h1>
-            {extra && <p className="m-0 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
-            <p className="lead mx-auto">{service.summary}</p>
-          </div>
-          <div>
-            <img
-              src={banners[service.slug] ? `/images/screens/${service.slug}.jpg` : `/images/services/${service.slug}.jpg`}
-              alt={banners[service.slug] ? `${service.title} demo screenshot` : ""}
-              className={`w-full rounded-2xl border-2 border-[#1e263d] shadow-[8px_8px_0_#f8b50e] ${banners[service.slug] ? "h-auto" : "aspect-[16/9] object-cover"}`}
-            />
-          </div>
-          <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
-            <QuickQuote key={service.slug} source={service.slug} service={service.title} />
+    <main className="home">
+      <section className="home-ai">
+        <BgVideo name="home-growth" />
+        <div className="wrap">
+          <div className="hero-copy">
+            <h1>{"Website design & development company in Chandigarh.".split(" ").map((w, i) => (
+                <span key={i}><span className="fx-word" style={{ "--i": i }}>{w}</span>{" "}</span>
+              ))}</h1>
+            <p className="lead">
+              Website designing, web development and e-commerce development for hospitality, real estate,
+              retail and schools, plus digital marketing, SEO and Instagram handling.
+              Based in Chandigarh, serving clients across India.
+            </p>
+            <div className="cta">
+              <Link className="btn" href="/contact">
+                Get a free quote <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link className="btn ghost-dark" href="/services">
+                See all services
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {serviceHighlights[service.slug] && (
-        <section className="wrap sec !pb-0">
-          <h2>{service.category === "marketing" ? "What we work on" : "What your website can include"}</h2>
-          <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {serviceHighlights[service.slug].map(([title, text]) => (
-              <li key={title} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] overflow-hidden">
-                <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
-                <p className="m-0 p-5">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section className="proof" aria-label="Company statistics">
+        <div className="wrap">
+          {stats.map(([num, label], i) => {
+            const Icon = statIcons[i % statIcons.length];
+            return (
+              <div key={label}>
+                <Icon className="proof-ico" size={24} strokeWidth={1.8} aria-hidden="true" />
+                <b>
+                  <CountUp value={num} />
+                </b>
+                <span>{label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="wrap sec home-about">
+        <div>
+          <h2>Modern, user-friendly website designs that bring enquiries</h2>
+          <p className="lead">BizBein Technologies is a Chandigarh team for custom website design, web development and digital marketing, serving businesses across India. You get one team from the first call to launch and support.</p>
+          <Link className="btn" href="/about">About us</Link>
+        </div>
+        <div className="dev-slider">
+          <div className="dev-track">
+            <div className="dev-slide">
+        <figure className="dev-frame">
+          <img src="/images/hero-dev.jpg" alt="Developer at work" loading="lazy" />
+          <span className="dev-chip dev-chip-top"><PenTool size={18} aria-hidden="true" />Design and build</span>
+          <span className="dev-chip dev-chip-bottom"><Handshake size={18} aria-hidden="true" />Launch and support</span>
+        </figure>
+            </div>
+            <div className="dev-slide">
+              <img src="/images/slide-web-development.jpg" alt="Website development: design, develop and launch" />
+            </div>
+            <div className="dev-slide">
+              <img src="/images/slide-instagram.jpg" alt="Instagram handling: content planning and management" />
+            </div>
+            <div className="dev-slide" aria-hidden="true">
+        <figure className="dev-frame">
+          <img src="/images/hero-dev.jpg" alt="" />
+          <span className="dev-chip dev-chip-top"><PenTool size={18} aria-hidden="true" />Design and build</span>
+          <span className="dev-chip dev-chip-bottom"><Handshake size={18} aria-hidden="true" />Launch and support</span>
+        </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="svc-section" id="services">
+        <TechBackdrop variant="light" />
+        <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
+          <div className="shead">
+            <h2 className="dh"><span><RevealWords text="The digital solutions we provide" /></span></h2>
+            <Reveal direction="right" delay={0.5}>
+              <p className="lead">
+              One team for your website and the marketing that fills it with visitors. Pick a custom website, add e-commerce development or an industry-specific build, or hand us your Instagram, SEO
+              and ads. Each service page lists what is included.
+            </p>
+            </Reveal>
+          </div>
+        </div>
+        <div className="svc-marquee">
+          <div className="svc-track">
+            {[0, 1].map((copy) =>
+              services.map((s) => {
+                const vis = offerVisuals[s.category] || offerVisuals.websites;
+                const SvcIcon = serviceIcons[s.slug] || vis.Icon;
+                const demo = s.demoUrl === "/demo/fitness" ? null : s.demoUrl;
+                return (
+                  <div key={`${copy}-${s.slug}`} className="svc-card" aria-hidden={copy ? true : undefined}>
+                    <div className="svc-thumb">
+                      <img src={`/images/services/${s.slug}.jpg`} alt={s.title} />
+                      <span className="svc-thumb-badge"><SvcIcon size={18} aria-hidden="true" /></span>
+                    </div>
+                    <div className="svc-card-body">
+                      <h4>{s.title}</h4>
+                      <p>{s.summary}</p>
+                      <div className="svc-card-foot">
+                        {demo && (
+                          <a className="svc-demo" href={demo} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>Demo</a>
+                        )}
+                        <Link className="svc-more" href={`/services/${s.slug}`} aria-label={`View ${s.title}`} tabIndex={copy ? -1 : undefined}>
+                          <ArrowRight size={18} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </section>
+
+
+      <WorkShowcase />
+
+      <BuildShowcase />
+
 
       <section className="wrap sec">
-        <div className="detail">
+        <div className="proc-head">
+          <h2 className="dh"><span>How our team works</span></h2>
+          <p className="lead">Four steps, with updates along the way.</p>
+        </div>
+        <InView as="ol" className="proc">
+          {processSteps.map(([num, title, desc], idx) => {
+            const StepIcon = stepIcons[idx] || Code2;
+            return (
+              <li className="proc-step" key={num} style={{ "--i": idx }}>
+                <span className="proc-icon">
+                  <StepIcon size={28} aria-hidden="true" />
+                </span>
+                <div className="proc-card">
+                  <b>Step {Number(num)}</b>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                </div>
+              </li>
+            );
+          })}
+        </InView>
+      </section>
+
+      <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <div className="expect-center">
           <div>
-            <h2>What you get</h2>
-            <ul className="facts" style={{ marginBottom: 40 }}>
-              {service.deliverables.map((item) => (
-                <li key={item} style={{ gridTemplateColumns: "1fr" }}>
-                  <span style={{ color: "var(--ink)" }}>{item}</span>
-                </li>
-              ))}
-            </ul>
-            {extra && (
-              <>
-                <h2>How it works</h2>
-                <ol className="m-0 mb-10 grid list-none gap-4 p-0 sm:grid-cols-3">
-                  {extra.steps.map((step, i) => (
-                    <li key={step} className="rounded-xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-4">
-                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#1e263d] font-bold text-[#f8b50e]">{i + 1}</span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              </>
-            )}
-
-            <h2>Ideal for</h2>
-            <p className="lead">{service.idealFor}</p>
-
-            {related.length > 0 && (
-              <>
-                <h2 style={{ marginTop: 48 }}>Related services</h2>
-                {related.map((s) => (
-                  <Link key={s.slug} href={`/services/${s.slug}`} className="index-row" style={{ paddingTop: 20 }}>
-                    <div>
-                      <h3 style={{ margin: "0 0 4px" }}>{s.title}</h3>
-                      <p>{s.summary}</p>
-                    </div>
-                    <span className="time">{s.timeline}</span>
-                  </Link>
-                ))}
-              </>
-            )}
+            <h2 className="dh"><span>What you can expect from us</span></h2>
+            <p className="lead">Clear plans, plain language and a team you can call.</p>
           </div>
-
-          <aside className="sidebox" aria-label="Service summary">
-            <h3 className="!-mx-[26px] !-mt-[26px] !mb-0 rounded-t-md bg-[#1e263d] px-[26px] py-4 !text-white">At a glance</h3>
-            <dl style={{ margin: 0 }}>
-              <dt>Typical timeline</dt>
-              <dd>{service.timeline}</dd>
-              <dt>Features and tools</dt>
-              <dd>
-                <ul className="tags" style={{ marginTop: 8 }}>
-                  {service.stack.map((tech) => (
-                    <li key={tech}>{tech}</li>
-                  ))}
-                </ul>
-              </dd>
-            </dl>
-            <Link
-              href="#enquiry"
-              className="btn"
-              style={{ marginTop: 24, width: "100%", justifyContent: "center" }}
-            >
-              Get a quote
-            </Link>
-            {service.demoUrl && (
-              <a
-                href={service.demoUrl}
-                target="_blank"
-                rel="noopener"
-                className="btn"
-                style={{ marginTop: 12, width: "100%", justifyContent: "center" }}
-              >
-                View live demo
-              </a>
-            )}
-          </aside>
+          <InView className="facts-wrap"><ul className="facts with-gifs">
+            <li>
+              <Gif name="policy" />
+              <strong>Written plan first</strong>
+              <span>Every project starts with a free call and a plan with timeline and pricing.</span>
+            </li>
+            <li>
+              <Gif name="wifi" />
+              <strong>Built for phones</strong>
+              <span>Mobile-first design with click-to-call, WhatsApp and enquiry forms.</span>
+            </li>
+            <li>
+              <Gif name="spider" />
+              <strong>Found on Google</strong>
+              <span>Page titles, meta tags, sitemap and schema markup come with multi-page sites.</span>
+            </li>
+            <li>
+              <Gif name="heart" />
+              <strong>Support after launch</strong>
+              <span>Go-live, training for your team and ongoing support.</span>
+            </li>
+          </ul>
+          </InView>
         </div>
       </section>
-      {extra && <Faq items={extra.faqs} />}
 
+      <section className="wrap sec faq" style={{ paddingTop: 0 }}>
+        <div className="faq-center">
+          <div className="faq-head">
+            <h2 className="dh"><span>Questions we hear first</span></h2>
+            <p className="lead">
+              Something missing?{" "}
+              <Link href="/contact" className="textlink">
+                Ask us directly
+              </Link>
+            </p>
+          </div>
+          <div>
+            {faqs.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      <section className="band">
+        <div className="wrap">
+          <div>
+            <h2 className="dh"><span>Ready to grow your business online?</span></h2>
+            <p>Tell us what you need and we will send a clear plan and quote.</p>
+          </div>
+          <Link className="btn white" href="/contact">
+            Get a free consultation <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
