@@ -71,21 +71,27 @@ export default function PackagesFaq() {
         <h2 className={`dh ${heading}`}><span>Packages</span></h2>
         <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-3">
           {packages.map((p) => (
-            <li key={p.slug} className="flex flex-col rounded-2xl border-2 border-[#1e263d] bg-white p-6 text-[#1e263d]">
-              <h3 className="m-0 text-xl font-bold">{p.name}</h3>
-              <p className="m-0 mt-2 text-2xl font-bold">{p.price}</p>
-              <p className="m-0 mt-1 text-sm opacity-70">{p.timeline}</p>
+            <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[8px] border-b-[#f8b50e] bg-[#fff] text-[#1e263d] shadow-[0_18px_36px_-24px_rgba(21,26,42,.5)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none">
+              <div className="bg-[#1e263d] px-6 py-5">
+                <h3 className="!m-0 text-xl font-bold !text-white">{p.name}</h3>
+                <p className="m-0 mt-2 text-2xl font-bold !text-[#f8b50e]">{p.price}</p>
+                <p className="m-0 mt-1 text-sm !text-white">{p.timeline}</p>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
               <ul className="m-0 my-5 list-none space-y-2 p-0 text-sm">
                 {p.points.map((point) => (
                   <li key={point} className="flex gap-2">
-                    <Check className="h-5 w-5 shrink-0 text-[#1e263d]" aria-hidden="true" />
+                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#f8b50e]">
+                      <Check className="h-3.5 w-3.5 text-[#1e263d]" aria-hidden="true" />
+                    </span>
                     {point}
                   </li>
                 ))}
               </ul>
-              <Link href={`/contact?service=${p.slug}`} className="mt-auto rounded-lg bg-[#1e263d] px-4 py-3 text-center text-sm font-semibold text-white">
+              <Link href={`/contact?service=${p.slug}`} className="mt-auto rounded-lg bg-[#f8b50e] px-4 py-3 text-center text-sm font-bold text-[#1e263d] transition-colors hover:bg-[#1e263d] hover:text-white">
                 Get a quote
               </Link>
+              </div>
             </li>
           ))}
         </ul>
@@ -100,17 +106,18 @@ export default function PackagesFaq() {
           {packages.map((p, i) => {
             const hot = i === popular;
             return (
-              <li key={p.slug} className={`flex flex-col rounded-3xl p-7 ${hot ? "bg-[#1e263d] text-white shadow-[0_28px_50px_-20px_rgba(30,38,61,.55)] md:-mt-3" : "border border-[#1e263d]/15 bg-white text-[#1e263d] shadow-[0_18px_40px_-28px_rgba(30,38,61,.45)]"}`}>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="m-0 text-xl font-bold text-inherit">{p.name}</h3>
-                  {hot && <span className="rounded-full bg-[#f8b50e] px-3 py-1 text-xs font-bold text-[#1e263d]">Most popular</span>}
+              <li key={p.slug} className={`flex flex-col overflow-hidden rounded-3xl border-2 bg-[#fff] text-[#1e263d] ${hot ? "border-[#f8b50e] shadow-[0_28px_50px_-20px_rgba(30,38,61,.55)] md:-mt-3" : "border-[#1e263d] shadow-[0_18px_40px_-28px_rgba(30,38,61,.45)]"}`}>
+                <div className={`flex items-center justify-between gap-2 px-7 py-5 ${hot ? "bg-[#f8b50e]" : "bg-[#1e263d]"}`}>
+                  <h3 className={`!m-0 text-xl font-bold ${hot ? "!text-[#1e263d]" : "!text-white"}`}>{p.name}</h3>
+                  {hot && <span className="rounded-full bg-[#1e263d] px-3 py-1 text-xs font-bold text-white">Most popular</span>}
                 </div>
-                <dl className="m-0 mt-5 text-sm">
+                <div className="flex flex-1 flex-col px-7 pb-7">
+                <dl className="m-0 text-sm">
                   {rows.map(([label, values]) => {
                     const price = label === "Price range";
                     const off = values[i] === false;
                     return (
-                      <div key={label} className={`flex items-center justify-between gap-3 border-t py-3 ${hot ? "border-white/15" : "border-[#1e263d]/10"} ${price ? "flex-col !items-start" : ""}`}>
+                      <div key={label} className={`flex items-center justify-between gap-3 py-3 ${price ? "flex-col !items-start !py-5" : "border-t border-[#1e263d]/10"}`}>
                         <dt className={`m-0 ${price ? "sr-only" : off ? "opacity-45" : "opacity-70"}`}>{label}</dt>
                         <dd className={`m-0 ${price ? "text-2xl font-bold" : "text-right font-semibold"}`}>
                           <Cell value={values[i]} />
@@ -122,6 +129,7 @@ export default function PackagesFaq() {
                 <Link href={`/contact?service=${p.slug}`} className={`mt-4 rounded-full px-5 py-3 text-center text-sm font-bold ${hot ? "bg-[#f8b50e] text-[#1e263d]" : "bg-[#1e263d] text-white"}`}>
                   Get a quote
                 </Link>
+                </div>
               </li>
             );
           })}
