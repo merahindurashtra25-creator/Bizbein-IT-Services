@@ -5,6 +5,21 @@ import QuickQuote from "../../../components/QuickQuote";
 import { serviceExtras, serviceHighlights } from "../../../lib/serviceExtras";
 import { serviceCategories, services } from "../../../lib/data";
 
+const banners = {
+  "restaurant-hotel-websites": {
+    src: "/images/restaurant-banner.jpg",
+    alt: "Sample restaurant homepage banner for The Saffron Terrace, with a plated dish and table booking buttons",
+    width: 1536,
+    height: 382,
+  },
+  "multi-page-websites": {
+    src: "/images/multi-page-banner.jpg",
+    alt: "Sample photography studio homepage banner for StudioFrame, with a camera on a wooden table",
+    width: 1600,
+    height: 520,
+  },
+};
+
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -31,12 +46,9 @@ export default function ServiceDetailPage({ params }) {
             {extra && <p className="m-0 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
             <p className="lead mx-auto">{service.summary}</p>
           </div>
-          {service.slug === "restaurant-hotel-websites" && (
+          {banners[service.slug] && (
             <img
-              src="/images/restaurant-banner.jpg"
-              alt="Sample restaurant homepage banner for The Saffron Terrace, with a plated dish and table booking buttons"
-              width={1536}
-              height={382}
+              {...banners[service.slug]}
               className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[8px_8px_0_#f8b50e] lg:col-span-2"
             />
           )}
