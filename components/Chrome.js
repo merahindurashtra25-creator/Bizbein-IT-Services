@@ -60,6 +60,30 @@ const megaColumns = [
   ]],
 ];
 
+const footerColumns = [
+  ["Services", [
+    ["Website Development", "/services"],
+    ["E-commerce", "/services/ecommerce-websites"],
+    ["Custom Software", "/contact"],
+    ["Digital Marketing", "/services/digital-marketing"],
+    ["SEO", "/services/seo"],
+  ]],
+  ["Company", [
+    ["About Us", "/about"],
+    ["Portfolio", "/gallery"],
+    ["Careers", "/careers"],
+    ["Contact", "/contact"],
+  ]],
+];
+
+// Replace the Instagram, Facebook and YouTube links with your own page URLs.
+const footerSocial = [
+  ["LinkedIn", company.linkedin, "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"],
+  ["Instagram", "https://www.instagram.com/", "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.2 5.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"],
+  ["Facebook", "https://www.facebook.com/", "M14 22v-8h3l.5-3.5H14V8.3c0-1 .4-1.8 1.9-1.8h1.8V3.3A22 22 0 0 0 15 3c-2.7 0-4.5 1.6-4.5 4.6v2.9h-3V14h3v8z"],
+  ["YouTube", "https://www.youtube.com/", "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 3.5v7l6-3.5z"],
+];
+
 const links = [
   ["/about", "About"],
   ["/careers", "Careers"],
@@ -281,55 +305,48 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="foot ft">
+    <footer className="foot bf">
       <div className="wrap">
-        <div className="ft-main">
+        <div className="bf-main">
           <div>
             <Link href="/" className="logo">
               <Image src="/images/bizbein-infotech-logo-light.png" alt="BizBein InfoTech" width={212} height={64} />
             </Link>
-            <p>Websites &amp; digital marketing that grow your business.</p>
-            <div className="foot-social">
-            <a href={company.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z" />
-              </svg>
-            </a>
-            <a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-              <MessageCircle size={18} aria-hidden="true" />
-            </a>
-            <a href={`mailto:${company.email}`} aria-label="Email">
-              <Mail size={18} aria-hidden="true" />
-            </a>
-          </div>
-          </div>
-          <nav aria-label="Services">
-            <h3>Services</h3>
-            <ul>
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`}>{s.title.replace(/ \(.*\)/, "")}</Link>
-                </li>
+            <p>Web, software and digital marketing solutions.</p>
+            <div className="bf-social">
+              {footerSocial.map(([label, href, path]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" fillRule="evenodd" aria-hidden="true">
+                    <path d={path} />
+                  </svg>
+                </a>
               ))}
+            </div>
+          </div>
+          {footerColumns.map(([title, items]) => (
+            <nav aria-label={title} key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {items.map(([label, href]) => (
+                  <li key={label}><Link href={href}>{label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div>
+            <h3>Contact</h3>
+            <ul className="bf-contact">
+              <li><MapPin size={20} aria-hidden="true" /><span>Zirakpur, Chandigarh<br />Tricity, India</span></li>
+              <li><Phone size={19} aria-hidden="true" /><a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>Call us</a></li>
+              <li><Mail size={20} aria-hidden="true" /><a href={`mailto:${company.email}`}>Email us</a></li>
             </ul>
-          </nav>
-          <nav aria-label="Company">
-            <h3>Company</h3>
-            <ul>
-              {[...links, ...moreLinks, ["/contact", "Contact"]].map(([href, label]) => (
-                <li key={href}>
-                  <Link href={href}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          </div>
         </div>
         <div className="foot-bottom">
-          <span>© 2026 {company.name} All rights reserved.</span>
+          <span>© {company.name}. All rights reserved.</span>
           <span>
             <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/admin">Admin</Link>
+            <Link href="/terms">Terms &amp; Conditions</Link>
           </span>
         </div>
       </div>
