@@ -947,9 +947,9 @@ main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);paddin
 @media(min-width:981px){.svc-hero{grid-template-columns:minmax(0,1fr) 370px;padding:24px}}
 
 /* Home and services headings: centred, with a saffron line on each side */
-main:is(.home,.svc) :is(h1,h2).dh.dh{display:flex;justify-content:center;align-items:center;gap:clamp(10px,1.8vw,22px);text-align:center;border:0;padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;max-width:100%}
-main:is(.home,.svc) .dh.dh > span{min-width:0}
-main:is(.home,.svc) .dh.dh::before,main:is(.home,.svc) .dh.dh::after{content:"";flex:none;width:clamp(20px,5vw,64px);height:4px;border-radius:2px;background:var(--saffron)}
+main:not(.genz) :is(h1,h2).dh.dh{display:flex;justify-content:center;align-items:center;gap:clamp(10px,1.8vw,22px);text-align:center;border:0;padding-left:0;padding-right:0;margin-left:auto;margin-right:auto;max-width:100%}
+main:not(.genz) .dh.dh > span{min-width:0}
+main:not(.genz) .dh.dh::before,main:not(.genz) .dh.dh::after{content:"";flex:none;width:clamp(20px,5vw,64px);height:4px;border-radius:2px;background:var(--saffron)}
 /* Services page: use the same navy, cream and saffron as the home page */
 main.svc{--background:43 41% 97%;--foreground:225 34% 18%;--secondary:42 29% 93%;--secondary-foreground:225 34% 18%;--muted-foreground:226 34% 20%;--border:228 26% 89%}
 /* White menu bar on every page except home */
@@ -1042,3 +1042,6 @@ body:has(main.genz) .hdr .navlink:after{display:none}
 @media(max-width:980px){
   body:has(main.genz) .hdr nav.main{top:100%;left:12px;right:12px;background:#fff3dc;border:3px solid #000;border-radius:24px;box-shadow:6px 6px 0 #000}
 }
+
+/* Centred headings on all pages except Gen Z: same weight and colour */
+main:not(.genz) :is(h1,h2).dh.dh{color:#1e263d;font-weight:800;line-height:1.2}
