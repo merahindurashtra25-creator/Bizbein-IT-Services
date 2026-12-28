@@ -2,6 +2,7 @@ import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
 import { InView } from "../../components/Anim";
+import { Check } from "lucide-react";
 import { company } from "../../lib/data";
 import { internshipBenefits, internshipTracks } from "../../lib/more-data";
 
@@ -55,19 +56,33 @@ export default function InternshipsPage() {
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <div className="two">
-          <div>
-            <h2 className="dh"><span>What you get</span></h2>
-            <InView as="ul" className="list-clean">
-              {internshipBenefits.map((b) => <li key={b}>{b}</li>)}
-            </InView>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="rounded-3xl border-2 border-b-[6px] border-[#1e263d] border-b-[#f8b50e] p-6 sm:p-8">
+            <h2 className="!mb-6 !mt-0">What you get</h2>
+            <ul className="m-0 grid list-none gap-4 p-0">
+              {internshipBenefits.map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
+                    <Check size={16} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <h2 className="dh"><span>How to apply</span></h2>
-            <ol className="list-clean">
-              <li>Email your resume, college name and a link to any work to {company.email}.</li>
-              <li>Mention the track you want in the subject line.</li>
-              <li>We will call you for a short interview and a small task.</li>
+          <div className="rounded-3xl bg-[#1e263d] p-6 sm:p-8">
+            <h2 className="!mb-6 !mt-0 !text-white">How to apply</h2>
+            <ol className="m-0 grid list-none gap-5 p-0">
+              {[
+                <>Email your resume, college name and a link to any work to <a className="font-bold !text-[#f8b50e] underline" href={`mailto:${company.email}`}>{company.email}</a>.</>,
+                "Mention the track you want in the subject line.",
+                "We will call you for a short interview and a small task.",
+              ].map((step, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f8b50e] font-bold text-[#1e263d]">{i + 1}</span>
+                  <span className="!text-white">{step}</span>
+                </li>
+              ))}
             </ol>
           </div>
         </div>
