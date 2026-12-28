@@ -914,12 +914,9 @@ main.home :is(.home-about,.shead) h2{border-left:5px solid var(--saffron);paddin
 .svc-section .shead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .svc-section .shead h2{border:0;padding:0;margin:0 auto}
 .svc-section .shead .lead{max-width:62ch;margin:0 auto}
-.svc-marquee{position:relative;z-index:1;overflow:hidden;padding:8px 0 72px}
-.svc-track{display:flex;width:max-content;animation:svc-scroll 60s linear infinite}
-.svc-track .svc-card{width:340px;flex:none;margin-right:20px}
-.svc-marquee:hover .svc-track,.svc-marquee:focus-within .svc-track{animation-play-state:paused}
-@keyframes svc-scroll{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.svc-marquee{overflow-x:auto}.svc-track{animation:none}.svc-track .svc-card[aria-hidden]{display:none}}
+.svc-rows{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:72px}
+@media(max-width:960px){.svc-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svc-rows{grid-template-columns:1fr}}
 .svc-section .shead h2{border:0!important;padding:0!important}
 .svc-section .wrap.sec{padding-bottom:32px}
 /* Home call-to-action: smaller strip, type matched to other home headings */

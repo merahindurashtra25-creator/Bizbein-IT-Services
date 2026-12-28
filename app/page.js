@@ -158,15 +158,13 @@ export default function Home() {
             </Reveal>
           </div>
         </div>
-        <div className="svc-marquee">
-          <div className="svc-track">
-            {[0, 1].map((copy) =>
-              services.map((s) => {
+        <div className="wrap svc-rows">
+            {services.map((s) => {
                 const vis = offerVisuals[s.category] || offerVisuals.websites;
                 const SvcIcon = serviceIcons[s.slug] || vis.Icon;
                 const demo = s.demoUrl === "/demo/fitness" ? null : s.demoUrl;
                 return (
-                  <div key={`${copy}-${s.slug}`} className="svc-card" aria-hidden={copy ? true : undefined}>
+                  <div key={s.slug} className="svc-card">
                     <div className="svc-thumb">
                       <img src={`/images/services/${s.slug}.jpg`} alt={s.title} />
                       <span className="svc-thumb-badge"><SvcIcon size={18} aria-hidden="true" /></span>
@@ -176,18 +174,16 @@ export default function Home() {
                       <p>{s.summary}</p>
                       <div className="svc-card-foot">
                         {demo && (
-                          <a className="svc-demo" href={demo} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>Demo</a>
+                          <a className="svc-demo" href={demo} target="_blank" rel="noopener noreferrer">Demo</a>
                         )}
-                        <Link className="svc-more" href={`/services/${s.slug}`} aria-label={`View ${s.title}`} tabIndex={copy ? -1 : undefined}>
+                        <Link className="svc-more" href={`/services/${s.slug}`} aria-label={`View ${s.title}`}>
                           <ArrowRight size={18} aria-hidden="true" />
                         </Link>
                       </div>
                     </div>
                   </div>
                 );
-              })
-            )}
-          </div>
+            })}
         </div>
       </section>
 
