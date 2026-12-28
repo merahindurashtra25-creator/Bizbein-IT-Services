@@ -4,7 +4,6 @@ import Faq from "../../components/Faq";
 import Image from "next/image";
 import Link from "next/link";
 import { Award, Building2, MapPin, Code2, HeartHandshake, Layers, Lightbulb, Rocket, Users } from "lucide-react";
-import BgVideo from "../../components/BgVideo";
 import { awards, company, team } from "../../lib/data";
 import { serviceIcons } from "../../lib/icons";
 
@@ -80,7 +79,7 @@ export default function AboutPage() {
   return (
     <main>
       <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
-        <BgVideo name="about-story" />
+        <img className="bgvid" src="/images/about-banner.jpg" alt="" width={1536} height={1024} style={{ objectPosition: "center 25%" }} />
         <div className="wrap">
           <h1 className="h1">About BizBein InfoTech</h1>
           <p className="lead" style={{ maxWidth: 460 }}>
@@ -104,10 +103,12 @@ export default function AboutPage() {
             </p>
           </div>
           <img
-            src="/images/about-services.jpg"
-            alt="BizBein services: website development, SEO, digital marketing and social media management"
+            src="/images/about-team.jpg"
+            alt="A team working together at a laptop beside the Bizbein Infotech sign"
+            width={1536}
+            height={1024}
             loading="lazy"
-            className="h-full w-full rounded-2xl object-cover shadow-[0_24px_48px_-28px_rgba(21,26,42,.5)]"
+            className="h-auto w-full self-center rounded-2xl shadow-[0_24px_48px_-28px_rgba(21,26,42,.5)]"
           />
         </div>
         <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-3">
