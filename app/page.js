@@ -12,13 +12,13 @@ import {
   MessageSquare,
 } from "lucide-react";
 import Link from "next/link";
-import { CountUp, InView } from "../components/Anim";
-import { Handshake, Building2, LayoutGrid } from "lucide-react";
+import { InView } from "../components/Anim";
+import { ShoppingCart } from "lucide-react";
 import TechBackdrop from "../components/TechBackdrop";
 import { BuildShowcase } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
 import Reveal from "../components/Reveal";
-import { processSteps, services, stats } from "../lib/data";
+import { processSteps, services } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 import WorkShowcase from "../components/WorkShowcase";
 
@@ -77,8 +77,12 @@ const faqs = [
   ],
 ];
 
-// Same order as `stats` in lib/data.js
-const statIcons = [Rocket, Handshake, Building2, LayoutGrid];
+const heroServices = [
+  [Code2, ["Web", "Development"], "/services"],
+  [ShoppingCart, ["E-commerce", "Solutions"], "/services/ecommerce-websites"],
+  [BarChart3, ["Digital", "Marketing"], "/services/digital-marketing"],
+  [Layers, ["Custom", "Software"], "/contact"],
+];
 
 export default function Home() {
   return (
@@ -107,21 +111,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="proof" aria-label="Company statistics">
-        <div className="wrap">
-          {stats.map(([num, label], i) => {
-            const Icon = statIcons[i % statIcons.length];
-            return (
-              <div key={label}>
-                <Icon className="proof-ico" size={24} strokeWidth={1.8} aria-hidden="true" />
-                <b>
-                  <CountUp value={num} />
-                </b>
-                <span>{label}</span>
-              </div>
-            );
-          })}
-        </div>
+      <section className="svc-strip" aria-label="What we do">
+        <ul>
+          {heroServices.map(([Icon, lines, href]) => (
+            <li key={href}>
+              <Link href={href}>
+                <Icon size={34} strokeWidth={2} aria-hidden="true" />
+                <span>{lines[0]}<br />{lines[1]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="wrap sec home-about">
