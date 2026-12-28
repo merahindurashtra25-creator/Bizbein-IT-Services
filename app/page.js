@@ -280,8 +280,8 @@ export default function Home() {
           <img
             src="/images/cta-banner.webp"
             alt="Ready to grow your business online? Website development, digital marketing and business growth. Tell us what you need and we will send a clear plan and quote. Get a free consultation."
-            width="1759"
-            height="408"
+            width="1771"
+            height="367"
             loading="lazy"
             className="block h-auto w-full rounded-[24px]"
           />
