@@ -1218,3 +1218,6 @@ body main .qs .qs-form h2::after{display:none}
   body .home-fold .home-ai .home-hero-img{object-position:right top}
 }
 @media(max-width:980px){.home-ai .wrap{padding-top:16px}}
+
+/* Quote form heading: dark text on the white box */
+body main .qs form.qs-form h2#quote-title{color:#10152a!important;-webkit-text-fill-color:#10152a;opacity:1;background:none;text-align:left}
