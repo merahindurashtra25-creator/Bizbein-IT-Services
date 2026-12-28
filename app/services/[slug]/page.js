@@ -26,17 +26,16 @@ export default function ServiceDetailPage({ params }) {
     <main>
       <section className="phero svc">
         <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
+          <div className="text-center lg:col-span-2">
+            <h1 className="h1 dh !m-0 !mb-3 !text-3xl !tracking-[-0.01em] sm:!text-4xl xl:!text-[44px]"><span>{service.title}</span></h1>
+            {extra && <p className="m-0 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
+            <p className="lead mx-auto">{service.summary}</p>
+          </div>
           <div>
-            {/* top padding and height match the quote box heading, so both titles share a line */}
-            <div className="mb-4 flex items-start gap-4 lg:pt-[25px]">
-              <h1 className="h1 !m-0 !text-3xl !font-semibold !leading-tight !tracking-[-0.01em] sm:!text-4xl xl:!text-[44px]">{service.title}</h1>
-            </div>
-            {extra && <p className="m-0 border-l-4 border-[#f8b50e] pl-3 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
-            <p className="lead">{service.summary}</p>
             <img
               src={`/images/services/${service.slug}.jpg`}
               alt=""
-              className="mt-6 aspect-[16/9] w-full rounded-2xl border-2 border-[#1e263d] object-cover shadow-[8px_8px_0_#f8b50e]"
+              className="aspect-[16/9] w-full rounded-2xl border-2 border-[#1e263d] object-cover shadow-[8px_8px_0_#f8b50e]"
             />
           </div>
           <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
