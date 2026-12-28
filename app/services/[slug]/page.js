@@ -39,6 +39,8 @@ export default function ServiceDetailPage({ params }) {
 
   return (
     <main>
+      {banners[service.slug] && <img {...banners[service.slug]} className="block h-auto w-full" />}
+
       <section className="phero svc">
         <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
           <div className="text-center lg:col-span-2">
@@ -46,12 +48,6 @@ export default function ServiceDetailPage({ params }) {
             {extra && <p className="m-0 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
             <p className="lead mx-auto">{service.summary}</p>
           </div>
-          {banners[service.slug] && (
-            <img
-              {...banners[service.slug]}
-              className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[8px_8px_0_#f8b50e] lg:col-span-2"
-            />
-          )}
           <div>
             <img
               src={`/images/services/${service.slug}.jpg`}
