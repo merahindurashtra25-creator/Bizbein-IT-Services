@@ -1133,3 +1133,13 @@ body .cta-strip a:first-child{background:var(--saffron);border-color:var(--saffr
 .facts .expect-ico{display:block;width:64px;height:64px;filter:drop-shadow(0 6px 8px rgba(224,161,0,.28))}
 .facts.with-gifs li{grid-template-columns:64px 200px 1fr}
 @media(max-width:700px){.facts.with-gifs li{grid-template-columns:52px 1fr}.facts .expect-ico{width:52px;height:52px;grid-row:span 2}}
+/* Smaller bottom strip */
+.cta-strip{padding:24px 16px 40px}
+.cta-strip-box{max-width:900px;border-radius:18px}
+body .cta-strip h2{font-size:24px;margin-bottom:6px}
+body .cta-strip p{font-size:14px;margin-bottom:14px}
+body .cta-strip a{padding:8px 14px;font-size:13px}
+@media(min-width:900px){
+  .cta-strip img{aspect-ratio:3.6/1;object-position:right top}
+  body .cta-strip h2{font-size:28px}
+}
