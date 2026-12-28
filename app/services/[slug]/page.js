@@ -30,6 +30,12 @@ const banners = {
     width: 1600,
     height: 393,
   },
+  "school-university-websites": {
+    src: "/images/school-banner.jpg",
+    alt: "Sample school homepage banner for Greenfield International School, with two students outside the campus",
+    width: 1600,
+    height: 544,
+  },
 };
 
 export function generateStaticParams() {
@@ -62,9 +68,9 @@ export default function ServiceDetailPage({ params }) {
           </div>
           <div>
             <img
-              src={`/images/services/${service.slug}.jpg`}
-              alt=""
-              className="aspect-[16/9] w-full rounded-2xl border-2 border-[#1e263d] object-cover shadow-[8px_8px_0_#f8b50e]"
+              src={banners[service.slug] ? `/images/screens/${service.slug}.jpg` : `/images/services/${service.slug}.jpg`}
+              alt={banners[service.slug] ? `${service.title} demo screenshot` : ""}
+              className={`w-full rounded-2xl border-2 border-[#1e263d] shadow-[8px_8px_0_#f8b50e] ${banners[service.slug] ? "h-auto" : "aspect-[16/9] object-cover"}`}
             />
           </div>
           <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
