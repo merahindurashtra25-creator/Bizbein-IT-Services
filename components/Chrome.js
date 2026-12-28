@@ -4,6 +4,11 @@ import {
   ChevronDown,
   ChevronRight,
   Code2,
+  GraduationCap,
+  Handshake,
+  Images,
+  Newspaper,
+  PartyPopper,
   Layers,
   Mail,
   MapPin,
@@ -73,12 +78,12 @@ const links = [
 
 // Items inside the "More" scroll-down menu
 const moreLinks = [
-  ["/mous", "MoUs", "/images/menu/mous.png"],
-  ["/blog", "Blogs", "/images/menu/blog.png"],
-  ["/internships", "Internships", "/images/menu/internships.png"],
-  ["/gallery", "Gallery", "/images/menu/gallery.png"],
-  ["/life-at-bizbein", "Life at BizBein", "/images/menu/life.png"],
-  ["/genz", "Gen Z"],
+  ["/mous", "MoUs", Handshake],
+  ["/blog", "Blogs", Newspaper],
+  ["/internships", "Internships", GraduationCap],
+  ["/gallery", "Gallery", Images],
+  ["/life-at-bizbein", "Life at BizBein", PartyPopper],
+  ["/genz", "Gen Z", Sparkles],
 ];
 
 function Logo({ size = 36 }) {
@@ -281,17 +286,15 @@ export function Header() {
                 More <ChevronDown size={16} aria-hidden="true" />
               </button>
               <div className="dropmenu" id="more-menu">
-                {moreLinks.map(([href, label, icon]) => (
+                {moreLinks.map(([href, label, Icon]) => (
                   <Link
                     key={href}
                     href={href}
                     aria-current={pathname.startsWith(href) ? "page" : undefined}
                   >
-                    {icon ? (
-                      <Image src={icon} alt="" width={32} height={32} />
-                    ) : (
-                      <Sparkles size={32} strokeWidth={1.6} aria-hidden="true" />
-                    )}
+                    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
+                      <Icon className="!h-[18px] !w-[18px]" />
+                    </span>
                     {label}
                   </Link>
                 ))}
