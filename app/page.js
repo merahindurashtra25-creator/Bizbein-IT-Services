@@ -1,222 +1,185 @@
-import Faq from "../../components/Faq";
-import Image from "next/image";
+import Faq from "../../../components/Faq";
 import Link from "next/link";
-import { Code2, HeartHandshake, Layers, Lightbulb, Rocket, Users } from "lucide-react";
-import Gif from "../../components/Gif";
-import BgVideo from "../../components/BgVideo";
-import { awards, company, team } from "../../lib/data";
+import { notFound } from "next/navigation";
+import QuickQuote from "../../../components/QuickQuote";
+import { serviceExtras, serviceHighlights } from "../../../lib/serviceExtras";
+import { serviceCategories, services } from "../../../lib/data";
 
-export const metadata = {
-  title: "About Us",
-  description:
-    "Meet the BizBein Technologies team: web developers and digital marketers in Zirakpur, Punjab.",
+const banners = {
+  "restaurant-hotel-websites": {
+    src: "/images/restaurant-banner.jpg",
+    alt: "Sample restaurant homepage banner for The Saffron Terrace, with a plated dish and table booking buttons",
+    width: 2172,
+    height: 724,
+  },
+  "multi-page-websites": {
+    src: "/images/multi-page-banner.jpg",
+    alt: "Sample photography studio homepage banner for StudioFrame, with a camera on a wooden table",
+    width: 2172,
+    height: 724,
+  },
+  "real-estate-websites": {
+    src: "/images/real-estate-banner.jpg",
+    alt: "Sample real estate homepage banner for UrbanNest, with a modern villa and a property search bar",
+    width: 2172,
+    height: 724,
+  },
+  "ecommerce-websites": {
+    src: "/images/ecommerce-banner.jpg",
+    alt: "Sample online store banner for Shopverse, with shoes, a bag, a watch and headphones",
+    width: 2172,
+    height: 724,
+  },
+  "school-university-websites": {
+    src: "/images/school-banner.jpg",
+    alt: "Sample school homepage banner for Greenfield International School, with two students outside the campus",
+    width: 2172,
+    height: 724,
+  },
+  "single-page-websites": {
+    src: "/images/single-page-banner.jpg",
+    alt: "Sample portfolio homepage banner for Ava Haust, a web designer and developer",
+    width: 2170,
+    height: 725,
+  },
 };
 
-const faqs = [
-  ["Where is BizBein based?", "Our office is at SCO 42, Second Floor, VIP Road, Zirakpur, SAS Nagar (Mohali), Punjab."],
-  ["What does BizBein do?", "We build websites and run digital marketing, including SEO and Instagram handling."],
-  ["Do you work with clients outside Punjab?", "Yes. We work with businesses across India."],
-];
-
-const clientSteps = [
-  ["1. You get in touch", "Send an enquiry through our website, or reach us by phone, email or WhatsApp."],
-  ["2. Free consultation", "We talk about your business, your customers, what you need and your budget."],
-  ["3. Plan and quote", "We send a clear written plan with the scope, timeline and price."],
-  ["4. Confirm the project", "Once you approve, we collect your logo, photos and content and get started."],
-  ["5. Design and build", "You see progress, share feedback and we refine the work with you."],
-  ["6. Launch and support", "We go live, show your team how to use it and stay available for help."],
-];
-
-const reasons = [
-  [Lightbulb, "Creative thinking", "Designs and content shaped around your brand, not copied from a template."],
-  [Code2, "Modern technology", "Fast, mobile-friendly websites built with Next.js and React."],
-  [Users, "One team", "Websites, SEO, Instagram and ads in one place."],
-  [Layers, "Built for your industry", "Options for restaurants, hotels, real estate, schools and online stores."],
-  [Rocket, "Growth mindset", "Monthly reports on marketing work, so you can see what is improving."],
-  [HeartHandshake, "Long-term support", "Help after launch, including training for your team."],
-];
-
-const offerings = [
-  ["Websites we build", ["Single-page", "Multi-page", "Restaurant and hotel", "Real estate", "E-commerce", "School and university"]],
-  ["Growth after launch", ["Instagram handling", "SEO", "Digital marketing"]],
-];
-
-function Cards({ items }) {
-  return (
-    <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(([title, text]) => (
-        <li key={title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] text-center">
-          <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
-          <p className="m-0 p-5">{text}</p>
-        </li>
-      ))}
-    </ul>
-  );
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }));
 }
 
-export default function AboutPage() {
-  const [founder, ...members] = team;
+export function generateMetadata({ params }) {
+  const service = services.find((s) => s.slug === params.slug);
+  if (!service) return { title: "Service Not Found" };
+  return { title: service.title, description: service.summary };
+}
+
+export default function ServiceDetailPage({ params }) {
+  const service = services.find((s) => s.slug === params.slug);
+  if (!service) notFound();
+  const category = serviceCategories.find((c) => c.id === service.category);
+  const extra = serviceExtras[service.slug];
+  const related = services.filter((s) => s.category === service.category && s.slug !== service.slug);
 
   return (
     <main>
-      <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
-        <BgVideo name="about-story" />
-        <div className="wrap">
-          <h1 className="h1">About BizBein Technologies</h1>
-          <p className="lead" style={{ maxWidth: 460 }}>
-            {company.name} is headquartered in {company.city} and builds websites and runs
-            digital marketing for businesses across India.
-          </p>
+      {banners[service.slug] && <img {...banners[service.slug]} className="block h-auto w-full" />}
+
+      <section className="phero svc">
+        <div className="wrap grid items-start gap-x-10 gap-y-6 lg:grid-cols-[1fr_380px]">
+          <div className="text-center lg:col-span-2">
+            <h1 className="h1 dh !m-0 !mb-3 !text-3xl !tracking-[-0.01em] sm:!text-4xl xl:!text-[44px]"><span>{service.title}</span></h1>
+            {extra && <p className="m-0 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
+            <p className="lead mx-auto">{service.summary}</p>
+          </div>
+          <div>
+            <img
+              src={banners[service.slug] ? `/images/screens/${service.slug}.jpg` : `/images/services/${service.slug}.jpg`}
+              alt={banners[service.slug] ? `${service.title} demo screenshot` : ""}
+              className={`w-full rounded-2xl border-2 border-[#1e263d] shadow-[8px_8px_0_#f8b50e] ${banners[service.slug] ? "h-auto" : "aspect-[16/9] object-cover"}`}
+            />
+          </div>
+          <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
+            <QuickQuote key={service.slug} source={service.slug} service={service.title} />
+          </div>
         </div>
       </section>
 
-      <section className="wrap sec !pb-0">
-        <h2 className="dh"><span>Who we are</span></h2>
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <p className="lead !mt-0">
-              BizBein Technologies provides website and digital marketing services that help businesses
-              get found, look credible and win more enquiries.
-            </p>
-            <p>
-              Whether you are starting out or already established, we plan the work around your goals
-              and explain it in plain language.
-            </p>
-            {offerings.map(([label, items]) => (
-              <div key={label} className="mt-6">
-                <h3 className="!mb-3 !mt-0 !text-lg">{label}</h3>
-                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                  {items.map((item) => (
-                    <li key={item} className="rounded-full border-2 border-[#1e263d] px-4 py-1 text-[15px] font-semibold text-[#1e263d]">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <img
-            src="/images/about-services.jpg"
-            alt="BizBein services: website development, SEO, digital marketing and social media management"
-            loading="lazy"
-            className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[10px_10px_0_#f8b50e]"
-          />
-        </div>
-      </section>
-
-      <section className="wrap sec !pb-0">
-        <div className="rounded-3xl bg-[#1e263d] px-6 py-12 text-center sm:px-12">
-          <h2 className="!m-0 !text-[#f8b50e]">Our mission</h2>
-          <p className="mx-auto mb-0 mt-4 max-w-3xl text-2xl font-semibold leading-snug !text-white sm:text-3xl">
-            To help businesses grow online with websites and marketing that are simple to understand and built to get enquiries.
-          </p>
-        </div>
-      </section>
-
-      <section className="wrap sec !pb-0">
-        <h2 className="dh"><span>How we work</span></h2>
-        <Cards items={clientSteps} />
-      </section>
-
-      <section className="wrap sec !pb-0">
-        <h2 className="dh"><span>What makes us different</span></h2>
-        <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map(([Icon, title, text]) => (
-            <li key={title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e]">
-              <div className="flex items-center gap-3 bg-[#1e263d] px-5 py-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="!m-0 !text-xl !text-white">{title}</h3>
-              </div>
-              <p className="m-0 p-5">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="wrap sec !pb-0">
-        <h2 className="dh"><span>Leadership and team</span></h2>
-
-        <article className="grid items-center gap-8 rounded-3xl bg-[#1e263d] p-6 text-center sm:p-10 md:grid-cols-[260px_1fr] md:text-left">
-          <Image
-            src={founder.photo}
-            alt={`${founder.name}, ${founder.role}`}
-            width={260}
-            height={260}
-            className="mx-auto aspect-square w-full max-w-[260px] rounded-2xl border-4 border-[#f8b50e] object-cover"
-          />
-          <div>
-            <h3 className="!m-0 !text-3xl !text-white">{founder.name}</h3>
-            <p className="mb-4 mt-1 font-bold !text-[#f8b50e]">{founder.role}</p>
-            <p className="m-0 !text-white">{founder.bio}</p>
-          </div>
-        </article>
-
-        <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-2">
-          {members.map((member) => (
-            <li key={member.name} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-6 text-center">
-              <Image
-                src={member.photo}
-                alt={`${member.name}, ${member.role}`}
-                width={144}
-                height={144}
-                className="mx-auto h-36 w-36 rounded-full border-4 border-[#f8b50e] object-cover"
-              />
-              <h3 className="!mb-0 !mt-4 !text-2xl">{member.name}</h3>
-              <p className="mb-3 mt-1 font-bold text-[#1e263d]">{member.role}</p>
-              <p className="m-0">{member.bio}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="wrap sec">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-[#1e263d] p-6 sm:p-8">
-          <div>
-            <div className="gif-head">
-              <Gif name="globe" />
-              <h2>Where we work</h2>
-            </div>
-            <p className="lead !mb-0">{company.address}</p>
-          </div>
-          <ul className="tags">
-            {company.group.map((g) => (
-              <li key={g}>{g}</li>
+      {serviceHighlights[service.slug] && (
+        <section className="wrap sec !pb-0">
+          <h2>{service.category === "marketing" ? "What we work on" : "What your website can include"}</h2>
+          <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceHighlights[service.slug].map(([title, text]) => (
+              <li key={title} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] overflow-hidden">
+                <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
+                <p className="m-0 p-5">{text}</p>
+              </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <h2>Recognition</h2>
-        <ul className="facts">
-          {awards.map((a) => (
-            <li key={a.title} style={{ gridTemplateColumns: "200px 1fr" }}>
-              <strong>
-                {a.issuer}, {a.year}
-              </strong>
-              <span>
-                <b style={{ color: "var(--ink)" }}>{a.title}.</b> {a.detail}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <Faq items={faqs} />
-
-      <section className="band">
-        <div className="wrap">
+      <section className="wrap sec">
+        <div className="detail">
           <div>
-            <h2>Work with us</h2>
-            <p>Tell us about your business and we will reply within one working day.</p>
+            <h2>What you get</h2>
+            <ul className="facts" style={{ marginBottom: 40 }}>
+              {service.deliverables.map((item) => (
+                <li key={item} style={{ gridTemplateColumns: "1fr" }}>
+                  <span style={{ color: "var(--ink)" }}>{item}</span>
+                </li>
+              ))}
+            </ul>
+            {extra && (
+              <>
+                <h2>How it works</h2>
+                <ol className="m-0 mb-10 grid list-none gap-4 p-0 sm:grid-cols-3">
+                  {extra.steps.map((step, i) => (
+                    <li key={step} className="rounded-xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-4">
+                      <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#1e263d] font-bold text-[#f8b50e]">{i + 1}</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+
+            <h2>Ideal for</h2>
+            <p className="lead">{service.idealFor}</p>
+
+            {related.length > 0 && (
+              <>
+                <h2 style={{ marginTop: 48 }}>Related services</h2>
+                {related.map((s) => (
+                  <Link key={s.slug} href={`/services/${s.slug}`} className="index-row" style={{ paddingTop: 20 }}>
+                    <div>
+                      <h3 style={{ margin: "0 0 4px" }}>{s.title}</h3>
+                      <p>{s.summary}</p>
+                    </div>
+                    <span className="time">{s.timeline}</span>
+                  </Link>
+                ))}
+              </>
+            )}
           </div>
-          <Link className="btn white" href="/contact">
-            Contact us
-          </Link>
+
+          <aside className="sidebox" aria-label="Service summary">
+            <h3 className="!-mx-[26px] !-mt-[26px] !mb-0 rounded-t-md bg-[#1e263d] px-[26px] py-4 !text-white">At a glance</h3>
+            <dl style={{ margin: 0 }}>
+              <dt>Typical timeline</dt>
+              <dd>{service.timeline}</dd>
+              <dt>Features and tools</dt>
+              <dd>
+                <ul className="tags" style={{ marginTop: 8 }}>
+                  {service.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </dd>
+            </dl>
+            <Link
+              href="#enquiry"
+              className="btn"
+              style={{ marginTop: 24, width: "100%", justifyContent: "center" }}
+            >
+              Get a quote
+            </Link>
+            {service.demoUrl && (
+              <a
+                href={service.demoUrl}
+                target="_blank"
+                rel="noopener"
+                className="btn"
+                style={{ marginTop: 12, width: "100%", justifyContent: "center" }}
+              >
+                View live demo
+              </a>
+            )}
+          </aside>
         </div>
       </section>
+      {extra && <Faq items={extra.faqs} />}
+
     </main>
   );
 }
