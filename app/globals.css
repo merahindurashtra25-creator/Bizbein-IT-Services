@@ -1235,3 +1235,10 @@ body .home-ai .home-hero-img{aspect-ratio:3/2;object-fit:cover;object-position:c
 
 /* Home menu bar: same solid colour and light border as the other pages */
 body:has(main.home) .hdr,body:has(main.home) .hdr:not(.scrolled){background:#faf8f3;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line)}
+
+/* Home hero: text starts level with the top of the photo and ends level with its bottom */
+@media(min-width:981px){
+  body .home-fold .home-ai .wrap{align-self:stretch;display:flex;flex-direction:column;box-sizing:border-box;padding-block:20px}
+  body .home-fold .home-ai .hero-copy{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+  body .home-fold .home-ai .hero-copy>:is(.hero-tag,.hero-place){margin-block:0}
+}
