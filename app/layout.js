@@ -12,13 +12,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.bizbein.com";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BizBein Technologies | Website Design & Development Company in Chandigarh",
-    template: "%s | BizBein Technologies",
+    default: "BizBein InfoTech | Website Design & Development Company in Chandigarh",
+    template: "%s | BizBein InfoTech",
   },
   description:
     "Website designing, web development, e-commerce development, digital marketing and SEO for businesses in Chandigarh, Mohali and Zirakpur.",
   keywords: [
-    "BizBein Technologies",
+    "BizBein InfoTech",
     "website development Zirakpur",
     "web design Mohali Chandigarh",
     "restaurant website",
@@ -38,14 +38,14 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: "BizBein Technologies",
-    title: "BizBein Technologies | Websites & Digital Marketing",
+    siteName: "BizBein InfoTech",
+    title: "BizBein InfoTech | Websites & Digital Marketing",
     description:
       "Websites for restaurants, hotels, real estate, e-commerce and schools, plus Instagram, SEO and digital marketing.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BizBein Technologies | Websites & Digital Marketing",
+    title: "BizBein InfoTech | Websites & Digital Marketing",
     description:
       "Single-page & multi-page websites, Instagram handling, SEO and digital marketing.",
   },

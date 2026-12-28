@@ -8,7 +8,7 @@ import { internshipBenefits, internshipTracks } from "../../lib/more-data";
 
 export const metadata = {
   title: "Internships",
-  description: "Web development, digital marketing and design internships at BizBein Technologies, Zirakpur.",
+  description: "Web development, digital marketing and design internships at BizBein InfoTech, Zirakpur.",
 };
 
 const faqs = [

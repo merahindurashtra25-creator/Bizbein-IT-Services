@@ -7,7 +7,7 @@ import { lifeDay, lifeMoments, lifeValues } from "../../lib/more-data";
 
 export const metadata = {
   title: "Life at BizBein",
-  description: "What it is like to work at BizBein Technologies in Zirakpur: culture, values and a typical day.",
+  description: "What it is like to work at BizBein InfoTech in Zirakpur: culture, values and a typical day.",
 };
 
 const faqs = [

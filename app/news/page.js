@@ -5,11 +5,11 @@ import { newsItems } from "../../lib/more-data";
 
 export const metadata = {
   title: "News",
-  description: "Latest news and announcements from BizBein Technologies, Zirakpur.",
+  description: "Latest news and announcements from BizBein InfoTech, Zirakpur.",
 };
 
 const faqs = [
-  ["What is posted here?", "News and announcements from BizBein Technologies."],
+  ["What is posted here?", "News and announcements from BizBein InfoTech."],
   ["Who do I contact about an announcement?", "Email info@bizbein.com."],
 ];
 
@@ -25,7 +25,7 @@ export default function NewsPage() {
         <Network />
         <div className="wrap career-hero">
           <h1 className="h1 dh"><span>News</span></h1>
-          <p className="lead">Company updates, launches and partnerships from BizBein Technologies.</p>
+          <p className="lead">Company updates, launches and partnerships from BizBein InfoTech.</p>
         </div>
       </section>
       <section className="wrap sec">

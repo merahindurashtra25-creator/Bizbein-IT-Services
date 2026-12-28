@@ -12,7 +12,7 @@ import { careerRoles, hiringSteps, perks } from "../../lib/more-data";
 
 export const metadata = {
   title: "Careers",
-  description: "Open jobs at BizBein Technologies in Zirakpur, Punjab: developers, marketers and more.",
+  description: "Open jobs at BizBein InfoTech in Zirakpur, Punjab: developers, marketers and more.",
 };
 
 const faqs = [

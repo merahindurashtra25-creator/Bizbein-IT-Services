@@ -11,7 +11,7 @@ import { serviceIcons } from "../../lib/icons";
 export const metadata = {
   title: "About Us",
   description:
-    "Meet the BizBein Technologies team: web developers and digital marketers in Zirakpur, Punjab.",
+    "Meet the BizBein InfoTech team: web developers and digital marketers in Zirakpur, Punjab.",
 };
 
 const faqs = [
@@ -82,7 +82,7 @@ export default function AboutPage() {
       <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
         <BgVideo name="about-story" />
         <div className="wrap">
-          <h1 className="h1">About BizBein Technologies</h1>
+          <h1 className="h1">About BizBein InfoTech</h1>
           <p className="lead" style={{ maxWidth: 460 }}>
             {company.name} is headquartered in {company.city} and builds websites and runs
             digital marketing for businesses across India.
@@ -95,7 +95,7 @@ export default function AboutPage() {
         <div className="grid items-stretch gap-10 lg:grid-cols-2">
           <div className="flex flex-col justify-center">
             <p className="lead !mt-0 border-l-[6px] border-[#f8b50e] pl-5 !font-semibold !text-[#1e263d]">
-              BizBein Technologies provides website and digital marketing services that help businesses
+              BizBein InfoTech provides website and digital marketing services that help businesses
               get found, look credible and win more enquiries.
             </p>
             <p>
@@ -237,7 +237,7 @@ export default function AboutPage() {
             </a>
           </div>
           <iframe
-            title="Map showing the BizBein Technologies office"
+            title="Map showing the BizBein InfoTech office"
             src={`https://maps.google.com/maps?q=${encodeURIComponent(company.address)}&z=15&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

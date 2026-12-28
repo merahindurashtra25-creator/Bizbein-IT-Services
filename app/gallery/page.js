@@ -5,7 +5,7 @@ import { galleryItems } from "../../lib/more-data";
 
 export const metadata = {
   title: "Gallery",
-  description: "Photos of BizBein Technologies projects, team and events.",
+  description: "Photos of BizBein InfoTech projects, team and events.",
 };
 
 const faqs = [

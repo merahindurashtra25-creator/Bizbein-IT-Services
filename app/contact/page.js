@@ -162,7 +162,7 @@ export default function ContactPage() {
           </h2>
           <p className="mb-5 mt-0 !text-white">{company.address}</p>
           <iframe
-            title="BizBein Technologies Zirakpur Location"
+            title="BizBein InfoTech Zirakpur Location"
             src={company.mapEmbedUrl}
             className="min-h-[320px] w-full flex-1 rounded-2xl border-2 border-[#f8b50e]"
             loading="lazy"

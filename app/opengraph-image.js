@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "BizBein Technologies | Websites & Digital Marketing";
+export const alt = "BizBein InfoTech | Websites & Digital Marketing";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,7 +22,7 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ fontSize: 28, fontWeight: 700, color: "#1e263d" }}>
-          BIZBEIN TECHNOLOGIES · ZIRAKPUR, PUNJAB
+          BIZBEIN INFOTECH · ZIRAKPUR, PUNJAB
         </div>
         <div style={{ fontSize: 64, fontWeight: 800, marginTop: 18, lineHeight: 1.1 }}>
           Websites & digital marketing that grow your business.

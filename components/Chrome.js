@@ -88,8 +88,8 @@ const moreLinks = [
 
 function Logo({ size = 36 }) {
   return (
-    <Link href="/" className="logo" aria-label="BizBein Technologies home">
-      <Image src="/images/bizbein-tech-logo.png" alt="BizBein Technologies" width={138} height={56} priority />
+    <Link href="/" className="logo" aria-label="BizBein InfoTech home">
+      <Image src="/images/bizbein-infotech-logo.png" alt="BizBein InfoTech" width={186} height={56} priority />
     </Link>
   );
 }
@@ -317,7 +317,7 @@ export function Footer() {
         <div className="ft-main">
           <div>
             <Link href="/" className="logo">
-              <Image src="/images/bizbein-tech-logo-light.png" alt="BizBein Technologies" width={158} height={64} />
+              <Image src="/images/bizbein-infotech-logo-light.png" alt="BizBein InfoTech" width={212} height={64} />
             </Link>
             <p>Websites &amp; digital marketing that grow your business.</p>
             <div className="foot-social">
