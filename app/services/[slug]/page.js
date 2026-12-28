@@ -79,11 +79,11 @@ export default function ServiceDetailPage({ params }) {
             {extra && <p className="m-0 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
             <p className="lead mx-auto">{service.summary}</p>
           </div>
-          <div>
+          <div className="lg:self-center">
             <img
-              src={banners[service.slug] ? `/images/screens/${service.slug}.jpg` : `/images/services/${service.slug}.jpg`}
+              src={`/images/screens/${service.slug}.jpg`}
               alt={banners[service.slug] ? `${service.title} demo screenshot` : ""}
-              className={`w-full rounded-2xl border border-[#d9ddea] shadow-[0_18px_36px_-22px_rgba(21,26,42,.45)] ${banners[service.slug] ? "h-auto" : "aspect-[16/9] object-cover"}`}
+              className="h-auto w-full rounded-2xl border border-[#f8b50e] shadow-[0_18px_36px_-22px_rgba(21,26,42,.45)]"
             />
           </div>
           <div id="enquiry" className="[&_h2]:!m-0 [&_h2]:!text-3xl [&_h2]:!leading-[44px] [&_.qq-intro]:!mt-2">
