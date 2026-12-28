@@ -1,3 +1,4 @@
+import CtaStrip from "../../../components/CtaStrip";
 import Faq from "../../../components/Faq";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -195,6 +196,10 @@ export default function ServiceDetailPage({ params }) {
         </ul>
       </section>
       {extra && <Faq items={extra.faqs} />}
+      <CtaStrip
+        title={`Need Help With ${service.title.replace(/ \(.*\)/, "")}?`}
+        text="Tell us what you need and we will send a clear plan and quote."
+      />
 
     </main>
   );

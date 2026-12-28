@@ -1,3 +1,4 @@
+import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
@@ -90,15 +91,14 @@ export default function InternshipsPage() {
 
       <Faq items={faqs} />
 
-      <section className="band">
-        <div className="wrap">
-          <div>
-            <h2>Want a full-time role?</h2>
-            <p>Many of our team started as interns.</p>
-          </div>
-          <Link className="btn white" href="/careers">View careers</Link>
-        </div>
-      </section>
+      <CtaStrip
+        title="Want a Full-Time Role?"
+        text="Many of our team started as interns."
+        href="/careers"
+        label="View Careers"
+        href2="/contact"
+        label2="Contact Us"
+      />
     </main>
   );
 }

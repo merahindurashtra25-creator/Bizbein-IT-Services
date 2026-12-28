@@ -1,3 +1,4 @@
+import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Image from "next/image";
@@ -42,15 +43,13 @@ export default function MousPage() {
       </section>
       <Faq items={faqs} />
 
-      <section className="band">
-        <div className="wrap">
-          <div>
-            <h2>Partner with us</h2>
-            <p>Colleges and training bodies can write to us to start an MoU.</p>
-          </div>
-          <Link className="btn white" href="/contact">Contact us</Link>
-        </div>
-      </section>
+      <CtaStrip
+        title="Partner With Us"
+        text="Colleges and training bodies can write to us to start an MoU."
+        label="Contact Us"
+        href2="/internships"
+        label2="View Internships"
+      />
     </main>
   );
 }

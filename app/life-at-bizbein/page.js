@@ -1,3 +1,4 @@
+import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Image from "next/image";
@@ -84,15 +85,14 @@ export default function LifePage() {
 
       <Faq items={faqs} />
 
-      <section className="band">
-        <div className="wrap">
-          <div>
-            <h2>Come build with us</h2>
-            <p>Jobs and internships are open now.</p>
-          </div>
-          <Link className="btn white" href="/careers">View careers</Link>
-        </div>
-      </section>
+      <CtaStrip
+        title="Come Build With Us"
+        text="Jobs and internships are open now."
+        href="/careers"
+        label="View Careers"
+        href2="/internships"
+        label2="View Internships"
+      />
     </main>
   );
 }

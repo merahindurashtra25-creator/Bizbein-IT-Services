@@ -271,15 +271,8 @@ export default function AboutPage() {
       <Faq items={faqs} />
 
       <CtaStrip
-        image="/images/cta-work.webp"
-        width={1810}
-        height={470}
-        title="Work with us"
+        title="Let’s Build Something Together"
         text="Tell us about your business and we will reply within one working day."
-        href="/contact"
-        label="Contact us"
-        Icon={Handshake}
-        points={["Website development", "Digital marketing", "SEO"]}
       />
     </main>
   );

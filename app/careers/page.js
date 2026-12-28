@@ -147,15 +147,12 @@ export default function CareersPage() {
       <Faq items={faqs} />
 
       <CtaStrip
-        image="/images/cta-intern.webp"
-        width={1754}
-        height={428}
-        title="Starting out?"
+        title="Starting Out in Your Career?"
         text="Our internship programme is the best way into the team."
         href="/internships"
-        label="View internships"
-        Icon={GraduationCap}
-        points={["Learn on the job", "Real projects", "Path into the team"]}
+        label="View Internships"
+        href2="/about"
+        label2="About Us"
       />
     </main>
   );

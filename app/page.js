@@ -1,3 +1,4 @@
+import CtaStrip from "../components/CtaStrip";
 import {
   FileCheck2,
   HeartHandshake,
@@ -274,30 +275,10 @@ export default function Home() {
       </section>
 
 
-      <section className="wrap hidden !pt-8 !pb-16 md:block">
-        <Link href="/contact" className="mx-auto block max-w-[900px] transition-transform hover:-translate-y-1 motion-reduce:transform-none">
-          <img
-            src="/images/cta-banner.webp"
-            alt="Ready to grow your business online? Website development, digital marketing and business growth. Tell us what you need and we will send a clear plan and quote. Get a free consultation."
-            width="1771"
-            height="367"
-            loading="lazy"
-            className="block h-auto w-full rounded-[24px]"
-          />
-        </Link>
-      </section>
-
-      <section className="band md:!hidden">
-        <div className="wrap">
-          <div>
-            <h2 className="dh"><span>Ready to grow your business online?</span></h2>
-            <p>Tell us what you need and we will send a clear plan and quote.</p>
-          </div>
-          <Link className="btn white" href="/contact">
-            Get a free consultation <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <CtaStrip
+        title="Ready to Grow Your Business Online?"
+        text="Let’s discuss your next digital project."
+      />
     </main>
   );
 }
