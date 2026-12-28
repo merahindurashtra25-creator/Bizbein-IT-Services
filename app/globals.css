@@ -1189,7 +1189,7 @@ body:not(:has(main.genz)) .hdr .logo img{height:46px}
 }
 
 /* ===== Home enquiry section ===== */
-.qs{background:var(--paper);padding:36px 20px;color:#10152a}
+.qs{background:#ecf2fa;padding:36px 20px;color:#10152a}
 .qs-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 body main .qs h2{margin:0;font:800 clamp(26px,3vw,40px)/1.2 var(--display);color:#10152a;text-align:left;border:0;padding:0}
 body main .qs>.qs-in>div>h2::before{display:none}
@@ -1200,7 +1200,7 @@ body main .qs>.qs-in>div>h2::after{content:"";display:block;position:static;widt
 .qs li:not(:last-child)::after{content:"";position:absolute;left:27px;top:58px;bottom:6px;width:3px;background:#c9cfdd}
 .qs h3{margin:0;font-size:21px;color:#10152a}
 .qs li p{margin:2px 0 0;font-size:15px}
-body main .qs form.qs-form{display:grid;gap:10px;width:100%;max-width:500px;margin:0 0 0 auto;box-sizing:border-box;padding:24px 28px;background:#fff;border:0!important;border-radius:16px;box-shadow:0 14px 34px -18px rgba(16,21,42,.3)}
+body main .qs form.qs-form{display:grid;gap:10px;width:100%;max-width:500px;margin:0 0 0 auto;box-sizing:border-box;padding:24px 28px;background:#fff;border:2px solid var(--saffron)!important;border-radius:16px;box-shadow:0 14px 34px -18px rgba(16,21,42,.3)}
 body main .qs .qs-form h2{font-size:28px;margin:0}
 body main .qs .qs-form h2::after{display:none}
 .qs-form .f{display:grid;gap:4px;margin:0;font-size:14px;font-weight:700}
