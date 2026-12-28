@@ -1,22 +1,9 @@
 import Faq from "../../../components/Faq";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Gif from "../../../components/Gif";
 import QuickQuote from "../../../components/QuickQuote";
 import { serviceExtras, serviceHighlights } from "../../../lib/serviceExtras";
 import { serviceCategories, services } from "../../../lib/data";
-
-const serviceGifs = {
-  "single-page-websites": "desktop",
-  "restaurant-hotel-websites": "heart",
-  "real-estate-websites": "sketch-browser",
-  "school-university-websites": "sketch-to-customer",
-  "multi-page-websites": "wordpress",
-  "ecommerce-websites": "api",
-  "instagram-handling": "wifi",
-  "seo": "spider",
-  "digital-marketing": "globe",
-};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -42,10 +29,9 @@ export default function ServiceDetailPage({ params }) {
           <div>
             {/* top padding and height match the quote box heading, so both titles share a line */}
             <div className="mb-4 flex items-start gap-4 lg:pt-[25px]">
-              {serviceGifs[service.slug] && <Gif name={serviceGifs[service.slug]} size={44} />}
-              <h1 className="h1 !m-0 !text-3xl sm:!text-4xl xl:!text-5xl !leading-[44px]">{service.title}</h1>
+              <h1 className="h1 !m-0 !text-3xl !font-semibold !leading-tight !tracking-[-0.01em] sm:!text-4xl xl:!text-[44px]">{service.title}</h1>
             </div>
-            {extra && <p className="text-xl font-bold text-[#1e263d]">{extra.tagline}</p>}
+            {extra && <p className="m-0 border-l-4 border-[#f8b50e] pl-3 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
             <p className="lead">{service.summary}</p>
             <img
               src={`/images/services/${service.slug}.jpg`}
