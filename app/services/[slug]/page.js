@@ -97,7 +97,7 @@ export default function ServiceDetailPage({ params }) {
           <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {serviceHighlights[service.slug].map(([title, text]) => (
               <li key={title} className="rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] overflow-hidden">
-                <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
+                <h3 className="!m-0 border-b-[3px] border-[#f8b50e] bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
                 <p className="m-0 p-5">{text}</p>
               </li>
             ))}
@@ -135,7 +135,7 @@ export default function ServiceDetailPage({ params }) {
           </div>
 
           <aside className="sidebox" aria-label="Service summary">
-            <h3 className="!-mx-[26px] !-mt-[26px] !mb-0 rounded-t-md bg-[#1e263d] px-[26px] py-4 !text-white">At a glance</h3>
+            <h3 className="!-mx-[26px] !-mt-[26px] !mb-0 rounded-t-md border-b-[3px] border-[#f8b50e] bg-[#1e263d] px-[26px] py-4 !text-white">At a glance</h3>
             <dl style={{ margin: 0 }}>
               <dt>Typical timeline</dt>
               <dd>{service.timeline}</dd>
