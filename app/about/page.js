@@ -185,7 +185,7 @@ export default function AboutPage() {
 
         <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-2">
           {members.map((member) => (
-            <li key={member.name} className="rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-6 text-center">
+            <li key={member.name} className="rounded-2xl border-2 border-[#f8b50e] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-6 text-center">
               <Image
                 src={member.photo}
                 alt={`${member.name}, ${member.role}`}
