@@ -272,7 +272,20 @@ export default function Home() {
       </section>
 
 
-      <section className="band">
+      <section className="wrap hidden py-12 md:block">
+        <Link href="/contact" className="block transition-transform hover:-translate-y-1 motion-reduce:transform-none">
+          <img
+            src="/images/cta-banner.webp"
+            alt="Ready to grow your business online? Website development, digital marketing and business growth. Tell us what you need and we will send a clear plan and quote. Get a free consultation."
+            width="2170"
+            height="454"
+            loading="lazy"
+            className="block h-auto w-full"
+          />
+        </Link>
+      </section>
+
+      <section className="band md:!hidden">
         <div className="wrap">
           <div>
             <h2 className="dh"><span>Ready to grow your business online?</span></h2>
