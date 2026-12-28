@@ -5,9 +5,9 @@ import Reveal from "./Reveal";
 import RecaptchaBox from "./RecaptchaBox";
 import { services } from "../lib/data";
 
-const EMPTY = { name: "", phone: "", type: "General enquiry" };
+const EMPTY = { name: "", email: "", phone: "", details: "", type: "General enquiry" };
 
-export default function QuickQuote({ source = "home", service = "" }) {
+export default function QuickQuote({ source = "home", service = "", detailed = false }) {
   const initial = service ? { ...EMPTY, type: service } : EMPTY;
   const [form, setForm] = useState(initial);
   const [token, setToken] = useState("");
@@ -27,7 +27,7 @@ export default function QuickQuote({ source = "home", service = "" }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, message: `Quote request from the ${source} page. Please call back.`, recaptchaToken: token }),
+        body: JSON.stringify({ ...form, message: form.details.trim() || `Quote request from the ${source} page. Please call back.`, recaptchaToken: token }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not send your request.");
@@ -40,6 +40,36 @@ export default function QuickQuote({ source = "home", service = "" }) {
       setToken("");
       setLoading(false);
     }
+  }
+
+  if (detailed) {
+    return (
+      <form className="card form qq-form qs-form" onSubmit={onSubmit}>
+        <h2 id="quote-title">Get a Free Quote</h2>
+        <label className="f">Full Name
+          <input required autoComplete="name" placeholder="Enter your full name" {...field("name")} />
+        </label>
+        <label className="f">Work Email
+          <input type="email" autoComplete="email" placeholder="Enter your work email" {...field("email")} />
+        </label>
+        <label className="f">Phone Number
+          <input required type="tel" autoComplete="tel" placeholder="Enter your phone number" {...field("phone")} />
+        </label>
+        <label className="f">Select Service
+          <select {...field("type")}>
+            <option value="General enquiry">Choose a service</option>
+            {services.map((s) => <option key={s.slug}>{s.title}</option>)}
+          </select>
+        </label>
+        <label className="f">Tell us about your project
+          <textarea rows={3} placeholder="Share a few details about your project" {...field("details")} />
+        </label>
+        <RecaptchaBox onVerify={setToken} />
+        <button className="btn" disabled={loading}>{loading ? "Sending..." : "Request a Quote"}</button>
+        {status.text && <p role="status" className={status.type === "err" ? "msg-err" : "msg-ok"}>{status.text}</p>}
+        <p className="qs-note">We’ll use your details to respond to your enquiry.</p>
+      </form>
+    );
   }
 
   return (

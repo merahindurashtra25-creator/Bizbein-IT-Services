@@ -1187,3 +1187,26 @@ body:not(:has(main.genz)) .hdr .logo img{height:46px}
 @media(min-width:981px){
   body:not(:has(main.genz)) .hdr .row{width:100%;max-width:none;margin:0;box-sizing:border-box;padding-inline:4vw}
 }
+
+/* ===== Home enquiry section ===== */
+.qs{background:#ecf2fa;padding:36px 20px;color:#10152a}
+.qs-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+body main .qs h2{margin:0;font:800 clamp(26px,3vw,40px)/1.2 var(--display);color:#10152a;text-align:left;border:0;padding:0}
+body main .qs>.qs-in>div>h2::before{display:none}
+body main .qs>.qs-in>div>h2::after{content:"";display:block;position:static;width:80px;height:4px;margin-top:14px;background:var(--saffron)}
+.qs ol{list-style:none;margin:28px 0 0;padding:0 0 0 14px;counter-reset:qs}
+.qs li{counter-increment:qs;position:relative;padding:2px 0 30px 92px;min-height:52px}
+.qs li::before{content:"0" counter(qs);position:absolute;left:0;top:0;display:grid;place-items:center;width:56px;height:52px;border-radius:10px;background:var(--saffron);font:800 22px var(--display)}
+.qs li:not(:last-child)::after{content:"";position:absolute;left:27px;top:58px;bottom:6px;width:3px;background:#c9cfdd}
+.qs h3{margin:0;font-size:21px;color:#10152a}
+.qs li p{margin:2px 0 0;font-size:15px}
+body main .qs form.qs-form{display:grid;gap:10px;width:100%;max-width:500px;margin:0 0 0 auto;box-sizing:border-box;padding:24px 28px;background:#fff;border:0!important;border-radius:16px;box-shadow:0 14px 34px -18px rgba(16,21,42,.3)}
+body main .qs .qs-form h2{font-size:28px;margin:0}
+body main .qs .qs-form h2::after{display:none}
+.qs-form .f{display:grid;gap:4px;margin:0;font-size:14px;font-weight:700}
+.qs-form :is(input,select,textarea){width:100%;box-sizing:border-box;margin:0;padding:9px 12px;font-size:14px;border-radius:8px;border:1px solid #c5cad8;background:#fff}
+.qs-form textarea{min-height:76px;resize:vertical}
+.qs-form .btn{justify-content:center;padding:12px;background:var(--saffron);border-color:var(--saffron);color:#10152a;font-size:16px}
+.qs-form p{margin:0}
+.qs-form .qs-note{text-align:center;font-size:12.5px;color:#3d465f}
+@media(max-width:860px){.qs-in{grid-template-columns:1fr;gap:24px}body main .qs form.qs-form{margin:0 auto;padding:20px}}

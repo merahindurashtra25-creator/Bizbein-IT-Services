@@ -60,25 +60,25 @@ export function Interactions() {
 }
 
 const STAGES = [
-  ["Plan", "We sketch your pages and agree the timeline."],
-  ["Build", "Your design takes shape, ready for phones."],
-  ["Get found", "SEO and Instagram bring people to the site."],
-  ["Get enquiries", "Visitors call, message or book."],
+  ["Discover", "Understand your business and goals."],
+  ["Design", "Plan the user experience."],
+  ["Develop", "Build and test your solution."],
+  ["Launch & Support", "Go live with ongoing assistance."],
 ];
 
 export function BuildShowcase() {
   return (
-    <section className="fx-build">
-      <div className="fx-build-in">
+    <section className="qs">
+      <div className="qs-in">
         <div>
-          <h2 className="dh"><span>From a sketch to your next customer</span></h2>
+          <h2>Let’s Turn Your Idea Into a Digital Experience</h2>
           <ol>
             {STAGES.map(([t, d]) => (
               <li key={t}><h3>{t}</h3><p>{d}</p></li>
             ))}
           </ol>
         </div>
-        <QuickQuote />
+        <QuickQuote detailed />
       </div>
     </section>
   );
