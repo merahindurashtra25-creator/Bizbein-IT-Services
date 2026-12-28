@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Gif from "../../components/Gif";
 import BgVideo from "../../components/BgVideo";
-import { awards, company, processSteps, team } from "../../lib/data";
+import { awards, company, team } from "../../lib/data";
 
 export const metadata = {
   title: "About Us",
@@ -24,6 +24,15 @@ const values = [
   ["Ongoing support", "We stay available after launch."],
 ];
 
+const clientSteps = [
+  ["1. You get in touch", "Send an enquiry through our website, or reach us by phone, email or WhatsApp."],
+  ["2. Free consultation", "We talk about your business, your customers, what you need and your budget."],
+  ["3. Plan and quote", "We send a clear written plan with the scope, timeline and price."],
+  ["4. Confirm the project", "Once you approve, we collect your logo, photos and content and get started."],
+  ["5. Design and build", "You see progress, share feedback and we refine the work with you."],
+  ["6. Launch and support", "We go live, show your team how to use it and stay available for help."],
+];
+
 const reasons = [
   ["One team", "Website, SEO, Instagram and ads handled in one place."],
   ["Built for your industry", "Options for restaurants, hotels, real estate, schools and online stores."],
@@ -32,7 +41,7 @@ const reasons = [
 
 function Cards({ items }) {
   return (
-    <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
+    <ul className={`m-0 grid list-none gap-5 p-0 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
       {items.map(([title, text]) => (
         <li key={title} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-5 text-center">
           <h3 className="!mb-2 !mt-0 !text-xl">{title}</h3>
@@ -83,7 +92,7 @@ export default function AboutPage() {
 
       <section className="wrap sec !pb-0">
         <h2 className="dh"><span>How we work</span></h2>
-        <Cards items={processSteps.map(([n, title, text]) => [`${Number(n)}. ${title}`, text])} />
+        <Cards items={clientSteps} />
       </section>
 
       <section className="wrap sec !pb-0">
