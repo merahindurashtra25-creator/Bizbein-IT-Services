@@ -194,15 +194,31 @@ export default function AboutPage() {
       </section>
 
       <section className="wrap sec">
-        <div className="grid overflow-hidden rounded-3xl border-2 border-[#1e263d] border-b-[8px] border-b-[#f8b50e] md:grid-cols-[1.4fr_1fr]">
-          <div className="bg-[#1e263d] p-7 sm:p-10">
-            <span className="mb-4 grid h-14 w-14 place-items-center rounded-xl bg-[#f8b50e] text-[#1e263d]">
-              <MapPin size={28} aria-hidden="true" />
-            </span>
-            <h2 className="!m-0 !text-white">Where we work</h2>
-            <p className="mb-6 mt-4 max-w-md text-lg !text-white">{company.address}</p>
+        <h2 className="dh"><span>Where we work</span></h2>
+        <div className="grid overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] md:grid-cols-[1fr_1.3fr]">
+          <div className="flex flex-col justify-center gap-6 p-6 sm:p-8">
+            <div className="flex gap-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
+                <MapPin size={22} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="!mb-1 !mt-0 !text-xl">Our office</h3>
+                <p className="m-0">{company.address}</p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
+                <Building2 size={22} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="!mb-1 !mt-0 !text-xl">Our group</h3>
+                {company.group.map((g) => (
+                  <p key={g} className="m-0">{g}</p>
+                ))}
+              </div>
+            </div>
             <a
-              className="btn"
+              className="btn justify-center"
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address)}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -210,14 +226,13 @@ export default function AboutPage() {
               Get directions
             </a>
           </div>
-          <ul className="m-0 flex list-none flex-col justify-center gap-4 p-7 sm:p-10">
-            {company.group.map((g) => (
-              <li key={g} className="flex items-center gap-3 rounded-xl border-2 border-[#1e263d] p-4 font-bold text-[#1e263d]">
-                <Building2 size={22} className="shrink-0" aria-hidden="true" />
-                {g}
-              </li>
-            ))}
-          </ul>
+          <iframe
+            title="Map showing the BizBein Technologies office"
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(company.address)}&z=15&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full min-h-[340px] w-full border-0 border-t-2 border-[#1e263d] md:border-l-2 md:border-t-0"
+          />
         </div>
       </section>
 
