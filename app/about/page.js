@@ -1,3 +1,5 @@
+import CtaStrip from "../../components/CtaStrip";
+import { Handshake } from "lucide-react";
 import Faq from "../../components/Faq";
 import Image from "next/image";
 import Link from "next/link";
@@ -268,17 +270,14 @@ export default function AboutPage() {
 
       <Faq items={faqs} />
 
-      <section className="band">
-        <div className="wrap">
-          <div>
-            <h2>Work with us</h2>
-            <p>Tell us about your business and we will reply within one working day.</p>
-          </div>
-          <Link className="btn white" href="/contact">
-            Contact us
-          </Link>
-        </div>
-      </section>
+      <CtaStrip
+        title="Work with us"
+        text="Tell us about your business and we will reply within one working day."
+        href="/contact"
+        label="Contact us"
+        Icon={Handshake}
+        points={["Website development", "Digital marketing", "SEO"]}
+      />
     </main>
   );
 }

@@ -1,3 +1,5 @@
+import CtaStrip from "../../components/CtaStrip";
+import { GraduationCap } from "lucide-react";
 import CareerForm from "../../components/CareerForm";
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
@@ -144,15 +146,14 @@ export default function CareersPage() {
 
       <Faq items={faqs} />
 
-      <section className="band">
-        <div className="wrap">
-          <div>
-            <h2>Starting out?</h2>
-            <p>Our internship programme is the best way into the team.</p>
-          </div>
-          <Link className="btn white" href="/internships">View internships</Link>
-        </div>
-      </section>
+      <CtaStrip
+        title="Starting out?"
+        text="Our internship programme is the best way into the team."
+        href="/internships"
+        label="View internships"
+        Icon={GraduationCap}
+        points={["Learn on the job", "Real projects", "Path into the team"]}
+      />
     </main>
   );
 }

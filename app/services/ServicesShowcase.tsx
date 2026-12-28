@@ -1,4 +1,6 @@
 "use client";
+import CtaStrip from "../../components/CtaStrip";
+import { Compass } from "lucide-react";
 
 import * as React from "react";
 import Link from "next/link";
@@ -114,17 +116,14 @@ export default function ServicesShowcase() {
 
       <PackagesFaq />
 
-      <section className="band">
-        <div className="wrap">
-          <div>
-            <h2 className="dh"><span>Not sure which service you need?</span></h2>
-            <p>Describe your business and we will suggest where to start.</p>
-          </div>
-          <Link className="btn white" href="/contact">
-            Talk to our team <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <CtaStrip
+        title="Not sure which service you need?"
+        text="Describe your business and we will suggest where to start."
+        href="/contact"
+        label="Talk to our team"
+        Icon={Compass}
+        points={["Free first call", "Written plan", "Clear pricing"]}
+      />
     </main>
   );
 }
