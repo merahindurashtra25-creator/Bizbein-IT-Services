@@ -86,6 +86,18 @@
 @media (max-width:600px){.plays{grid-template-columns:1fr}.play summary{min-height:110px}.icks li{grid-template-columns:1fr;gap:6px;font-size:19px}}
 @media (prefers-reduced-motion:reduce){.sticker,.track,.pop{animation:none}.pill,.play,.week li{transition:none}}
 
-/* Phone promo video */
-.videoSec { padding-top: 48px; }
-.phoneVideo { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 20px; }
+/* Video background for the hero. The video is shifted right so the phone clears the headline. */
+.hero { background: var(--cream); overflow: hidden; min-height: 640px; display: flex; align-items: center; }
+.bgVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateX(18%); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--cream) 30%, rgba(255, 243, 220, .8) 45%, transparent 62%); }
+.heroGrid { position: relative; z-index: 1; width: 100%; grid-template-columns: minmax(0, 560px); }
+.machineSec { padding-top: 64px; }
+.machineSec > div { max-width: 640px; margin: 0 auto; }
+
+/* On narrow screens the video sits above the text so both stay readable */
+@media (max-width: 900px) {
+  .hero { display: block; min-height: 0; padding-top: 0; }
+  .bgVideo { position: static; display: block; height: auto; aspect-ratio: 16 / 9; transform: none; margin-bottom: 40px; }
+  .hero::after { display: none; }
+  .heroGrid { grid-template-columns: minmax(0, 1fr); }
+}

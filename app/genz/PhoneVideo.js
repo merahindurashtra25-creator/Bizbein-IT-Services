@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import s from "./genz.module.css";
 
-// Autoplays muted; visitors can turn sound on with the controls.
+// Decorative hero background. Shows the poster if the visitor prefers reduced motion.
 export default function PhoneVideo() {
   const ref = useRef(null);
   useEffect(() => {
@@ -12,9 +12,9 @@ export default function PhoneVideo() {
     }
   }, []);
   return (
-    <video ref={ref} className={s.phoneVideo} width={640} height={360} muted loop playsInline controls
-      preload="metadata" poster="/videos/genz-phone.jpg"
-      aria-label="A phone showing BizBein social media posts, surrounded by likes and reactions">
+    <video ref={ref} className={s.bgVideo} muted loop playsInline
+      preload="auto" poster="/videos/genz-phone.jpg"
+      aria-hidden="true" tabIndex={-1}>
       <source src="/videos/genz-phone.mp4" type="video/mp4" />
     </video>
   );
