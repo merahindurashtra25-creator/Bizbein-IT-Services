@@ -5,6 +5,7 @@ import Hooks from "./Hooks";
 import VibeCheck from "./VibeCheck";
 import Captions from "./Captions";
 import PhoneVideo from "./PhoneVideo";
+import Sticker from "./Sticker";
 import s from "./genz.module.css";
 
 export const metadata = {
@@ -40,8 +41,6 @@ const icks = [
   ["Stuffing 5 slang words in one caption", "One, max. Otherwise it’s cringe"],
 ];
 
-const stickers = ["like", "cat", "grumpy", "hamster"];
-
 function Marquee({ words, reverse }) {
   return (
     <div className={`${s.marquee} ${reverse ? s.reverse : ""}`} aria-hidden="true">
@@ -58,13 +57,6 @@ export default function GenZPage() {
   return (
     <main className={s.page}>
       <section className={s.hero}>
-        {stickers.map((x) => (
-          <picture key={x} className={s.sticker} aria-hidden="true">
-            {/* still frame for visitors who prefer reduced motion */}
-            <source media="(prefers-reduced-motion: reduce)" srcSet={`/images/stickers/${x}.png`} />
-            <img src={`/images/stickers/${x}.${x === "hamster" ? "png" : "gif"}`} alt="" />
-          </picture>
-        ))}
         <div className={`wrap ${s.heroGrid}`}>
           <div>
             <p className={s.brand}>Socially Unhinged</p>
@@ -86,7 +78,10 @@ export default function GenZPage() {
       </section>
 
       <section id="plays" className={`wrap ${s.sec}`}>
-        <h2 className={s.h2}>Ideas that understood the assignment</h2>
+        <div className={s.headRow}>
+            <h2 className={s.h2}>Ideas that understood the assignment</h2>
+            <Sticker name="like" />
+          </div>
         <div className={s.plays}>
           {plays.map(([name, text]) => (
             <details key={name} className={s.play}>
@@ -113,12 +108,18 @@ export default function GenZPage() {
       </section>
 
       <section className={`wrap ${s.sec}`}>
-        <h2 className={s.h2}>Hooks that stop the scroll</h2>
+        <div className={s.headRow}>
+            <h2 className={s.h2}>Hooks that stop the scroll</h2>
+            <Sticker name="cat" />
+          </div>
         <Hooks />
       </section>
 
       <section className={`wrap ${s.sec}`}>
-        <h2 className={s.h2}>The ick list vs. the glow up</h2>
+        <div className={s.headRow}>
+            <h2 className={s.h2}>The ick list vs. the glow up</h2>
+            <Sticker name="grumpy" />
+          </div>
         <ul className={s.icks}>
           {icks.map(([bad, good]) => (
             <li key={bad}>
@@ -144,6 +145,7 @@ export default function GenZPage() {
 
       <section className={s.outro}>
         <div className="wrap">
+          <Sticker name="hamster" still />
           <h2 className={s.h2}>Too busy to be chronically online?</h2>
           <p>Say less. BizBein will handle your Insta, SEO and digital marketing while you run the actual business.</p>
           <Link href="/contact" className={s.pill}>Slide into our inbox</Link>

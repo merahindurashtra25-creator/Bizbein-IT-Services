@@ -3,7 +3,7 @@
 .page button{font-family:inherit}
 .page :is(a,button,select,summary):focus-visible{outline:3px solid var(--black);outline-offset:3px;box-shadow:0 0 0 6px var(--cream)}
 
-.hero{position:relative;background:var(--pink);padding:140px 0 150px}
+.hero{position:relative;background:var(--pink);padding:80px 0 96px}
 .heroGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 .brand{display:inline-block;background:var(--black);color:var(--cream);font-weight:800;font-size:22px;padding:8px 18px;border-radius:99px;transform:rotate(-3deg)}
 .page .title{font-size:clamp(46px,7vw,100px);line-height:.92;letter-spacing:-.045em;margin:20px 0}
@@ -84,12 +84,9 @@
 .machineSec { padding-top: 64px; }
 .machineSec > div { max-width: 640px; margin: 0 auto; }
 
-/* Image stickers around the hero */
-.sticker { position: absolute; z-index: 2; width: 120px; pointer-events: none; animation: float 4s ease-in-out infinite; }
+/* Stickers sit beside section headings, so they never cover text */
+.headRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
+.page .headRow .h2 { margin: 0; }
+.sticker { display: block; flex: none; width: clamp(72px, 14vw, 170px); }
 .sticker img { display: block; width: 100%; height: auto; }
-.sticker:nth-of-type(1) { top: 16px; left: 3%; rotate: -10deg; }
-.sticker:nth-of-type(2) { top: 8px; right: 4%; rotate: 8deg; animation-delay: -1s; }
-.sticker:nth-of-type(3) { bottom: 0; left: 46%; animation-delay: -2s; }
-.sticker:nth-of-type(4) { bottom: 8px; left: 4%; rotate: -6deg; animation-delay: -3s; }
-@media (max-width: 900px) { .sticker { width: 76px; } .hero { padding: 100px 0 110px; } }
-@media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
+.outro .sticker { margin: 0 auto 12px; }
