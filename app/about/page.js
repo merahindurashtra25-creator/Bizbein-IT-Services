@@ -1,8 +1,7 @@
 import Faq from "../../components/Faq";
 import Image from "next/image";
 import Link from "next/link";
-import { Code2, HeartHandshake, Layers, Lightbulb, Rocket, Users } from "lucide-react";
-import Gif from "../../components/Gif";
+import { Award, Building2, MapPin, Code2, HeartHandshake, Layers, Lightbulb, Rocket, Users } from "lucide-react";
 import BgVideo from "../../components/BgVideo";
 import { awards, company, team } from "../../lib/data";
 
@@ -172,33 +171,50 @@ export default function AboutPage() {
       </section>
 
       <section className="wrap sec">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-[#1e263d] p-6 sm:p-8">
-          <div>
-            <div className="gif-head">
-              <Gif name="globe" />
-              <h2>Where we work</h2>
-            </div>
-            <p className="lead !mb-0">{company.address}</p>
+        <div className="grid overflow-hidden rounded-3xl border-2 border-[#1e263d] border-b-[8px] border-b-[#f8b50e] md:grid-cols-[1.4fr_1fr]">
+          <div className="bg-[#1e263d] p-7 sm:p-10">
+            <span className="mb-4 grid h-14 w-14 place-items-center rounded-xl bg-[#f8b50e] text-[#1e263d]">
+              <MapPin size={28} aria-hidden="true" />
+            </span>
+            <h2 className="!m-0 !text-white">Where we work</h2>
+            <p className="mb-6 mt-4 max-w-md text-lg !text-white">{company.address}</p>
+            <a
+              className="btn"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get directions
+            </a>
           </div>
-          <ul className="tags">
+          <ul className="m-0 flex list-none flex-col justify-center gap-4 p-7 sm:p-10">
             {company.group.map((g) => (
-              <li key={g}>{g}</li>
+              <li key={g} className="flex items-center gap-3 rounded-xl border-2 border-[#1e263d] p-4 font-bold text-[#1e263d]">
+                <Building2 size={22} className="shrink-0" aria-hidden="true" />
+                {g}
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <h2>Recognition</h2>
-        <ul className="facts">
+        <h2 className="dh"><span>Recognition</span></h2>
+        <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
           {awards.map((a) => (
-            <li key={a.title} style={{ gridTemplateColumns: "200px 1fr" }}>
-              <strong>
-                {a.issuer}, {a.year}
-              </strong>
-              <span>
-                <b style={{ color: "var(--ink)" }}>{a.title}.</b> {a.detail}
-              </span>
+            <li key={a.title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e]">
+              <div className="flex items-center gap-4 bg-[#1e263d] px-6 py-5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
+                  <Award size={24} aria-hidden="true" />
+                </span>
+                <p className="m-0 font-bold !text-white">
+                  {a.issuer}, {a.year}
+                </p>
+              </div>
+              <div className="p-6">
+                <h3 className="!mb-2 !mt-0 !text-xl">{a.title}</h3>
+                <p className="m-0">{a.detail}</p>
+              </div>
             </li>
           ))}
         </ul>
