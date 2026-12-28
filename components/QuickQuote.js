@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { LayoutGrid, Phone, User } from "lucide-react";
 import Reveal from "./Reveal";
 import RecaptchaBox from "./RecaptchaBox";
 import { services } from "../lib/data";
@@ -44,16 +45,33 @@ export default function QuickQuote({ source = "home", service = "" }) {
   return (
     <Reveal delay={0.15}>
       <form className="card form qq-form" onSubmit={onSubmit}>
+        <div className="qq-head">
           <h2 id="quote-title">Get a free quote</h2>
           <p className="qq-intro">We will call you within one working day.</p>
-        <label className="f">Full name<input required autoComplete="name" {...field("name")} /></label>
-        <label className="f">Phone number<input required type="tel" autoComplete="tel" {...field("phone")} /></label>
+        </div>
+        <label className="f">
+          Full name
+          <span className="qq-field">
+            <User size={18} aria-hidden="true" />
+            <input required autoComplete="name" placeholder="Your name" {...field("name")} />
+          </span>
+        </label>
+        <label className="f">
+          Phone number
+          <span className="qq-field">
+            <Phone size={18} aria-hidden="true" />
+            <input required type="tel" autoComplete="tel" placeholder="10-digit mobile number" {...field("phone")} />
+          </span>
+        </label>
         <label className="f">
           Service
-          <select {...field("type")}>
-            <option>General enquiry</option>
-            {services.map((s) => <option key={s.slug}>{s.title}</option>)}
-          </select>
+          <span className="qq-field">
+            <LayoutGrid size={18} aria-hidden="true" />
+            <select {...field("type")}>
+              <option>General enquiry</option>
+              {services.map((s) => <option key={s.slug}>{s.title}</option>)}
+            </select>
+          </span>
         </label>
         <RecaptchaBox onVerify={setToken} />
         <button className="btn" disabled={loading} style={{ justifyContent: "center" }}>

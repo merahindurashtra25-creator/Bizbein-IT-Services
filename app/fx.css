@@ -64,3 +64,17 @@
 .fx-build .qq-form{border-top:0;box-shadow:0 12px 32px -16px #0d111b33}
 @media(max-width:860px){.fx-build{padding:44px 16px}}
 @media(max-width:480px){.fx-build ol{grid-template-columns:1fr}}
+
+/* Quote form: navy header, cream body, saffron base (home and services pages) */
+form.card.qq-form{--p:28px;padding:0 var(--p) var(--p);overflow:hidden;background:#faf8f3;border:2px solid #1e263d;border-bottom:8px solid var(--saffron);border-radius:18px;box-shadow:0 24px 48px -28px rgba(21,26,42,.5);translate:none;gap:14px}
+form.card.qq-form .qq-head{margin:0 calc(var(--p) * -1) 4px;padding:24px var(--p) 22px;background:#1e263d;text-align:left}
+form.card.qq-form h2{text-align:left;margin:0;color:#faf8f3;font-size:clamp(24px,2.2vw,30px);line-height:1.2;white-space:normal}
+form.card.qq-form h2::after{content:"";display:block;width:52px;height:4px;margin-top:10px;border-radius:2px;background:var(--saffron)}
+form.card.qq-form .qq-intro{margin:10px 0 0;color:#cacfe1;font-size:15px}
+form.card.qq-form .f{margin:0;gap:6px;font-size:14px;color:#1e263d}
+form.card.qq-form .qq-field{position:relative;display:block}
+form.card.qq-form .qq-field>svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:#58689d;pointer-events:none}
+form.card.qq-form .qq-field :is(input,select){padding:12px 14px 12px 42px;border:1.5px solid #c3c9de;border-radius:10px;background:#fff;font-weight:500}
+form.card.qq-form .qq-field input::placeholder{color:#6b7390;font-weight:400}
+form.card.qq-form .qq-field :is(input,select):focus{border-color:#1e263d;box-shadow:0 0 0 4px rgba(248,181,14,.45)}
+form.card.qq-form .btn{width:100%;margin-top:4px;padding-block:15px;border-radius:10px}
