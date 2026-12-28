@@ -3,18 +3,11 @@
 .page button{font-family:inherit}
 .page :is(a,button,select,summary):focus-visible{outline:3px solid var(--black);outline-offset:3px;box-shadow:0 0 0 6px var(--cream)}
 
-.hero{position:relative;background:var(--pink);padding:80px 0 96px}
+.hero{position:relative;background:var(--pink);padding:140px 0 150px}
 .heroGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 .brand{display:inline-block;background:var(--black);color:var(--cream);font-weight:800;font-size:22px;padding:8px 18px;border-radius:99px;transform:rotate(-3deg)}
 .page .title{font-size:clamp(46px,7vw,100px);line-height:.92;letter-spacing:-.045em;margin:20px 0}
 .sub{font-size:21px;font-weight:600;max-width:44ch;margin-bottom:28px}
-.sticker{position:absolute;z-index:2;pointer-events:none;background:var(--cream);border:2px solid var(--black);border-radius:99px;padding:6px 14px;font-size:28px;font-weight:800;box-shadow:4px 4px 0 var(--black);rotate:-10deg;animation:float 4s ease-in-out infinite}
-.sticker:nth-of-type(1){top:5%;left:3%}
-.sticker:nth-of-type(2){top:6%;left:46%;background:var(--lav);rotate:12deg;animation-delay:-1s}
-.sticker:nth-of-type(3){top:4%;right:4%;rotate:8deg;animation-delay:-2s}
-.sticker:nth-of-type(4){bottom:4%;left:8%;background:var(--orange);animation-delay:-3s}
-.sticker:nth-of-type(5){bottom:3%;left:50%;rotate:14deg;animation-delay:-1.5s}
-.sticker:nth-of-type(6){bottom:5%;right:5%;background:var(--lav);animation-delay:-2.5s}
 @keyframes float{50%{translate:0 -14px;scale:1.08}}
 
 .marquee{overflow:hidden;background:var(--black);color:var(--cream);border-block:3px solid var(--black);padding:14px 0;font-size:clamp(26px,4vw,44px);font-weight:800;white-space:nowrap}
@@ -82,7 +75,7 @@
 .outro{background:var(--lav);padding:88px 0;text-align:center}
 .outro p{font-size:21px;font-weight:600;max-width:52ch;margin:0 auto 28px}
 
-@media (max-width:900px){.heroGrid,.tools{grid-template-columns:1fr}.plays,.week{grid-template-columns:repeat(2,1fr)}.hooks{grid-template-columns:1fr}.sticker{font-size:18px}.sticker:nth-of-type(2),.sticker:nth-of-type(5){display:none}}
+@media (max-width:900px){.heroGrid,.tools{grid-template-columns:1fr}.plays,.week{grid-template-columns:repeat(2,1fr)}.hooks{grid-template-columns:1fr}}
 @media (max-width:600px){.plays{grid-template-columns:1fr}.play summary{min-height:110px}.icks li{grid-template-columns:1fr;gap:6px;font-size:19px}}
 @media (prefers-reduced-motion:reduce){.sticker,.track,.pop{animation:none}.pill,.play,.week li{transition:none}}
 
@@ -90,3 +83,13 @@
 .phoneVideo { display: block; width: 100%; max-width: 520px; justify-self: center; aspect-ratio: 1; object-fit: cover; background: var(--cream); border: 3px solid var(--black); border-radius: 28px; box-shadow: 10px 10px 0 var(--black); rotate: 2deg; }
 .machineSec { padding-top: 64px; }
 .machineSec > div { max-width: 640px; margin: 0 auto; }
+
+/* Image stickers around the hero */
+.sticker { position: absolute; z-index: 2; width: 120px; pointer-events: none; animation: float 4s ease-in-out infinite; }
+.sticker img { display: block; width: 100%; height: auto; }
+.sticker:nth-of-type(1) { top: 16px; left: 3%; rotate: -10deg; }
+.sticker:nth-of-type(2) { top: 8px; right: 4%; rotate: 8deg; animation-delay: -1s; }
+.sticker:nth-of-type(3) { bottom: 0; left: 46%; animation-delay: -2s; }
+.sticker:nth-of-type(4) { bottom: 8px; left: 4%; rotate: -6deg; animation-delay: -3s; }
+@media (max-width: 900px) { .sticker { width: 76px; } .hero { padding: 100px 0 110px; } }
+@media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }

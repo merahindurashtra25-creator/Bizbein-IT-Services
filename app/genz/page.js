@@ -40,7 +40,7 @@ const icks = [
   ["Stuffing 5 slang words in one caption", "One, max. Otherwise it’s cringe"],
 ];
 
-const stickers = ["🔥", "👀", "💅", "✨ no cap", "😭", "slay 💖"];
+const stickers = ["like", "cat", "grumpy", "hamster"];
 
 function Marquee({ words, reverse }) {
   return (
@@ -59,7 +59,11 @@ export default function GenZPage() {
     <main className={s.page}>
       <section className={s.hero}>
         {stickers.map((x) => (
-          <span key={x} className={s.sticker} aria-hidden="true">{x}</span>
+          <picture key={x} className={s.sticker} aria-hidden="true">
+            {/* still frame for visitors who prefer reduced motion */}
+            <source media="(prefers-reduced-motion: reduce)" srcSet={`/images/stickers/${x}.png`} />
+            <img src={`/images/stickers/${x}.${x === "hamster" ? "png" : "gif"}`} alt="" />
+          </picture>
         ))}
         <div className={`wrap ${s.heroGrid}`}>
           <div>
