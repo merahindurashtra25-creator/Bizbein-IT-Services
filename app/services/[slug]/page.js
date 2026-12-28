@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gif from "../../../components/Gif";
 import QuickQuote from "../../../components/QuickQuote";
-import { serviceExtras } from "../../../lib/serviceExtras";
+import { serviceExtras, serviceHighlights } from "../../../lib/serviceExtras";
 import { serviceCategories, services } from "../../../lib/data";
 
 const serviceGifs = {
@@ -58,6 +58,20 @@ export default function ServiceDetailPage({ params }) {
           </div>
         </div>
       </section>
+
+      {serviceHighlights[service.slug] && (
+        <section className="wrap sec !pb-0">
+          <h2>{service.category === "marketing" ? "What we work on" : "What your website can include"}</h2>
+          <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceHighlights[service.slug].map(([title, text]) => (
+              <li key={title} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-5">
+                <h3 className="!mb-2 !mt-0 !text-xl">{title}</h3>
+                <p className="m-0">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="wrap sec">
         <div className="detail">
