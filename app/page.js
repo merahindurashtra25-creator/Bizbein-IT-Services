@@ -88,7 +88,7 @@ export default function Home() {
   return (
     <main className="home">
       <section className="home-ai">
-        <img className="home-hero-img" src="/images/home-hero-banner.jpg" alt="Two colleagues reviewing a home store website on a desktop screen and phone" width={1671} height={672} fetchPriority="high" />
+        <img className="home-hero-img" src="/images/home-hero-banner.jpg" alt="Two colleagues reviewing a home store website on a desktop screen and phone" width={1344} height={540} fetchPriority="high" />
         <div className="wrap">
           <div className="hero-copy">
             <h1>{"Website design & development company in Chandigarh.".split(" ").map((w, i) => (
