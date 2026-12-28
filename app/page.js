@@ -1,4 +1,8 @@
 import {
+  FileCheck2,
+  HeartHandshake,
+  Search,
+  Smartphone,
   ArrowRight,
   BarChart3,
   Code2,
@@ -15,7 +19,6 @@ import TechBackdrop from "../components/TechBackdrop";
 import { BuildShowcase } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
 import Reveal from "../components/Reveal";
-import Gif from "../components/Gif";
 import { processSteps, services, stats } from "../lib/data";
 import { serviceIcons } from "../lib/icons";
 import WorkShowcase from "../components/WorkShowcase";
@@ -225,22 +228,22 @@ export default function Home() {
           </div>
           <InView className="facts-wrap"><ul className="facts with-gifs">
             <li>
-              <Gif name="policy" />
+              <span className="emo" aria-hidden="true"><FileCheck2 size={30} /></span>
               <strong>Written plan first</strong>
               <span>Every project starts with a free call and a plan with timeline and pricing.</span>
             </li>
             <li>
-              <Gif name="wifi" />
+              <span className="emo" aria-hidden="true"><Smartphone size={30} /></span>
               <strong>Built for phones</strong>
               <span>Mobile-first design with click-to-call, WhatsApp and enquiry forms.</span>
             </li>
             <li>
-              <Gif name="spider" />
+              <span className="emo" aria-hidden="true"><Search size={30} /></span>
               <strong>Found on Google</strong>
               <span>Page titles, meta tags, sitemap and schema markup come with multi-page sites.</span>
             </li>
             <li>
-              <Gif name="heart" />
+              <span className="emo" aria-hidden="true"><HeartHandshake size={30} /></span>
               <strong>Support after launch</strong>
               <span>Go-live, training for your team and ongoing support.</span>
             </li>

@@ -82,3 +82,8 @@ form.card.qq-form .btn{width:100%;margin-top:4px;padding-block:15px;border-radiu
 /* Thin yellow frames */
 .fx-build ol li,form.card.qq-form{border:2px solid #f8b50e!important}
 .demo-grid>*{border:2px solid #f8b50e!important}
+
+/* Theme-coloured icons in "What you can expect" */
+.emo{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#f8b50e;color:#1e263d;box-shadow:4px 4px 0 #1e263d}
+@media(prefers-reduced-motion:no-preference){.emo svg{animation:emo-bob 2.4s ease-in-out infinite}}
+@keyframes emo-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-6deg)}}
