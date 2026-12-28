@@ -14,7 +14,6 @@ import {
 import Link from "next/link";
 import { CountUp, InView } from "../components/Anim";
 import { Handshake, Building2, LayoutGrid } from "lucide-react";
-import BgVideo from "../components/BgVideo";
 import TechBackdrop from "../components/TechBackdrop";
 import { BuildShowcase } from "../components/Fx";
 import RevealWords from "../components/RevealWords";
@@ -85,7 +84,7 @@ export default function Home() {
   return (
     <main className="home">
       <section className="home-ai">
-        <BgVideo name="home-growth" />
+        <img className="home-hero-img" src="/images/home-hero-banner.jpg" alt="Two colleagues reviewing a home store website on a desktop screen and phone" width={1671} height={672} fetchPriority="high" />
         <div className="wrap">
           <div className="hero-copy">
             <h1>{"Website design & development company in Chandigarh.".split(" ").map((w, i) => (
