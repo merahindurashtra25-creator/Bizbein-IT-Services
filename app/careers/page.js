@@ -2,8 +2,8 @@ import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
 import MascotWidget from "../../components/MascotWidget";
-import { ArrowRight } from "lucide-react";
-import { CountUp, InView } from "../../components/Anim";
+import { ArrowRight, Award, CalendarCheck, Clock, Rocket } from "lucide-react";
+import { CountUp } from "../../components/Anim";
 import { company } from "../../lib/data";
 import { careerRoles, hiringSteps, perks } from "../../lib/more-data";
 
@@ -18,23 +18,27 @@ const faqs = [
   ["Where can I ask about a role?", "Email info@bizbein.com with your resume and the role you are interested in."],
 ];
 
+const perkIcons = [Rocket, Clock, CalendarCheck, Award];
+
 export default function CareersPage() {
   return (
     <main className="careers">
-      <section className="phero">
+      <section className="phero !py-5">
         <Network />
-        <div className="wrap career-hero">
+        <div className="wrap flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
           <div>
-          <h1 className="h1 dh"><span>Careers at BizBein</span></h1>
-          <p className="lead">
-            Join a small, friendly team in Zirakpur building websites and growing businesses online.
-          </p>
-          <div className="cta">
-            <a className="btn" href="#openings">See open roles</a>
-            <Link className="btn ghost" href="/life-at-bizbein">Life at BizBein</Link>
+            <h1 className="h1 !m-0 !text-3xl sm:!text-4xl">Careers at BizBein</h1>
+            <p className="lead !mb-4 !mt-2">
+              Join a small, friendly team in Zirakpur building websites and growing businesses online.
+            </p>
+            <div className="cta !mt-0 justify-center md:justify-start">
+              <a className="btn" href="#openings">See open roles</a>
+              <Link className="btn ghost" href="/life-at-bizbein">Life at BizBein</Link>
+            </div>
           </div>
+          <div className="[&>div]:!py-0 [&_[role=button]]:!w-32">
+            <MascotWidget />
           </div>
-          <MascotWidget />
         </div>
       </section>
 
@@ -42,25 +46,27 @@ export default function CareersPage() {
         <h2 className="dh"><span>
           Open positions <span className="count-pill"><CountUp value={String(careerRoles.length)} /></span></span>
         </h2>
-        <InView className="jobs">
+        <ul className="m-0 grid list-none gap-4 p-0">
           {careerRoles.map((r) => (
-            <article className="job" key={r.id}>
-              <h3>{r.title}</h3>
-              <p>{r.summary}</p>
-              <ul className="tags">
-                <li>{r.type}</li>
-                <li>{r.location}</li>
-                <li>{r.experience}</li>
-              </ul>
+            <li key={r.id} className="flex flex-col items-start justify-between gap-4 rounded-2xl border-2 border-l-[8px] border-[#1e263d] border-l-[#f8b50e] p-6 md:flex-row md:items-center">
+              <div>
+                <h3 className="!mb-1 !mt-0 !text-xl">{r.title}</h3>
+                <p className="mb-3 mt-0">{r.summary}</p>
+                <ul className="tags !m-0">
+                  <li>{r.type}</li>
+                  <li>{r.location}</li>
+                  <li>{r.experience}</li>
+                </ul>
+              </div>
               <a
-                className="btn sm"
+                className="btn shrink-0"
                 href={`mailto:${company.email}?subject=${encodeURIComponent("Application: " + r.title)}`}
               >
                 Apply <ArrowRight size={16} aria-hidden="true" />
               </a>
-            </article>
+            </li>
           ))}
-        </InView>
+        </ul>
         <p style={{ marginTop: 24, color: "var(--mut)", textAlign: "center" }}>
           Do not see your role? Send your resume to <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a> and we will keep it on file.
         </p>
@@ -68,24 +74,35 @@ export default function CareersPage() {
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <h2 className="dh"><span>Why work with us</span></h2>
-        <InView as="ul" className="facts">
-          {perks.map(([t, d]) => (
-            <li key={t}><strong>{t}</strong><span>{d}</span></li>
-          ))}
-        </InView>
+        <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {perks.map(([t, d], i) => {
+            const Icon = perkIcons[i % perkIcons.length];
+            return (
+              <li key={t} className="rounded-2xl border-2 border-b-[6px] border-[#1e263d] border-b-[#f8b50e] p-6 text-center">
+                <span className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="!mb-2 !mt-0 !text-lg">{t}</h3>
+                <p className="m-0">{d}</p>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <h2 className="dh"><span>How we hire</span></h2>
-        <InView className="steps">
-          {hiringSteps.map(([n, t, d]) => (
-            <div className="step" key={n}>
-              <b>{n}</b>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </div>
-          ))}
-        </InView>
+        <div className="rounded-3xl bg-[#1e263d] p-6 sm:p-10">
+          <h2 className="!mb-8 !mt-0 text-center !text-white">How we hire</h2>
+          <ol className="m-0 grid list-none gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {hiringSteps.map(([n, t, d]) => (
+              <li key={n} className="border-t-4 border-[#f8b50e] pt-4">
+                <b className="text-2xl text-[#f8b50e]">{n}</b>
+                <h3 className="!mb-2 !mt-1 !text-lg !text-white">{t}</h3>
+                <p className="m-0 !text-white">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <Faq items={faqs} />
