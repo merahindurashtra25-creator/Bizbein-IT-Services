@@ -1,3 +1,4 @@
+import CareerForm from "../../components/CareerForm";
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
@@ -33,6 +34,7 @@ export default function CareersPage() {
             </p>
             <div className="cta !mt-0 justify-center md:justify-start">
               <a className="btn" href="#openings">See open roles</a>
+              <a className="btn ghost" href="#enquiry">Send an enquiry</a>
               <Link className="btn ghost" href="/life-at-bizbein">Life at BizBein</Link>
             </div>
           </div>
@@ -70,6 +72,11 @@ export default function CareersPage() {
         <p style={{ marginTop: 24, color: "var(--mut)", textAlign: "center" }}>
           Do not see your role? Send your resume to <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a> and we will keep it on file.
         </p>
+      </section>
+
+      <section className="wrap sec" id="enquiry" style={{ paddingTop: 0 }}>
+        <h2 className="dh"><span>Career enquiry</span></h2>
+        <CareerForm />
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>

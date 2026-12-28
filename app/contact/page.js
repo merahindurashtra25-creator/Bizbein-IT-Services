@@ -2,6 +2,7 @@
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import { useEffect, useState } from "react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import MascotWidget from "../../components/MascotWidget";
 import RecaptchaBox from "../../components/RecaptchaBox";
 import { company, services } from "../../lib/data";
@@ -13,6 +14,11 @@ const faqs = [
 ];
 
 export default function ContactPage() {
+  const methods = [
+    [Phone, "Call us", company.phone, `tel:${company.phone.replace(/[^+\d]/g, "")}`],
+    [MessageCircle, "WhatsApp", "Chat with us", `https://wa.me/${company.whatsapp}`],
+    [Mail, "Email", company.email, `mailto:${company.email}`],
+  ];
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -57,49 +63,40 @@ export default function ContactPage() {
 
   return (
     <main>
-      <section className="phero">
+      <section className="phero !py-5">
         <Network />
-        <div className="wrap with-art">
+        <div className="wrap flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
           <div>
-            <h1 className="h1">Contact us</h1>
-            <p className="lead">
+            <h1 className="h1 !m-0 !text-3xl sm:!text-4xl">Contact us</h1>
+            <p className="lead !mb-0 !mt-2">
               Tell us about your website or marketing requirement. We reply within one working day.
             </p>
           </div>
-          <MascotWidget
-            src="/images/mimo-support.png"
-            alt="Mimo Support Mascot"
-            initialBubble="Need help?"
-          />
+          <div className="[&>div]:!py-0 [&_[role=button]]:!w-32">
+            <MascotWidget src="/images/mimo-support.png" alt="Mimo Support Mascot" initialBubble="Need help?" />
+          </div>
         </div>
       </section>
 
-      <section className="wrap sec two">
-        <div>
-          <h2 style={{ fontSize: 28 }}>Reach us directly</h2>
-          <ul className="contact-list">
-            <li>
-              <b>Office</b>
-              <span>{company.address}</span>
+      <section className="wrap sec !pb-0">
+        <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
+          {methods.map(([Icon, label, value, href]) => (
+            <li key={label}>
+              <a href={href} className="flex h-full items-center gap-4 rounded-2xl border-2 border-b-[6px] border-[#1e263d] border-b-[#f8b50e] p-5 no-underline">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <span>
+                  <b className="block text-lg text-[#1e263d]">{label}</b>
+                  <span className="text-[#1e263d]">{value}</span>
+                </span>
+              </a>
             </li>
-            <li>
-              <b>Email</b>
-              <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a>
-            </li>
-            <li>
-              <b>Phone / WhatsApp</b>
-              <span>{company.phone}</span>
-            </li>
-          </ul>
-          <iframe
-            title="BizBein Technologies Zirakpur Location"
-            src={company.mapEmbedUrl}
-            className="map-frame"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
+          ))}
+        </ul>
+      </section>
 
+      <section className="wrap sec grid items-stretch gap-6 lg:grid-cols-[1.2fr_1fr]">
         <form className="card form" onSubmit={onSubmit} aria-label="Contact form">
           <h2 style={{ fontSize: 28, marginBottom: 4 }}>Send us a message</h2>
           <label className="f">
@@ -158,6 +155,20 @@ export default function ContactPage() {
             </p>
           )}
         </form>
+
+        <div className="flex flex-col rounded-3xl bg-[#1e263d] p-6 sm:p-8">
+          <h2 className="!mb-4 !mt-0 flex items-center gap-2 !text-white">
+            <MapPin size={24} className="text-[#f8b50e]" aria-hidden="true" /> Visit our office
+          </h2>
+          <p className="mb-5 mt-0 !text-white">{company.address}</p>
+          <iframe
+            title="BizBein Technologies Zirakpur Location"
+            src={company.mapEmbedUrl}
+            className="min-h-[320px] w-full flex-1 rounded-2xl border-2 border-[#f8b50e]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </section>
       <Faq items={faqs} ask={false} />
 
