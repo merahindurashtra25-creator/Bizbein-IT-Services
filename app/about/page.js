@@ -36,6 +36,11 @@ const reasons = [
   [HeartHandshake, "Long-term support", "Help after launch, including training for your team."],
 ];
 
+const offerings = [
+  ["Websites we build", ["Single-page", "Multi-page", "Restaurant and hotel", "Real estate", "E-commerce", "School and university"]],
+  ["Growth after launch", ["Instagram handling", "SEO", "Digital marketing"]],
+];
+
 function Cards({ items }) {
   return (
     <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
@@ -50,6 +55,8 @@ function Cards({ items }) {
 }
 
 export default function AboutPage() {
+  const [founder, ...members] = team;
+
   return (
     <main>
       <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
@@ -63,27 +70,47 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="wrap sec !pb-0 text-center">
+      <section className="wrap sec !pb-0">
         <h2 className="dh"><span>Who we are</span></h2>
-        <div className="mx-auto max-w-3xl">
-          <p className="lead mx-auto">
-            BizBein Technologies provides website and digital marketing services that help businesses
-            get found, look credible and win more enquiries.
-          </p>
-          <p>
-            We design and build single-page, multi-page, restaurant and hotel, real estate, e-commerce
-            and school or university websites. Once you are online, we help you grow through Instagram
-            handling, SEO and digital marketing. Whether you are starting out or already established, we
-            plan the work around your goals and explain it in plain language.
-          </p>
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="lead !mt-0">
+              BizBein Technologies provides website and digital marketing services that help businesses
+              get found, look credible and win more enquiries.
+            </p>
+            <p>
+              Whether you are starting out or already established, we plan the work around your goals
+              and explain it in plain language.
+            </p>
+            {offerings.map(([label, items]) => (
+              <div key={label} className="mt-6">
+                <h3 className="!mb-3 !mt-0 !text-lg">{label}</h3>
+                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                  {items.map((item) => (
+                    <li key={item} className="rounded-full border-2 border-[#1e263d] px-4 py-1 text-[15px] font-semibold text-[#1e263d]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <img
+            src="/images/hero-dev.jpg"
+            alt=""
+            loading="lazy"
+            className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[10px_10px_0_#f8b50e]"
+          />
         </div>
       </section>
 
       <section className="wrap sec !pb-0">
-        <h2 className="dh"><span>Our mission</span></h2>
-        <p className="lead mx-auto text-center">
-          To help businesses grow online with websites and marketing that are simple to understand and built to get enquiries.
-        </p>
+        <div className="rounded-3xl bg-[#1e263d] px-6 py-12 text-center sm:px-12">
+          <h2 className="!m-0 !text-[#f8b50e]">Our mission</h2>
+          <p className="mx-auto mb-0 mt-4 max-w-3xl text-2xl font-semibold leading-snug !text-white sm:text-3xl">
+            To help businesses grow online with websites and marketing that are simple to understand and built to get enquiries.
+          </p>
+        </div>
       </section>
 
       <section className="wrap sec !pb-0">
@@ -106,52 +133,56 @@ export default function AboutPage() {
         </ul>
       </section>
 
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>Leadership and team</span></h2>
+
+        <article className="grid items-center gap-8 rounded-3xl bg-[#1e263d] p-6 text-center sm:p-10 md:grid-cols-[260px_1fr] md:text-left">
+          <Image
+            src={founder.photo}
+            alt={`${founder.name}, ${founder.role}`}
+            width={260}
+            height={260}
+            className="mx-auto aspect-square w-full max-w-[260px] rounded-2xl border-4 border-[#f8b50e] object-cover"
+          />
+          <div>
+            <h3 className="!m-0 !text-3xl !text-white">{founder.name}</h3>
+            <p className="mb-4 mt-1 font-bold !text-[#f8b50e]">{founder.role}</p>
+            <p className="m-0 !text-white">{founder.bio}</p>
+          </div>
+        </article>
+
+        <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-2">
+          {members.map((member) => (
+            <li key={member.name} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-6 text-center">
+              <Image
+                src={member.photo}
+                alt={`${member.name}, ${member.role}`}
+                width={144}
+                height={144}
+                className="mx-auto h-36 w-36 rounded-full border-4 border-[#f8b50e] object-cover"
+              />
+              <h3 className="!mb-0 !mt-4 !text-2xl">{member.name}</h3>
+              <p className="mb-3 mt-1 font-bold text-[#1e263d]">{member.role}</p>
+              <p className="m-0">{member.bio}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="wrap sec">
-        <div className="two">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border-2 border-[#1e263d] p-6 sm:p-8">
           <div>
             <div className="gif-head">
               <Gif name="globe" />
               <h2>Where we work</h2>
             </div>
-            <p className="lead">{company.address}</p>
-            <ul className="tags" style={{ marginTop: 20 }}>
-              {company.group.map((g) => (
-                <li key={g}>{g}</li>
-              ))}
-            </ul>
+            <p className="lead !mb-0">{company.address}</p>
           </div>
-          <div>
-            <h2>Leadership and team</h2>
-            {team.map((member) => (
-              <div
-                key={member.name}
-                style={{ display: "grid", gridTemplateColumns: "104px 1fr", gap: 20, padding: "22px 0", borderTop: "1px solid var(--line)" }}
-              >
-                {member.photo ? (
-                  <Image
-                    src={member.photo}
-                    alt={`${member.name}, ${member.role}`}
-                    width={104}
-                    height={104}
-                    className="avatar"
-                  />
-                ) : (
-                  <div
-                    className="avatar"
-                    aria-hidden="true"
-                    style={{ width: 104, height: 104, display: "grid", placeItems: "center", fontSize: 32, fontWeight: 700, color: "var(--saffron-ink)" }}
-                  >
-                    {member.name.split(" ").map((w) => w[0]).join("")}
-                  </div>
-                )}
-                <div>
-                  <h3 style={{ marginBottom: 2 }}>{member.name}</h3>
-                  <p style={{ color: "var(--saffron-ink)", fontWeight: 700, margin: "0 0 6px" }}>{member.role}</p>
-                  {member.bio && <p style={{ color: "var(--mut)", marginBottom: 8 }}>{member.bio}</p>}
-                </div>
-              </div>
+          <ul className="tags">
+            {company.group.map((g) => (
+              <li key={g}>{g}</li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

@@ -31,6 +31,15 @@ export default function ServiceDetailPage({ params }) {
             {extra && <p className="m-0 text-lg font-medium text-[#1e263d]">{extra.tagline}</p>}
             <p className="lead mx-auto">{service.summary}</p>
           </div>
+          {service.slug === "restaurant-hotel-websites" && (
+            <img
+              src="/images/restaurant-banner.jpg"
+              alt="Sample restaurant homepage banner for The Saffron Terrace, with a plated dish and table booking buttons"
+              width={1536}
+              height={382}
+              className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[8px_8px_0_#f8b50e] lg:col-span-2"
+            />
+          )}
           <div>
             <img
               src={`/images/services/${service.slug}.jpg`}
