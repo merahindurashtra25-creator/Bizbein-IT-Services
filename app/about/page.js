@@ -31,6 +31,22 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="wrap sec !pb-0 text-center">
+        <h2 className="dh"><span>Who we are</span></h2>
+        <div className="mx-auto max-w-3xl">
+          <p className="lead mx-auto">
+            BizBein Technologies provides website and digital marketing services that help businesses
+            get found, look credible and win more enquiries.
+          </p>
+          <p>
+            We design and build single-page, multi-page, restaurant and hotel, real estate, e-commerce
+            and school or university websites. Once you are online, we help you grow through Instagram
+            handling, SEO and digital marketing. Whether you are starting out or already established, we
+            plan the work around your goals and explain it in plain language.
+          </p>
+        </div>
+      </section>
+
       <section className="wrap sec">
         <div className="two">
           <div>
