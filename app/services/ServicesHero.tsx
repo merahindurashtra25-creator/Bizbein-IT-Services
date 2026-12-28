@@ -12,7 +12,7 @@ const SEASONS = [
   ["Summer", "#212944", "#f8b50e66", "#f8b50e", "dot"],
   ["Monsoon", "#202842", "#1b2137", "#99a4c6", "rain"],
   ["Autumn", "#5a2442", "#f8b50e66", "#e0662a", "leaf"],
-  ["Winter", "#1d243a", "#222a45", "#faf8f3", "snow"],
+  ["Winter", "#1d243a", "#222a45", "#fff6e9", "snow"],
 ];
 const image = (slug: string) => `/images/services/${slug}.jpg`;
 

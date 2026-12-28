@@ -1,6 +1,6 @@
-.section { height: 520vh; background: #faf8f3; color: #1e263d; }
+.section { height: 520vh; background: #fff6e9; color: #1e263d; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-  background: #faf8f3; }
+  background: #fff6e9; }
 .canvas { position: absolute; inset: 0; touch-action: pan-y; user-select: none; cursor: grab; }
 .head { position: absolute; z-index: 1; top: 100px; left: 6vw; pointer-events: none; }
 .title { margin: 0; color: #1e263d; }
@@ -11,7 +11,7 @@
 .foot { position: absolute; z-index: 1; left: 6vw; right: 6vw; bottom: 80px; display: flex;
   justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 .foot p { margin: 0; font-size: clamp(1.2rem, 3vw, 2.2rem); font-weight: 700; }
-.flat { background: #faf8f3; color: #1e263d; padding: 72px 6vw; }
+.flat { background: #fff6e9; color: #1e263d; padding: 72px 6vw; }
 .flat .stage { position: static; height: auto; background: none; }
 .flat .head, .flat .foot { position: static; }
 .grid { list-style: none; padding: 0; display: grid; gap: 20px; margin: 32px 0;
