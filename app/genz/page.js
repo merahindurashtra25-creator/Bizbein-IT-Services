@@ -40,6 +40,15 @@ const icks = [
   ["Stuffing 5 slang words in one caption", "One, max. Otherwise it’s cringe"],
 ];
 
+const socials = [
+  ["Content calendar", "Your month, planned. No more 9 pm “what do we post today?” panic."],
+  ["Reels, posts & stories", "We design and schedule them, with captions and hashtags that make sense."],
+  ["Comments & DMs", "We reply so your audience never feels ghosted."],
+  ["Meta & Google ads", "Put budget behind what works and reach people likely to buy."],
+  ["Landing pages & tracking", "See which ad actually brought the enquiry. Receipts, not vibes."],
+  ["Monthly report", "Reach, engagement, followers and leads, in plain language."],
+];
+
 function Marquee({ words, reverse }) {
   return (
     <div className={`${s.marquee} ${reverse ? s.reverse : ""}`} aria-hidden="true">
@@ -125,6 +134,22 @@ export default function GenZPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className={`wrap ${s.sec}`}>
+        <h2 className={s.h2}>Your socials, handled</h2>
+        <div className={s.plays}>
+          {socials.map(([name, text]) => (
+            <div key={name} className={s.play}>
+              <div className={s.cardHead}><h3>{name}</h3></div>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <p className={s.cta}>
+          <Link href="/services/instagram-handling" className={s.pill}>Instagram handling</Link>
+          <Link href="/services/digital-marketing" className={s.pill}>Digital marketing</Link>
+        </p>
       </section>
 
       <section className={s.toolBand}>

@@ -91,3 +91,6 @@
 .hookBand { background: var(--orange); border-block: 3px solid var(--black); }
 .hookBand .hooks li { background: var(--cream); box-shadow: 6px 6px 0 var(--black); }
 .toolBand { background: var(--pink); border-top: 3px solid var(--black); }
+
+.cardHead{padding:24px 24px 12px}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin:32px 0 0}
