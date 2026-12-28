@@ -1,9 +1,5 @@
 import CtaStrip from "../components/CtaStrip";
 import {
-  FileCheck2,
-  HeartHandshake,
-  Search,
-  Smartphone,
   ArrowRight,
   BarChart3,
   Code2,
@@ -228,22 +224,22 @@ export default function Home() {
           </div>
           <InView className="facts-wrap"><ul className="facts with-gifs">
             <li>
-              <span className="emo" aria-hidden="true"><FileCheck2 size={30} /></span>
+              <img className="expect-ico" src="/images/expect/plan.png" alt="" width={64} height={64} loading="lazy" />
               <strong>Written plan first</strong>
               <span>Every project starts with a free call and a plan with timeline and pricing.</span>
             </li>
             <li>
-              <span className="emo" aria-hidden="true"><Smartphone size={30} /></span>
+              <img className="expect-ico" src="/images/expect/phone.png" alt="" width={64} height={64} loading="lazy" />
               <strong>Built for phones</strong>
               <span>Mobile-first design with click-to-call, WhatsApp and enquiry forms.</span>
             </li>
             <li>
-              <span className="emo" aria-hidden="true"><Search size={30} /></span>
+              <img className="expect-ico" src="/images/expect/google.png" alt="" width={64} height={64} loading="lazy" />
               <strong>Found on Google</strong>
               <span>Page titles, meta tags, sitemap and schema markup come with multi-page sites.</span>
             </li>
             <li>
-              <span className="emo" aria-hidden="true"><HeartHandshake size={30} /></span>
+              <img className="expect-ico" src="/images/expect/support.png" alt="" width={64} height={64} loading="lazy" />
               <strong>Support after launch</strong>
               <span>Go-live, training for your team and ongoing support.</span>
             </li>

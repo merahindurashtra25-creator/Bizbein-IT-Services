@@ -1128,3 +1128,8 @@ body .cta-strip a:first-child{background:var(--saffron);border-color:var(--saffr
   body .cta-strip h2{font-size:clamp(24px,2.9vw,38px)}
   body .cta-strip a{padding:9px 16px;font-size:14px}
 }
+
+/* ===== Expectation list icons ===== */
+.facts .expect-ico{display:block;width:64px;height:64px;filter:drop-shadow(0 6px 8px rgba(224,161,0,.28))}
+.facts.with-gifs li{grid-template-columns:64px 200px 1fr}
+@media(max-width:700px){.facts.with-gifs li{grid-template-columns:52px 1fr}.facts .expect-ico{width:52px;height:52px;grid-row:span 2}}
