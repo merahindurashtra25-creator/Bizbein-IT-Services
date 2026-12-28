@@ -3,7 +3,7 @@ import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
 import MascotWidget from "../../components/MascotWidget";
-import { ArrowRight, Award, CalendarCheck, Clock, Rocket } from "lucide-react";
+import { ArrowRight, Award, CalendarCheck, Check, Clock, Rocket } from "lucide-react";
 import { CountUp } from "../../components/Anim";
 import { company } from "../../lib/data";
 import { careerRoles, hiringSteps, perks } from "../../lib/more-data";
@@ -50,7 +50,7 @@ export default function CareersPage() {
         </h2>
         <ul className="m-0 grid list-none gap-4 p-0">
           {careerRoles.map((r) => (
-            <li key={r.id} className="flex flex-col items-start justify-between gap-4 rounded-2xl border-2 border-l-[8px] border-[#1e263d] border-l-[#f8b50e] p-6 md:flex-row md:items-center">
+            <li key={r.id} className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#d9ddea] p-6 shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] md:flex-row md:items-center">
               <div>
                 <h3 className="!mb-1 !mt-0 !text-xl">{r.title}</h3>
                 <p className="mb-3 mt-0">{r.summary}</p>
@@ -76,7 +76,37 @@ export default function CareersPage() {
 
       <section className="wrap sec" id="enquiry" style={{ paddingTop: 0 }}>
         <h2 className="dh"><span>Career enquiry</span></h2>
-        <CareerForm />
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.35fr]">
+          <div>
+            <h3 className="!mb-3 !mt-0 !text-3xl">Build your career with us</h3>
+            <p className="lead !mt-0">
+              Send us a few details about yourself. You can apply for an open role or choose
+              &ldquo;Other role&rdquo; if yours is not listed.
+            </p>
+
+            <h4 className="mb-3 mt-8 text-lg font-bold">Open roles</h4>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {careerRoles.map((r) => (
+                <li key={r.id} className="flex items-center gap-3 font-semibold text-[#1e263d]">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#f8b50e]">
+                    <Check size={14} aria-hidden="true" />
+                  </span>
+                  {r.title}
+                </li>
+              ))}
+            </ul>
+
+            <h4 className="mb-2 mt-8 text-lg font-bold">What to include</h4>
+            <p className="m-0">
+              Your experience, the skills you use most and a link to your work, such as a portfolio or GitHub.
+            </p>
+            <p className="mb-0 mt-6">
+              Prefer email? Write to{" "}
+              <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a>
+            </p>
+          </div>
+          <CareerForm />
+        </div>
       </section>
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
