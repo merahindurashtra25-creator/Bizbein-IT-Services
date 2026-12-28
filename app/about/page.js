@@ -96,8 +96,8 @@ export default function AboutPage() {
             ))}
           </div>
           <img
-            src="/images/hero-dev.jpg"
-            alt=""
+            src="/images/about-services.jpg"
+            alt="BizBein services: website development, SEO, digital marketing and social media management"
             loading="lazy"
             className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[10px_10px_0_#f8b50e]"
           />
