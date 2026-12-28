@@ -1189,7 +1189,7 @@ body:not(:has(main.genz)) .hdr .logo img{height:46px}
 }
 
 /* ===== Home enquiry section ===== */
-.qs{background:#ecf2fa;padding:36px 20px;color:#10152a}
+.qs{background:var(--paper);padding:36px 20px;color:#10152a}
 .qs-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 body main .qs h2{margin:0;font:800 clamp(26px,3vw,40px)/1.2 var(--display);color:#10152a;text-align:left;border:0;padding:0}
 body main .qs>.qs-in>div>h2::before{display:none}
