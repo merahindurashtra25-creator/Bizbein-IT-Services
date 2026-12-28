@@ -78,3 +78,6 @@ form.card.qq-form .qq-field :is(input,select){padding:12px 14px 12px 42px;border
 form.card.qq-form .qq-field input::placeholder{color:#6b7390;font-weight:400}
 form.card.qq-form .qq-field :is(input,select):focus{border-color:#1e263d;box-shadow:0 0 0 4px rgba(248,181,14,.45)}
 form.card.qq-form .btn{width:100%;margin-top:4px;padding-block:15px;border-radius:10px}
+
+/* Thin yellow frames */
+.fx-build ol li,form.card.qq-form{border:2px solid #f8b50e!important}
