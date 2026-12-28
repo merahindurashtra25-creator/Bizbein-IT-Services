@@ -2,9 +2,7 @@ import CtaStrip from "../../components/CtaStrip";
 import { GraduationCap } from "lucide-react";
 import CareerForm from "../../components/CareerForm";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
 import Link from "next/link";
-import MascotWidget from "../../components/MascotWidget";
 import { ArrowRight, Award, CalendarCheck, Check, Clock, Rocket } from "lucide-react";
 import { CountUp } from "../../components/Anim";
 import { company } from "../../lib/data";
@@ -26,30 +24,17 @@ const perkIcons = [Rocket, Clock, CalendarCheck, Award];
 export default function CareersPage() {
   return (
     <main className="careers">
-      <img
-        src="/images/careers-banner.jpg"
-        alt="A team gathered around a laptop in the Bizbein Infotech office"
-        width={1672}
-        height={941}
-        fetchPriority="high"
-        className="block h-auto max-h-[calc(100svh-111px)] w-full object-cover object-[center_25%]"
-      />
-      <section className="phero !py-5">
-        <Network />
-        <div className="wrap flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
-          <div>
-            <h1 className="h1 !m-0 !text-3xl sm:!text-4xl">Careers at BizBein</h1>
-            <p className="lead !mb-4 !mt-2">
-              Join a small, friendly team in Zirakpur building websites and growing businesses online.
-            </p>
-            <div className="cta !mt-0 justify-center md:justify-start">
-              <a className="btn" href="#openings">See open roles</a>
-              <a className="btn ghost" href="#enquiry">Send an enquiry</a>
-              <Link className="btn ghost" href="/life-at-bizbein">Life at BizBein</Link>
-            </div>
-          </div>
-          <div className="[&>div]:!py-0 [&_[role=button]]:!w-32">
-            <MascotWidget />
+      <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
+        <img className="bgvid" src="/images/careers-banner.jpg" alt="" width={1672} height={941} fetchPriority="high" style={{ objectPosition: "center 20%" }} />
+        <div className="wrap">
+          <h1 className="h1">Careers at BizBein</h1>
+          <p className="lead" style={{ maxWidth: 460 }}>
+            Join a small, friendly team in Zirakpur building websites and growing businesses online.
+          </p>
+          <div className="cta">
+            <a className="btn" href="#openings">See open roles</a>
+            <a className="btn ghost-dark" href="#enquiry">Send an enquiry</a>
+            <Link className="btn ghost-dark" href="/life-at-bizbein">Life at BizBein</Link>
           </div>
         </div>
       </section>
