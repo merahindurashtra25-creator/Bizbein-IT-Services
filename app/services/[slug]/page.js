@@ -96,7 +96,7 @@ export default function ServiceDetailPage({ params }) {
           <h2>{service.category === "marketing" ? "What we work on" : "What your website can include"}</h2>
           <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {serviceHighlights[service.slug].map(([title, text]) => (
-              <li key={title} className="rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] overflow-hidden">
+              <li key={title} className="rounded-2xl border-2 border-[#f8b50e] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] overflow-hidden">
                 <h3 className="!m-0 border-b-[3px] border-[#f8b50e] bg-[#1e263d] px-5 py-4 !text-xl !text-white">{title}</h3>
                 <p className="m-0 p-5">{text}</p>
               </li>
@@ -121,7 +121,7 @@ export default function ServiceDetailPage({ params }) {
                 <h2>How it works</h2>
                 <ol className="m-0 mb-10 grid list-none gap-4 p-0 sm:grid-cols-3">
                   {extra.steps.map((step, i) => (
-                    <li key={step} className="rounded-xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-4">
+                    <li key={step} className="rounded-xl border-2 border-[#f8b50e] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-4">
                       <span className="mb-2 grid h-9 w-9 place-items-center rounded-lg bg-[#1e263d] font-bold text-[#f8b50e]">{i + 1}</span>
                       {step}
                     </li>
@@ -134,14 +134,14 @@ export default function ServiceDetailPage({ params }) {
             <p className="lead">{service.idealFor}</p>
           </div>
 
-          <aside className="sidebox" aria-label="Service summary">
+          <aside className="sidebox !border-2 !border-t-4 !border-[#f8b50e]" aria-label="Service summary">
             <h3 className="!-mx-[26px] !-mt-[26px] !mb-0 rounded-t-md border-b-[3px] border-[#f8b50e] bg-[#1e263d] px-[26px] py-4 !text-white">At a glance</h3>
             <dl style={{ margin: 0 }}>
               <dt>Typical timeline</dt>
               <dd>{service.timeline}</dd>
               <dt>Features and tools</dt>
               <dd>
-                <ul className="tags" style={{ marginTop: 8 }}>
+                <ul className="tags [&_li]:!border-2 [&_li]:!border-[#f8b50e]" style={{ marginTop: 8 }}>
                   {service.stack.map((tech) => (
                     <li key={tech}>{tech}</li>
                   ))}

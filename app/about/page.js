@@ -110,7 +110,7 @@ export default function AboutPage() {
         </div>
         <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-3">
             {offerings.map(([label, items]) => (
-              <div key={label} className={`${items.length > 3 ? "lg:col-span-2" : ""} overflow-hidden rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)]`}>
+              <div key={label} className={`${items.length > 3 ? "lg:col-span-2" : ""} overflow-hidden rounded-2xl border-2 border-[#f8b50e] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)]`}>
                 <h3 className="!m-0 bg-[#1e263d] px-5 py-3 !text-lg !text-white">{label}</h3>
                 <ul className={`m-0 grid list-none gap-2 p-3 ${items.length > 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-3 lg:grid-cols-1"}`}>
                   {items.map(([name, slug]) => {
@@ -136,7 +136,7 @@ export default function AboutPage() {
       </section>
 
       <section className="wrap sec !pb-0">
-        <div className="rounded-3xl bg-[#1e263d] px-6 py-12 text-center sm:px-12">
+        <div className="rounded-3xl border-2 border-[#f8b50e] bg-[#1e263d] px-6 py-12 text-center sm:px-12">
           <h2 className="!m-0 !text-[#f8b50e]">Our mission</h2>
           <p className="mx-auto mb-0 mt-4 max-w-3xl text-2xl font-semibold leading-snug !text-white sm:text-3xl">
             To help businesses grow online with websites and marketing that are simple to understand and built to get enquiries.
