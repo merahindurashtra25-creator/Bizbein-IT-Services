@@ -71,7 +71,7 @@ export default function PackagesFaq() {
         <h2 className={`dh ${heading}`}><span>Packages</span></h2>
         <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-3">
           {packages.map((p) => (
-            <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] bg-[#fff] text-[#1e263d] shadow-[0_18px_36px_-24px_rgba(21,26,42,.5)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none">
+            <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border-2 border-[#f8b50e] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] bg-[#fff] text-[#1e263d] shadow-[0_18px_36px_-24px_rgba(21,26,42,.5)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none">
               <div className="bg-[#1e263d] px-6 py-5">
                 <h3 className="!m-0 text-xl font-bold !text-white">{p.name}</h3>
                 <p className="m-0 mt-2 text-2xl font-bold !text-[#f8b50e]">{p.price}</p>
@@ -106,7 +106,7 @@ export default function PackagesFaq() {
           {packages.map((p, i) => {
             const hot = i === popular;
             return (
-              <li key={p.slug} className={`flex flex-col overflow-hidden rounded-3xl border bg-[#fff] text-[#1e263d] ${hot ? "border-[#f8b50e] shadow-[0_28px_50px_-20px_rgba(30,38,61,.55)] md:-mt-3" : "border-[#d9ddea] shadow-[0_18px_40px_-28px_rgba(30,38,61,.45)]"}`}>
+              <li key={p.slug} className={`flex flex-col overflow-hidden rounded-3xl border-2 border-[#f8b50e] bg-[#fff] text-[#1e263d] ${hot ? "shadow-[0_28px_50px_-20px_rgba(30,38,61,.55)] md:-mt-3" : "shadow-[0_18px_40px_-28px_rgba(30,38,61,.45)]"}`}>
                 <div className={`flex items-center justify-between gap-2 px-7 py-5 ${hot ? "bg-[#f8b50e]" : "bg-[#1e263d]"}`}>
                   <h3 className={`!m-0 text-xl font-bold ${hot ? "!text-[#1e263d]" : "!text-white"}`}>{p.name}</h3>
                   {hot && <span className="rounded-full bg-[#1e263d] px-3 py-1 text-xs font-bold text-white">Most popular</span>}
