@@ -117,6 +117,9 @@ export default function ServicesShowcase() {
       <PackagesFaq />
 
       <CtaStrip
+        image="/images/cta-services.webp"
+        width={1638}
+        height={465}
         title="Not sure which service you need?"
         text="Describe your business and we will suggest where to start."
         href="/contact"
