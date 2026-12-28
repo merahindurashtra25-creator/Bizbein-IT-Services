@@ -18,6 +18,18 @@ const banners = {
     width: 1600,
     height: 520,
   },
+  "real-estate-websites": {
+    src: "/images/real-estate-banner.jpg",
+    alt: "Sample real estate homepage banner for UrbanNest, with a modern villa and a property search bar",
+    width: 1600,
+    height: 607,
+  },
+  "ecommerce-websites": {
+    src: "/images/ecommerce-banner.jpg",
+    alt: "Sample online store banner for Shopverse, with shoes, a bag, a watch and headphones",
+    width: 1600,
+    height: 393,
+  },
 };
 
 export function generateStaticParams() {
