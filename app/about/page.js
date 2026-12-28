@@ -101,7 +101,7 @@ export default function AboutPage() {
               and explain it in plain language.
             </p>
             {offerings.map(([label, items]) => (
-              <div key={label} className="mt-6 overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e]">
+              <div key={label} className="mt-6 overflow-hidden rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)]">
                 <h3 className="!m-0 bg-[#1e263d] px-5 py-3 !text-lg !text-white">{label}</h3>
                 <ul className="m-0 grid list-none gap-2 p-3 sm:grid-cols-2">
                   {items.map(([name, slug]) => {
@@ -128,7 +128,7 @@ export default function AboutPage() {
             src="/images/about-services.jpg"
             alt="BizBein services: website development, SEO, digital marketing and social media management"
             loading="lazy"
-            className="h-auto w-full rounded-2xl border-2 border-[#1e263d] shadow-[10px_10px_0_#f8b50e]"
+            className="h-auto w-full rounded-2xl border border-[#d9ddea] shadow-[0_18px_36px_-22px_rgba(21,26,42,.45)]"
           />
         </div>
       </section>
@@ -183,7 +183,7 @@ export default function AboutPage() {
 
         <ul className="m-0 mt-8 grid list-none gap-6 p-0 md:grid-cols-2">
           {members.map((member) => (
-            <li key={member.name} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-6 text-center">
+            <li key={member.name} className="rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-6 text-center">
               <Image
                 src={member.photo}
                 alt={`${member.name}, ${member.role}`}
@@ -201,7 +201,7 @@ export default function AboutPage() {
 
       <section className="wrap sec">
         <h2 className="dh"><span>Where we work</span></h2>
-        <div className="grid overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] md:grid-cols-[1fr_1.3fr]">
+        <div className="grid overflow-hidden rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] md:grid-cols-[1fr_1.3fr]">
           <div className="flex flex-col justify-center gap-6 p-6 sm:p-8">
             <div className="flex gap-4">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
@@ -237,7 +237,7 @@ export default function AboutPage() {
             src={`https://maps.google.com/maps?q=${encodeURIComponent(company.address)}&z=15&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-full min-h-[340px] w-full border-0 border-t-2 border-[#1e263d] md:border-l-2 md:border-t-0"
+            className="h-full min-h-[340px] w-full border-0 border-t border-[#d9ddea] md:border-l md:border-t-0"
           />
         </div>
       </section>
@@ -246,7 +246,7 @@ export default function AboutPage() {
         <h2 className="dh"><span>Recognition</span></h2>
         <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
           {awards.map((a) => (
-            <li key={a.title} className="overflow-hidden rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e]">
+            <li key={a.title} className="overflow-hidden rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)]">
               <div className="flex items-center gap-4 bg-[#1e263d] px-6 py-5">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
                   <Award size={24} aria-hidden="true" />

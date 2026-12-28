@@ -85,7 +85,7 @@ export default function CareersPage() {
           {perks.map(([t, d], i) => {
             const Icon = perkIcons[i % perkIcons.length];
             return (
-              <li key={t} className="rounded-2xl border-2 border-b-[6px] border-[#1e263d] border-b-[#f8b50e] p-6 text-center">
+              <li key={t} className="rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-6 text-center">
                 <span className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
                   <Icon size={22} aria-hidden="true" />
                 </span>

@@ -57,7 +57,7 @@ export default function InternshipsPage() {
 
       <section className="wrap sec" style={{ paddingTop: 0 }}>
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border-2 border-b-[6px] border-[#1e263d] border-b-[#f8b50e] p-6 sm:p-8">
+          <div className="rounded-3xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-6 sm:p-8">
             <h2 className="!mb-6 !mt-0">What you get</h2>
             <ul className="m-0 grid list-none gap-4 p-0">
               {internshipBenefits.map((b) => (

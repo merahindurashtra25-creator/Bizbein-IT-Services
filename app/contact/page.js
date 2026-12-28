@@ -82,7 +82,7 @@ export default function ContactPage() {
         <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
           {methods.map(([Icon, label, value, href]) => (
             <li key={label}>
-              <a href={href} className="flex h-full items-center gap-4 rounded-2xl border-2 border-b-[6px] border-[#1e263d] border-b-[#f8b50e] p-5 no-underline">
+              <a href={href} className="flex h-full items-center gap-4 rounded-2xl border border-[#d9ddea] shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] p-5 no-underline">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
                   <Icon size={22} aria-hidden="true" />
                 </span>
