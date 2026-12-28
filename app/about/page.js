@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Gif from "../../components/Gif";
 import BgVideo from "../../components/BgVideo";
-import { awards, company, team } from "../../lib/data";
+import { awards, company, processSteps, team } from "../../lib/data";
 
 export const metadata = {
   title: "About Us",
@@ -16,6 +16,32 @@ const faqs = [
   ["What does BizBein do?", "We build websites and run digital marketing, including SEO and Instagram handling."],
   ["Do you work with clients outside Punjab?", "Yes. We work with businesses across India."],
 ];
+
+const values = [
+  ["Clear communication", "Plain language, honest timelines and regular updates."],
+  ["Quality work", "Websites that are fast, mobile-friendly and easy to use."],
+  ["Your goals first", "Every decision starts with what your business needs."],
+  ["Ongoing support", "We stay available after launch."],
+];
+
+const reasons = [
+  ["One team", "Website, SEO, Instagram and ads handled in one place."],
+  ["Built for your industry", "Options for restaurants, hotels, real estate, schools and online stores."],
+  ["Easy to reach", "Talk to us by phone, email or WhatsApp."],
+];
+
+function Cards({ items }) {
+  return (
+    <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
+      {items.map(([title, text]) => (
+        <li key={title} className="rounded-2xl border-2 border-[#1e263d] border-b-[6px] border-b-[#f8b50e] p-5 text-center">
+          <h3 className="!mb-2 !mt-0 !text-xl">{title}</h3>
+          <p className="m-0">{text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -45,6 +71,24 @@ export default function AboutPage() {
             plan the work around your goals and explain it in plain language.
           </p>
         </div>
+      </section>
+
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>Our mission and values</span></h2>
+        <p className="lead mx-auto mb-8 text-center">
+          To help businesses grow online with websites and marketing that are simple to understand and built to get enquiries.
+        </p>
+        <Cards items={values} />
+      </section>
+
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>How we work</span></h2>
+        <Cards items={processSteps.map(([n, title, text]) => [`${Number(n)}. ${title}`, text])} />
+      </section>
+
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>Why choose BizBein</span></h2>
+        <Cards items={reasons} />
       </section>
 
       <section className="wrap sec">
