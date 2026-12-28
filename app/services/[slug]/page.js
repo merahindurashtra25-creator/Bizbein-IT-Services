@@ -36,6 +36,12 @@ const banners = {
     width: 1600,
     height: 544,
   },
+  "single-page-websites": {
+    src: "/images/single-page-banner.jpg",
+    alt: "Sample portfolio homepage banner for Ava Haust, a web designer and developer",
+    width: 1600,
+    height: 728,
+  },
 };
 
 export function generateStaticParams() {
