@@ -79,10 +79,6 @@
 @media (max-width:600px){.plays{grid-template-columns:1fr}.play summary{min-height:110px}.icks li{grid-template-columns:1fr;gap:6px;font-size:19px}}
 @media (prefers-reduced-motion:reduce){.sticker,.track,.pop{animation:none}.pill,.play,.week li{transition:none}}
 
-/* Promo video in the hero's right column, framed like the other cards */
-.phoneVideo { display: block; width: 100%; max-width: 520px; justify-self: center; aspect-ratio: 1; object-fit: cover; background: var(--cream); border: 3px solid var(--black); border-radius: 28px; box-shadow: 10px 10px 0 var(--black); rotate: 2deg; }
-.machineSec { padding-top: 64px; }
-.machineSec > div { max-width: 640px; margin: 0 auto; }
 
 /* Stickers sit beside section headings, so they never cover text */
 .headRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
@@ -90,3 +86,8 @@
 .sticker { display: block; flex: none; width: clamp(72px, 14vw, 170px); }
 .sticker img { display: block; width: 100%; height: auto; }
 .outro .sticker { margin: 0 auto 12px; }
+
+/* Colour bands so each part of the page reads as its own block */
+.hookBand { background: var(--orange); border-block: 3px solid var(--black); }
+.hookBand .hooks li { background: var(--cream); box-shadow: 6px 6px 0 var(--black); }
+.toolBand { background: var(--pink); border-top: 3px solid var(--black); }

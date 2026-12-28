@@ -4,7 +4,6 @@ import IdeaMachine from "./IdeaMachine";
 import Hooks from "./Hooks";
 import VibeCheck from "./VibeCheck";
 import Captions from "./Captions";
-import PhoneVideo from "./PhoneVideo";
 import Sticker from "./Sticker";
 import s from "./genz.module.css";
 
@@ -67,15 +66,11 @@ export default function GenZPage() {
             </p>
             <a href="#plays" className={s.pill}>Show me the tea</a>
           </div>
-          <PhoneVideo />
+          <IdeaMachine />
         </div>
       </section>
 
       <Marquee words="Break the scroll ✦ Be unhinged ✦ No boring posts" />
-
-      <section className={`wrap ${s.machineSec}`}>
-        <IdeaMachine />
-      </section>
 
       <section id="plays" className={`wrap ${s.sec}`}>
         <div className={s.headRow}>
@@ -107,12 +102,14 @@ export default function GenZPage() {
         </div>
       </section>
 
-      <section className={`wrap ${s.sec}`}>
-        <div className={s.headRow}>
-            <h2 className={s.h2}>Hooks that stop the scroll</h2>
-            <Sticker name="cat" />
-          </div>
-        <Hooks />
+      <section className={s.hookBand}>
+        <div className={`wrap ${s.sec}`}>
+          <div className={s.headRow}>
+              <h2 className={s.h2}>Hooks that stop the scroll</h2>
+              <Sticker name="cat" />
+            </div>
+          <Hooks />
+        </div>
       </section>
 
       <section className={`wrap ${s.sec}`}>
@@ -130,14 +127,16 @@ export default function GenZPage() {
         </ul>
       </section>
 
-      <section className={`wrap ${s.sec} ${s.tools}`}>
-        <div>
-          <h2 className={s.h2}>Brand vibe check</h2>
-          <VibeCheck />
-        </div>
-        <div>
-          <h2 className={s.h2}>Caption generator</h2>
-          <Captions />
+      <section className={s.toolBand}>
+        <div className={`wrap ${s.sec} ${s.tools}`}>
+          <div>
+            <h2 className={s.h2}>Brand vibe check</h2>
+            <VibeCheck />
+          </div>
+          <div>
+            <h2 className={s.h2}>Caption generator</h2>
+            <Captions />
+          </div>
         </div>
       </section>
 
