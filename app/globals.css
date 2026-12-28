@@ -1232,3 +1232,6 @@ body .home-ai .home-hero-img{aspect-ratio:3/2;object-fit:cover;object-position:c
 
 /* Banner artwork cards: show the whole image, no cropping */
 .svc-section .svc-card .svc-thumb img:is([src$="/seo.jpg"],[src$="/instagram-handling.jpg"],[src$="/digital-marketing.jpg"]){object-fit:contain}
+
+/* Home menu bar: same solid colour and light border as the other pages */
+body:has(main.home) .hdr,body:has(main.home) .hdr:not(.scrolled){background:#faf8f3;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line)}
