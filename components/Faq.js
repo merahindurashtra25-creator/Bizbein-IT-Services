@@ -5,6 +5,7 @@ export default function Faq({ items, title = "Questions we hear first", ask = tr
   return (
     <section className="wrap sec faq">
       <div className="faq-center">
+        <img className="faq-art" src="/images/faq-art.webp" alt="" width={900} height={900} loading="lazy" />
         <div className="faq-head">
           <h2 className="dh"><span>{title}</span></h2>
           {ask && (

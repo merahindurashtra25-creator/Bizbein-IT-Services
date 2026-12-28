@@ -1252,3 +1252,11 @@ body main .qs li::before{left:16px;top:50%;translate:0 -50%}
 body main .qs li:not(:last-child)::after{left:41px;top:100%;bottom:auto;height:17px;background:var(--saffron)}
 @media(hover:hover){body main .qs li:hover{transform:translateX(6px);border-color:var(--saffron)}}
 @media(prefers-reduced-motion:reduce){body main .qs li{transition:none}}
+
+/* FAQ: artwork on the left, questions on the right */
+.faq-art{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 20px}
+@media(min-width:981px){
+  .faq .faq-center{max-width:1180px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
+  .faq .faq-art{grid-column:1;grid-row:1/span 2;max-width:480px;margin:0 auto;position:sticky;top:96px}
+  .faq .faq-center>:not(.faq-art){grid-column:2;min-width:0}
+}
