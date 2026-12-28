@@ -9,7 +9,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        white: "#fff6e9",
+        white: "#faf8f3",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {

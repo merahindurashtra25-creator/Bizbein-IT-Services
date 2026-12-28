@@ -292,7 +292,7 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
         >
           <path
             d="M0,18 C90,38 180,2 280,16 C340,24 375,14 400,6 L400,36 L0,36 Z"
-            fill="#fff6e9"
+            fill="#faf8f3"
           />
         </svg>
       </div>

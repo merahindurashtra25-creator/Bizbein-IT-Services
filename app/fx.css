@@ -4,14 +4,14 @@
 .fx-word{display:inline-block;animation:fx-word .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*80ms)}
 @keyframes fx-word{from{opacity:0;transform:translateY(.7em) rotate(4deg);filter:blur(8px)}}
 .hero.has-video h1{animation:none}
-.fx-build{padding:80px 20px;background:var(--navy);color:#fff6e9}
+.fx-build{padding:80px 20px;background:var(--navy);color:#faf8f3}
 .fx-build-in{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;max-width:1180px;margin:0 auto}
-.fx-build h2{color:#fff6e9;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;margin:0 0 32px;max-width:15ch}
+.fx-build h2{color:#faf8f3;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;margin:0 0 32px;max-width:15ch}
 .fx-build ol{list-style:none;margin:0 0 32px;padding:0;counter-reset:s}
 .fx-build li{counter-increment:s;position:relative;padding:0 0 22px 56px}
 .fx-build li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#202740;font-weight:700}
 .fx-build li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:#7886b355}
-.fx-build h3{color:#fff6e9;margin:4px 0;font-size:1.2rem}
+.fx-build h3{color:#faf8f3;margin:4px 0;font-size:1.2rem}
 .fx-build p{color:#bcc3d9;margin:0}
 @media(max-width:860px){.fx-build{padding:48px 16px}.fx-build-in{grid-template-columns:1fr;gap:32px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -27,7 +27,7 @@
 .qq-steps{list-style:none;margin:28px 0 0;padding:0}
 .qq-steps li{margin-bottom:16px;font-weight:600}
 .qq-steps li>div{display:flex;align-items:center;gap:14px}
-.qq-steps span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#202740;color:#fff6e9}
+.qq-steps span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#202740;color:#faf8f3}
 .qq-form input,.qq-form select{transition:border-color .2s,box-shadow .2s}
 .qq-form input:focus,.qq-form select:focus{border-color:#202740;box-shadow:0 0 0 4px #20274026}
 .qq-form .btn{transition:transform .2s,box-shadow .2s}
@@ -41,11 +41,11 @@
 .qq-steps li:nth-child(3) span{animation-delay:1.6s}
 @keyframes qq-ring{0%{box-shadow:0 0 0 0 #20274088}45%,100%{box-shadow:0 0 0 12px #20274000}}
 .qq-form .btn{position:relative;overflow:hidden}
-.qq-form .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff6e955 50%,transparent 65%);transform:translateX(-100%);animation:qq-shine 3.5s ease-in-out infinite}
+.qq-form .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#faf8f355 50%,transparent 65%);transform:translateX(-100%);animation:qq-shine 3.5s ease-in-out infinite}
 @keyframes qq-shine{55%,100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.qq-steps span,.qq-form .btn::after{animation:none!important}}
 
-.fx-build .qq-form{width:100%;max-width:500px;margin:0 auto;padding:32px;color:#0d101a;background:#fff6e9;border:0;border-top:6px solid #7886b3;border-radius:20px;box-shadow:0 30px 70px #0009,0 0 60px #7886b333}
+.fx-build .qq-form{width:100%;max-width:500px;margin:0 auto;padding:32px;color:#0d101a;background:#faf8f3;border:0;border-top:6px solid #7886b3;border-radius:20px;box-shadow:0 30px 70px #0009,0 0 60px #7886b333}
 .fx-build .qq-form h2{color:#0d101a;font-size:1.9rem;margin:0}
 .fx-build .qq-form .qq-intro{color:#222a45;margin:0}
 .fx-build .qq-form .msg-ok{color:#11703f}
@@ -56,7 +56,7 @@
 .fx-build-in>div:first-child{display:contents}
 .fx-build h2{grid-column:1/-1;color:#1e263d;max-width:none;margin:0;text-align:center;font-size:clamp(26px,2.6vw,36px)}
 .fx-build ol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
-.fx-build li{padding:24px;background:#fff6e9;border-radius:16px;border-bottom:4px solid var(--saffron)}
+.fx-build li{padding:24px;background:#faf8f3;border-radius:16px;border-bottom:4px solid var(--saffron)}
 .fx-build li::before{position:static;background:var(--saffron);color:#1e263d;margin-bottom:14px}
 .fx-build li:not(:last-child)::after{display:none}
 .fx-build h3{color:#1e263d}
@@ -66,9 +66,9 @@
 @media(max-width:480px){.fx-build ol{grid-template-columns:1fr}}
 
 /* Quote form: navy header, cream body, saffron base (home and services pages) */
-form.card.qq-form{--p:28px;padding:0 var(--p) var(--p);overflow:hidden;background:#fff6e9;border:2px solid #1e263d;border-bottom:8px solid var(--saffron);border-radius:18px;box-shadow:0 24px 48px -28px rgba(21,26,42,.5);translate:none;gap:14px}
+form.card.qq-form{--p:28px;padding:0 var(--p) var(--p);overflow:hidden;background:#faf8f3;border:2px solid #1e263d;border-bottom:8px solid var(--saffron);border-radius:18px;box-shadow:0 24px 48px -28px rgba(21,26,42,.5);translate:none;gap:14px}
 form.card.qq-form .qq-head{margin:0 calc(var(--p) * -1) 4px;padding:24px var(--p) 22px;background:#1e263d;text-align:left}
-form.card.qq-form h2{text-align:left;margin:0;color:#fff6e9;font-size:clamp(24px,2.2vw,30px);line-height:1.2;white-space:normal}
+form.card.qq-form h2{text-align:left;margin:0;color:#faf8f3;font-size:clamp(24px,2.2vw,30px);line-height:1.2;white-space:normal}
 form.card.qq-form h2::after{content:"";display:block;width:52px;height:4px;margin-top:10px;border-radius:2px;background:var(--saffron)}
 form.card.qq-form .qq-intro{margin:10px 0 0;color:#cacfe1;font-size:15px}
 form.card.qq-form .f{margin:0;gap:6px;font-size:14px;color:#1e263d}
