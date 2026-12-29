@@ -1,7 +1,7 @@
 "use client";
 import Faq from "../../components/Faq";
 import { useEffect, useState } from "react";
-import { Briefcase, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
+import { Briefcase, CalendarDays, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
 import RecaptchaBox from "../../components/RecaptchaBox";
 import { company, services } from "../../lib/data";
 
@@ -66,11 +66,46 @@ export default function ContactPage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-[#d9ddea]">
-        <img src="/images/banners/contact-banner-wide.jpg" alt="" width={1906} height={198} fetchPriority="high" className="block h-auto w-full" />
-        <div className="relative bg-[#faf8f3] px-4 py-5 text-center sm:sr-only">
-          <h1 className="!m-0 !text-3xl">Contact us</h1>
-          <p className="mb-0 mt-2">Tell us about your website or marketing requirement. We reply within one working day.</p>
+      <section className="relative overflow-hidden border-b border-[#d9ddea] bg-[#fbf6ee]">
+        {/* Real text and links stay sharp at any screen size; only the photo is an image. */}
+        <img
+          src="/images/banners/contact-photo.jpg"
+          alt=""
+          width={1182}
+          height={724}
+          fetchPriority="high"
+          className="absolute inset-y-0 right-0 hidden h-full w-auto [mask-image:linear-gradient(90deg,transparent,#000_22%)] xl:block"
+        />
+        <span aria-hidden="true" className="absolute -left-24 -top-28 h-56 w-56 rounded-full bg-[#f8b50e]" />
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2 bg-[#f8b50e]" />
+        <div className="wrap relative flex min-h-[360px] flex-col justify-center py-10">
+          <p className="m-0 flex items-center gap-3 text-sm font-bold uppercase tracking-[.2em] text-[#1e263d]">
+            Get in touch <span aria-hidden="true" className="h-1 w-16 rounded bg-[#f8b50e]" />
+          </p>
+          <h1 className="!mb-3 !mt-2 text-5xl font-extrabold leading-tight text-[#1e263d] sm:!text-6xl">
+            Contact <span className="text-[#f8b50e]">Us</span>
+          </h1>
+          <p className="m-0 max-w-md border-l-4 border-[#f8b50e] pl-4 text-lg text-[#1e263d]">
+            Have a question, a project idea or want to collaborate? Let’s build something great together.
+          </p>
+          <ul className="m-0 mt-7 grid max-w-xl list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4">
+            {[
+              [Phone, "Call Us", `tel:${company.phone.replace(/[^+\d]/g, "")}`],
+              [Mail, "Email Us", `mailto:${company.email}`],
+              [MapPin, "Visit Us", `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address)}`],
+              [CalendarDays, "Book a Meeting", `https://wa.me/${company.whatsapp}?text=${encodeURIComponent("Hello, I would like to book a meeting.")}`],
+            ].map(([Icon, label, href]) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  className="flex h-full flex-col items-center gap-2 rounded-2xl border border-[#ecdfc6] bg-[#fff] px-2 py-4 text-center text-sm font-bold text-[#1e263d] no-underline shadow-md transition hover:-translate-y-1 hover:border-[#f8b50e]"
+                >
+                  <Icon size={26} className="text-[#f8b50e]" aria-hidden="true" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
