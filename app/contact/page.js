@@ -2,7 +2,7 @@
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import { useEffect, useState } from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Briefcase, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
 import MascotWidget from "../../components/MascotWidget";
 import RecaptchaBox from "../../components/RecaptchaBox";
 import { company, services } from "../../lib/data";
@@ -102,19 +102,28 @@ export default function ContactPage() {
       </section>
 
       <section className="wrap sec grid items-stretch gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <form className="card form" onSubmit={onSubmit} aria-label="Contact form">
-          <h2 style={{ fontSize: 28, marginBottom: 4 }}>Send us a message</h2>
+        <form className="card form qq-form" onSubmit={onSubmit} aria-label="Contact form">
+          <div className="qq-head">
+            <h2>Send us a message</h2>
+            <p className="qq-intro">We reply within one working day.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
           <label className="f">
             Full name
+            <span className="qq-field">
+              <User size={18} aria-hidden="true" />
             <input
               required
               autoComplete="name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
+            </span>
           </label>
           <label className="f">
             Email address
+            <span className="qq-field">
+              <Mail size={18} aria-hidden="true" />
             <input
               required
               type="email"
@@ -122,30 +131,40 @@ export default function ContactPage() {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
+            </span>
           </label>
           <label className="f">
             Phone number (optional)
+            <span className="qq-field">
+              <Phone size={18} aria-hidden="true" />
             <input
               type="tel"
               autoComplete="tel"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
             />
+            </span>
           </label>
           <label className="f">
             Service you are interested in
+            <span className="qq-field">
+              <Briefcase size={18} aria-hidden="true" />
             <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
               <option>General enquiry</option>
               {services.map((svc) => (
                 <option key={svc.slug}>{svc.title}</option>
               ))}
             </select>
+            </span>
           </label>
+          </div>
           <label className="f">
             Tell us about your business and what you need
             <textarea
               required
               rows="4"
+              placeholder="Your business, goals and any timeline"
+              className="!rounded-[10px] !border-[1.5px] !border-[#c3c9de] !bg-[#fff] focus:!border-[#1e263d]"
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
             />
@@ -173,6 +192,14 @@ export default function ContactPage() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
+          <a
+            className="btn mt-5 !justify-center"
+            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(company.address)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions
+          </a>
         </div>
       </section>
       <Faq items={faqs} ask={false} />
