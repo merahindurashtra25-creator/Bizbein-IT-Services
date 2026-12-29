@@ -35,14 +35,24 @@ export default function NewsPage() {
         </div>
       </section>
       <section className="wrap sec">
-        <InView className="posts">
+        <InView className="posts !grid-cols-1 sm:!grid-cols-2 xl:!grid-cols-4 !gap-6">
           {items.map((n) => (
-            <article key={n.title} className="post">
-              <small>
-                {n.tag}, <time dateTime={n.date}>{fmt(n.date)}</time>
-              </small>
-              <h3>{n.title}</h3>
-              <p>{n.summary}</p>
+            <article key={n.title} className="post group flex flex-col !p-0">
+              <div className="aspect-[3/2] overflow-hidden">
+                <img
+                  src={n.image}
+                  alt={n.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+                />
+              </div>
+              <div className="flex flex-1 flex-col border-t-4 border-[#f8b50e] p-5">
+                <small>
+                  {n.tag}, <time dateTime={n.date}>{fmt(n.date)}</time>
+                </small>
+                <h3 className="!text-xl">{n.title}</h3>
+                <p className="m-0">{n.summary}</p>
+              </div>
             </article>
           ))}
         </InView>
