@@ -1,7 +1,8 @@
 import CtaStrip from "../../components/CtaStrip";
-import { HeartHandshake, MessageSquare, Rocket, Target } from "lucide-react";
+import { HeartHandshake, Mail, MapPin, MessageSquare, Phone, Rocket, Target } from "lucide-react";
 import Faq from "../../components/Faq";
 import CareerForm from "../../components/CareerForm";
+import { company } from "../../lib/data";
 import { lifeDay, lifeMoments, lifeValues } from "../../lib/more-data";
 
 export const metadata = {
@@ -112,7 +113,32 @@ export default function LifePage() {
       </section>
 
       <section className="wrap sec !pt-0" id="apply">
-        <CareerForm title="Apply to join our team" />
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 className="!mb-3 !mt-0">Talk to our team</h2>
+            <p className="lead !mt-0">
+              Have a question about a role or internship? Call or email us, or send your details using the form.
+            </p>
+            <ul className="m-0 mt-6 grid list-none gap-4 p-0">
+              {[
+                [Phone, "Call us", company.phone, `tel:${company.phone.replace(/[^+\d]/g, "")}`],
+                [Mail, "Email us", company.email, `mailto:${company.email}`],
+                [MapPin, "Visit us", company.address],
+              ].map(([Icon, label, value, href]) => (
+                <li key={label} className="flex items-center gap-4 rounded-2xl border border-[#d9ddea] p-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 break-words">
+                    <b className="block">{label}</b>
+                    {href ? <a className="textlink" href={href}>{value}</a> : <span>{value}</span>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <CareerForm title="Apply to join our team" />
+        </div>
       </section>
 
       <Faq items={faqs} />
