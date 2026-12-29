@@ -5,7 +5,7 @@ import { Compass } from "lucide-react";
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Globe } from "lucide-react";
-import { serviceCategories, services } from "@/lib/data";
+import { company, serviceCategories, services } from "@/lib/data";
 import { serviceIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import QuickQuote from "@/components/QuickQuote";
@@ -123,7 +123,47 @@ export default function ServicesShowcase() {
         </ul>
       </section>
 
-      <section id="quote" className="mx-auto w-full max-w-md scroll-mt-24 px-6 pb-6">
+      <section id="quote" className="mx-auto grid w-full max-w-6xl scroll-mt-24 items-center gap-10 px-6 pb-6 lg:grid-cols-[1fr_440px]">
+        <div>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight">What happens after you send it</h2>
+          <ol className="m-0 mt-6 grid list-none gap-5 p-0">
+            {[
+              ["We call you", "Within one working day, to understand your business and goals."],
+              ["You get a written plan", "It sets out the scope, timeline and price."],
+              ["We design and build", "You see progress and share feedback along the way."],
+              ["Launch and support", "We go live, train your team and stay available for help."],
+            ].map(([title, text], i) => (
+              <li key={title} className="flex gap-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#1e263d] font-bold text-[#f8b50e]">{i + 1}</span>
+                <div>
+                  <h3 className="!m-0 !text-lg">{title}</h3>
+                  <p className="m-0 mt-1">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <dl className="m-0 mt-8 grid grid-cols-2 gap-4">
+            {[
+              ["Single-page website", "3–7 days"],
+              ["Multi-page website", "2–4 weeks"],
+              ["Online store", "4–8 weeks"],
+              ["Marketing services", "Monthly"],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-xl border-2 border-[#f8b50e] p-4">
+                <dt className="m-0 text-sm">{label}</dt>
+                <dd className="m-0 mt-1 text-xl font-bold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="mb-0 mt-6">
+            Prefer to talk now? Call{" "}
+            <a className="textlink" href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>{company.phone}</a>
+            {" "}or email{" "}
+            <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a>.
+          </p>
+        </div>
         <QuickQuote source="services" />
       </section>
 
