@@ -35,6 +35,8 @@ export default function LifePage() {
         <h1 className="h1 dh"><span>Life at BizBein</span></h1>
         <p className="lead mx-auto">
           A small team that learns together, ships real work and enjoys the day.
+          Our days start with a short stand-up and leave room for focus time, lunch together and afternoon reviews.
+          Everyone is encouraged to ask questions, share ideas and take ownership of what they build.
         </p>
       </section>
 
