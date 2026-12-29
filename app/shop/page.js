@@ -8,19 +8,12 @@ export const metadata = {
 export default function ShopPage() {
   return (
     <main className="careers">
-      <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
-        <img className="bgvid" src="/images/life/team-room.jpg" alt="" width={1400} height={788} fetchPriority="high" />
-        <div className="wrap">
-          <h1 className="h1">Online Courses at BizBein</h1>
-          <p className="lead" style={{ maxWidth: 460 }}>
-            Learn web development, digital marketing and design online with our Zirakpur team.
-          </p>
-          <div className="cta">
-            <a className="btn" href="#courses">See courses</a>
-            <a className="btn ghost-dark" href="#enquiry">Send an enquiry</a>
-          </div>
-        </div>
-      </section>
+      {/* Same height as before. The blurred copy fills any gap so the artwork is never cut. */}
+      <a href="#courses" aria-label="Explore our courses" className="relative block overflow-hidden border-b border-[#d9ddea]">
+        <img src="/images/banners/shop-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" />
+        <img src="/images/banners/shop-banner.jpg" alt="Our Shop: courses, internship and training" width={1920} height={640} fetchPriority="high" className="relative block h-auto w-full object-contain sm:h-[min(56.25vw,calc(100svh-150px))] sm:min-h-[420px]" />
+      </a>
+      <h1 className="sr-only">Our Shop: online courses at BizBein</h1>
       <CourseShop />
     </main>
   );
