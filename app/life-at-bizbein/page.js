@@ -1,9 +1,6 @@
 import CtaStrip from "../../components/CtaStrip";
+import { HeartHandshake, MessageSquare, Rocket, Target } from "lucide-react";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
-import Image from "next/image";
-import Link from "next/link";
-import { InView } from "../../components/Anim";
 import { lifeDay, lifeMoments, lifeValues } from "../../lib/more-data";
 
 export const metadata = {
@@ -22,6 +19,8 @@ const faqs = [
   ["Is there a learning budget?", "Courses and certifications that help your role are reimbursed."],
 ];
 
+const valueIcons = [Target, Rocket, MessageSquare, HeartHandshake];
+
 const officePhotos = [
   ["reception", "Where you are welcomed", "Our front desk is the first stop for visitors and new enquiries.", "A receptionist going through papers with a visitor at the front desk"],
   ["calling-desks", "Conversations with clients", "Headsets on, the team takes calls and keeps records up to date.", "Team members wearing headsets at a row of cubicle desks"],
@@ -32,23 +31,16 @@ const officePhotos = [
 export default function LifePage() {
   return (
     <main>
-      <section className="phero">
-        <Network />
-        <div className="wrap">
-          <h1 className="h1">Life at BizBein</h1>
-          <p className="lead">
-            A small team that learns together, ships real work and enjoys the day. Here is what that looks like.
-          </p>
-          <div className="cta">
-            <Link className="btn" href="/careers">See open roles</Link>
-            <Link className="btn ghost" href="/gallery">Photo gallery</Link>
-          </div>
-        </div>
+      <section className="wrap sec !pb-0 text-center">
+        <h1 className="h1 dh"><span>Life at BizBein</span></h1>
+        <p className="lead mx-auto">
+          A small team that learns together, ships real work and enjoys the day.
+        </p>
       </section>
 
       <section className="wrap sec !pb-0">
-        <h2>Inside our office</h2>
-        <p className="lead">A look at where we meet, call, build and learn on VIP Road, Zirakpur.</p>
+        <h2 className="dh"><span>Inside our office</span></h2>
+        <p className="lead mx-auto text-center">A look at where we meet, call, build and learn on VIP Road, Zirakpur.</p>
 
         <figure className="m-0 mt-8 grid overflow-hidden rounded-3xl bg-[#1e263d] lg:grid-cols-[1.6fr_1fr]">
           <img src="/images/life/team-room.jpg" alt="Six team members working on laptops around a meeting table" width={1400} height={788} className="h-full w-full object-cover" />
@@ -73,54 +65,47 @@ export default function LifePage() {
         </div>
       </section>
 
-      <section className="wrap sec">
-        <div className="two">
-          <div>
-            <h2>What we value</h2>
-            <InView as="ul" className="facts">
-              {lifeValues.map(([t, d]) => (
-                <li key={t} style={{ gridTemplateColumns: "1fr" }}>
-                  <strong>{t}</strong>
-                  <span>{d}</span>
-                </li>
-              ))}
-            </InView>
-          </div>
-          <div className="float-img">
-            <Image
-              src="/images/hero-dev.jpg"
-              alt="A BizBein developer working at their desk"
-              width={640}
-              height={480}
-              className="avatar"
-              style={{ width: "100%", height: "auto" }}
-            />
-          </div>
-        </div>
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>What we value</span></h2>
+        <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {lifeValues.map(([t, d], i) => {
+            const Icon = valueIcons[i % valueIcons.length];
+            return (
+              <li key={t} className="rounded-2xl border-2 border-[#f8b50e] p-6 text-center">
+                <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#f8b50e] text-[#1e263d]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h3 className="!mb-2 !mt-4 !text-lg">{t}</h3>
+                <p className="m-0">{d}</p>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <h2>A typical day</h2>
-        <InView as="ul" className="facts">
+      <section className="wrap sec !pb-0">
+        <h2 className="dh"><span>A typical day</span></h2>
+        <ol className="m-0 grid list-none gap-6 rounded-3xl bg-[#1e263d] p-6 sm:grid-cols-2 sm:p-10 lg:grid-cols-5">
           {lifeDay.map(([time, t, d]) => (
-            <li key={time} style={{ gridTemplateColumns: "100px 1fr" }}>
-              <strong>{time}</strong>
-              <span><b style={{ color: "var(--ink)" }}>{t}.</b> {d}</span>
+            <li key={time} className="border-t-4 border-[#f8b50e] pt-4">
+              <b className="text-2xl text-[#f8b50e]">{time}</b>
+              <h3 className="!mb-2 !mt-1 !text-lg !text-white">{t}</h3>
+              <p className="m-0 !text-white">{d}</p>
             </li>
           ))}
-        </InView>
+        </ol>
       </section>
 
-      <section className="wrap sec" style={{ paddingTop: 0 }}>
-        <h2>Beyond the work</h2>
-        <InView className="grid2">
+      <section className="wrap sec">
+        <h2 className="dh"><span>Beyond the work</span></h2>
+        <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
           {lifeMoments.map(([t, d]) => (
-            <div className="card" key={t}>
-              <h3>{t}</h3>
-              <p style={{ margin: 0 }}>{d}</p>
-            </div>
+            <li key={t} className="overflow-hidden rounded-2xl border-2 border-[#f8b50e] text-center">
+              <h3 className="!m-0 bg-[#1e263d] px-5 py-4 !text-xl !text-white">{t}</h3>
+              <p className="m-0 p-5">{d}</p>
+            </li>
           ))}
-        </InView>
+        </ul>
       </section>
 
       <Faq items={faqs} />
