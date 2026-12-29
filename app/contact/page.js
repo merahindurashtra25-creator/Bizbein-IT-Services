@@ -67,9 +67,11 @@ export default function ContactPage() {
   return (
     <main>
       <section className="relative overflow-hidden border-b border-[#d9ddea]">
-        {/* Blurred copy fills the sides so the whole banner fits a short strip without cutting its text. */}
-        <img src="/images/banners/contact-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" />
-        <img src="/images/banners/contact-banner.jpg" alt="" width={1920} height={499} fetchPriority="high" className="relative mx-auto block h-auto w-full object-contain sm:h-[158px]" />
+        {/* Phones get the taller artwork, because the wide strip would be too small to read. */}
+        <picture>
+          <source media="(min-width: 640px)" srcSet="/images/banners/contact-banner-wide.jpg" width={1906} height={198} />
+          <img src="/images/banners/contact-banner.jpg" alt="" width={1920} height={499} fetchPriority="high" className="block h-auto w-full" />
+        </picture>
         <div className="relative bg-[#faf8f3] px-4 py-5 text-center sm:sr-only">
           <h1 className="!m-0 !text-3xl">Contact us</h1>
           <p className="mb-0 mt-2">Tell us about your website or marketing requirement. We reply within one working day.</p>

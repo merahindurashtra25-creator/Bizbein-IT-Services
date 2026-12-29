@@ -1265,3 +1265,6 @@ body main .qs li:not(:last-child)::after{left:41px;top:100%;bottom:auto;height:1
 .svc-section .svc-card{aspect-ratio:auto}
 .svc-section .svc-card .svc-thumb{flex:none;height:auto;aspect-ratio:13/7}
 .svc-section .svc-card .svc-card-body{padding:12px 16px}
+
+/* Desktop menu: more room between links, spreading to the left. Font size unchanged. */
+@media(min-width:1200px){nav.main{gap:12px}.hdr nav.main .navlink{padding-inline:20px;white-space:nowrap}.hdr nav.main .navitem.split>.navlink{padding-right:2px}}
