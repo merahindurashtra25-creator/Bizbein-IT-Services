@@ -23,9 +23,7 @@ export default function GalleryPage() {
   return (
     <main className="styled">
       <PageBanner
-        src="/images/banners/gallery-banner.jpg"
-        width={1048}
-        height={356}
+        photo="/images/banners/gallery-photo.jpg"
         title="Photo gallery"
         text="A visual journey of our best moments, projects and creative captures."
       />

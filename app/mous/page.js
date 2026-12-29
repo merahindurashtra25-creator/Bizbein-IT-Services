@@ -29,9 +29,7 @@ export default function MousPage() {
   return (
     <main className="styled">
       <PageBanner
-        src="/images/banners/mou-banner.jpg"
-        width={1077}
-        height={344}
+        photo="/images/banners/mou-photo.jpg"
         title="MoU &amp; partnerships"
         text="Explore our official collaborations and strategic partnerships."
       />
