@@ -1068,7 +1068,7 @@ main:not(.genz) :is(h1,h2).dh.dh{color:#1e263d;font-weight:800;line-height:1.2}
 .mega-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:20px -22px 0;padding:16px 32px;background:#1e263d;color:#fff;font:700 18px var(--display)}
 .mega-foot-links{display:flex;flex-wrap:wrap;gap:14px}
 .mega .mega-foot a{padding:10px 22px;border-radius:9px;border:2px solid #fff;color:#fff;font-size:15px;font-weight:700}
-.mega .mega-foot a:last-child{background:var(--saffron);border-color:var(--saffron);color:#1e263d}
+.mega .mega-foot-links a:last-child{background:var(--saffron);border-color:var(--saffron);color:#1e263d}
 @media(max-width:1180px) and (min-width:981px){.mega{column-gap:14px}.mega-heading{font-size:15px;gap:7px}.mega a.mega-item{font-size:13px}}
 @media(max-width:980px){.mega{width:auto;grid-template-columns:1fr;border:0;padding:8px 0 8px 12px;max-height:70vh;overflow-y:auto}.mega-foot{margin:4px 0 0;padding:14px;border-radius:12px;font-size:15px}}
 

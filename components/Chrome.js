@@ -237,7 +237,15 @@ export function Header() {
                   </div>
                 ))}
                 <div className="mega-foot">
-                  <span>Need help choosing a service?</span>
+                  <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                    Need help choosing a service?
+                    <span>
+                      Contact us:{" "}
+                      <a className="!border-0 !p-0 !text-[length:inherit] !text-[#f8b50e] hover:underline" href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
+                        {company.phone}
+                      </a>
+                    </span>
+                  </span>
                   <span className="mega-foot-links">
                     {[["/services", "View All Services"], ["/contact", "Get a Free Quote"]].map(([href, label]) => (
                       <Link key={href} href={href} onClick={() => { setMegaOpen(false); setMobileOpen(false); }}>
