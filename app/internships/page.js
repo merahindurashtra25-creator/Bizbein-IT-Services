@@ -1,6 +1,6 @@
 import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
+import PageBanner from "../../components/PageBanner";
 import Link from "next/link";
 import { InView } from "../../components/Anim";
 import { Check } from "lucide-react";
@@ -30,23 +30,17 @@ const accents = ["#1e3a8a", "#d97706", "#4f46e5"];
 export default function InternshipsPage() {
   return (
     <main className="styled">
-      <section className="phero">
-        <Network />
-        <div className="wrap career-hero">
-          <h1 className="h1 dh"><span>Internships</span></h1>
-          <p className="lead">
-            Work on live client projects with a mentor. Open to final-year students and fresh graduates.
-          </p>
-          <div className="cta">
-            <a
-              className="btn"
-              href={`mailto:${company.email}?subject=${encodeURIComponent("Internship application")}`}
-            >
-              Apply by email
-            </a>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        src="/images/banners/internship-banner.jpg"
+        width={1077}
+        height={356}
+        title="Internship program"
+        text="Gain hands-on experience, work on real projects and build your professional skills with us."
+      >
+        <a className="btn" href={`mailto:${company.email}?subject=${encodeURIComponent("Internship application")}`}>
+          Apply by email
+        </a>
+      </PageBanner>
 
       <section className="wrap sec">
         <h2 className="dh"><span>Internship tracks</span></h2>

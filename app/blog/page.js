@@ -1,6 +1,5 @@
 import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
 import Link from "next/link";
 import { company, blogPosts } from "../../lib/data";
 
@@ -25,13 +24,13 @@ const accents = ["#1e3a8a", "#d97706", "#4f46e5", "#f8b400"];
 export default function BlogPage() {
   return (
     <main className="styled">
-      <section className="phero">
-        <Network />
-        <div className="wrap career-hero">
-          <h1 className="h1 dh"><span>Blog &amp; insights</span></h1>
-          <p className="lead">
-            Practical guides on websites, SEO and social media from our Zirakpur team.
-          </p>
+      <section className="relative overflow-hidden bg-[#1e263d] py-16 sm:py-24">
+        <span aria-hidden="true" className="absolute -left-20 -top-24 h-64 w-64 rounded-full bg-[#f8b50e]" />
+        <span aria-hidden="true" className="absolute -bottom-32 -right-16 h-80 w-80 rounded-full border-[36px] border-[#f8b50e]" />
+        <div className="wrap relative text-center">
+          <p className="m-0 font-bold uppercase tracking-widest !text-white">Read &middot; Learn &middot; Grow</p>
+          <h1 className="h1 !mb-4 !mt-3 !text-white">Blog &amp; <span className="text-[#f8b50e]">Insights</span></h1>
+          <p className="lead mx-auto !text-white">Practical guides on websites, SEO and social media from our Zirakpur team.</p>
         </div>
       </section>
       <section className="wrap sec">

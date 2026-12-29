@@ -1,7 +1,7 @@
 import { company } from "../../lib/data";
 import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
+import PageBanner from "../../components/PageBanner";
 import Image from "next/image";
 import Link from "next/link";
 import { InView } from "../../components/Anim";
@@ -28,15 +28,13 @@ const accents = ["#1e3a8a", "#d97706", "#4f46e5", "#f8b400"];
 export default function MousPage() {
   return (
     <main className="styled">
-      <section className="phero">
-        <Network />
-        <div className="wrap career-hero">
-          <h1 className="h1 dh"><span>MoUs &amp; partnerships</span></h1>
-          <p className="lead">
-            We sign MoUs with colleges, training bodies and studios to create jobs, internships and shared projects.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        src="/images/banners/mou-banner.jpg"
+        width={1077}
+        height={344}
+        title="MoU &amp; partnerships"
+        text="Explore our official collaborations and strategic partnerships."
+      />
       <section className="wrap sec">
         <InView className="grid2">
           {mous.map((m, i) => {

@@ -1,6 +1,6 @@
 import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
+import PageBanner from "../../components/PageBanner";
 import Link from "next/link";
 import NewsGrid from "./NewsGrid";
 import { company } from "../../lib/data";
@@ -26,13 +26,13 @@ export default function NewsPage() {
   const items = [...newsItems].sort((a, b) => (a.date < b.date ? 1 : -1));
   return (
     <main className="styled">
-      <section className="phero">
-        <Network />
-        <div className="wrap career-hero">
-          <h1 className="h1 dh"><span>News</span></h1>
-          <p className="lead">Company updates, launches and partnerships from BizBein InfoTech.</p>
-        </div>
-      </section>
+      <PageBanner
+        src="/images/banners/news-banner.jpg"
+        width={1048}
+        height={344}
+        title="News &amp; updates"
+        text="Explore our latest stories, announcements, events and achievements."
+      />
       <section className="wrap sec">
         <NewsGrid items={items} />
       </section>
