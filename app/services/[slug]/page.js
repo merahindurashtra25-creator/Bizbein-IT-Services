@@ -179,7 +179,7 @@ export default function ServiceDetailPage({ params }) {
                 href={`/services/${s.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#d9ddea] bg-white text-[#1e263d] transition hover:-translate-y-1 hover:border-[#1e263d] hover:shadow-lg motion-reduce:transform-none"
               >
-                <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[13/7] w-full object-cover" />
                 <div className="flex flex-1 flex-col gap-2 p-5">
                   <h3 className="!m-0 !text-xl">{s.title}</h3>
                   <p className="m-0 text-[15px]">{s.summary}</p>

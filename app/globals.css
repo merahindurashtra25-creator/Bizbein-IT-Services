@@ -1260,3 +1260,8 @@ body main .qs li:not(:last-child)::after{left:41px;top:100%;bottom:auto;height:1
   .faq .faq-art{grid-column:1;grid-row:1/span 2;max-width:480px;margin:48px auto 0;position:sticky;top:96px}
   .faq .faq-center>:not(.faq-art){grid-column:2;min-width:0}
 }
+
+/* Service cards: show the whole 416x224 artwork */
+.svc-section .svc-card{aspect-ratio:auto}
+.svc-section .svc-card .svc-thumb{flex:none;height:auto;aspect-ratio:13/7}
+.svc-section .svc-card .svc-card-body{padding:12px 16px}
