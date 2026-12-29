@@ -3,10 +3,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
 export default function GalleryGrid({ items }) {
-  const cats = ["All", ...Array.from(new Set(items.map((i) => i.category)))];
-  const [cat, setCat] = useState("All");
   const [open, setOpen] = useState(null);
-  const shown = items.filter((i) => cat === "All" || i.category === cat);
+  const shown = items;
 
   const step = useCallback(
     (d) => setOpen((o) => (o === null ? o : (o + d + shown.length) % shown.length)),
@@ -30,32 +28,30 @@ export default function GalleryGrid({ items }) {
 
   return (
     <>
-      <div className="tags" role="group" aria-label="Filter gallery" style={{ marginBottom: 28 }}>
-        {cats.map((c) => (
-          <button
-            key={c}
-            className={`chip${cat === c ? " on" : ""}`}
-            aria-pressed={cat === c}
-            onClick={() => setCat(c)}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-      <div className="gal">
+      {/* One large photo with four around it; every tile is 16:9, the same shape as the originals. */}
+      <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((it, idx) => (
-          <button
-            key={`${cat}-${it.src}`}
-            className="gal-item"
-            style={{ "--i": idx }}
-            onClick={() => setOpen(idx)}
-            aria-label={`Open photo: ${it.caption}`}
-          >
-            <Image src={it.src} alt={it.alt} width={600} height={450} />
-            <span>{it.caption}</span>
-          </button>
+          <li key={it.src} className={idx === 0 ? "sm:col-span-2 lg:row-span-2" : ""}>
+            <button
+              type="button"
+              className="group relative block aspect-video h-full w-full cursor-zoom-in overflow-hidden rounded-2xl border-2 border-[#f8b50e] bg-[#1e263d] p-0"
+              onClick={() => setOpen(idx)}
+              aria-label={`Open photo: ${it.caption}`}
+            >
+              <Image
+                src={it.src}
+                alt={it.alt}
+                fill
+                sizes={idx === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 640px) 50vw, 100vw"}
+                className="object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1e263d] to-transparent px-4 pb-3 pt-10 text-left font-bold text-white ${idx === 0 ? "text-xl" : "text-sm"}`}>
+                {it.caption}
+              </span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
       {open !== null && shown[open] && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={shown[open].caption} onClick={() => setOpen(null)}>
           <button className="lb-close" aria-label="Close photo" onClick={() => setOpen(null)}>×</button>
