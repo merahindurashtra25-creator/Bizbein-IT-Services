@@ -23,6 +23,8 @@ const faqs = [
   ["Where can students read about internships?", "On the Internships page."],
 ];
 
+const accents = ["#1e3a8a", "#d97706", "#4f46e5", "#f8b400"];
+
 export default function MousPage() {
   return (
     <main className="styled">
@@ -37,14 +39,38 @@ export default function MousPage() {
       </section>
       <section className="wrap sec">
         <InView className="grid2">
-          {mous.map((m) => (
-            <div className="card" key={m.partner}>
-              <Image src={m.logo} alt={`${m.partner} logo`} width={180} height={48} />
-              <p style={{ margin: "18px 0 4px" }}><small>{m.area}, signed {m.year}</small></p>
-              <h3>{m.partner}</h3>
-              <p>{m.detail}</p>
-            </div>
-          ))}
+          {mous.map((m, i) => {
+            const color = accents[i % accents.length];
+            return (
+              <article
+                className="card group relative !flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+                key={m.partner}
+              >
+                <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: color }} />
+                <div className="flex items-center justify-between gap-3">
+                  <Image src={m.logo} alt={`${m.partner} logo`} width={180} height={48} />
+                  <span className="shrink-0 rounded-full bg-[#1e263d] px-3 py-1 text-sm font-semibold text-white">
+                    {m.year}
+                  </span>
+                </div>
+                <span
+                  className="mt-6 self-start rounded-full px-3 py-1 text-sm font-semibold text-[#1e263d]"
+                  style={{ background: `${color}22`, border: `1px solid ${color}66` }}
+                >
+                  {m.area}
+                </span>
+                <h3 className="mt-3">{m.partner}</h3>
+                <p>{m.detail}</p>
+                <Link
+                  href="/contact"
+                  className="mt-auto flex items-center gap-2 border-t border-black/10 pt-4 font-semibold text-[#1e263d]"
+                >
+                  Partner with us
+                  <span className="transition group-hover:translate-x-1.5" style={{ color }}>&rarr;</span>
+                </Link>
+              </article>
+            );
+          })}
         </InView>
       </section>
       <Faq items={faqs} />
