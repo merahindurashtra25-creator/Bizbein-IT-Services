@@ -25,6 +25,8 @@ const faqs = [
   ["Can an internship lead to a job?", "The best interns may receive a pre-placement offer."],
 ];
 
+const accents = ["#1e3a8a", "#d97706", "#4f46e5"];
+
 export default function InternshipsPage() {
   return (
     <main className="styled">
@@ -49,16 +51,38 @@ export default function InternshipsPage() {
       <section className="wrap sec">
         <h2 className="dh"><span>Internship tracks</span></h2>
         <InView className="grid3">
-          {internshipTracks.map((t) => (
-            <div className="card" key={t.title}>
-              <small>{t.duration}, {t.mode}</small>
-              <h3 style={{ marginTop: 6 }}>{t.title}</h3>
-              <p>{t.detail}</p>
-              <ul className="tags">
-                {t.skills.map((s) => <li key={s}>{s}</li>)}
-              </ul>
-            </div>
-          ))}
+          {internshipTracks.map((t, i) => {
+            const color = accents[i % accents.length];
+            return (
+              <article
+                className="card group relative !flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+                key={t.title}
+              >
+                <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: color }} />
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-[#1e263d] px-3 py-1 text-sm font-semibold text-white">{t.duration}</span>
+                  <span
+                    className="rounded-full px-3 py-1 text-sm font-semibold text-[#1e263d]"
+                    style={{ background: `${color}22`, border: `1px solid ${color}66` }}
+                  >
+                    {t.mode}
+                  </span>
+                </div>
+                <h3 className="mt-5">{t.title}</h3>
+                <p>{t.detail}</p>
+                <ul className="tags">
+                  {t.skills.map((s) => <li key={s}>{s}</li>)}
+                </ul>
+                <a
+                  href={`mailto:${company.email}?subject=${encodeURIComponent("Internship application: " + t.title)}`}
+                  className="mt-auto flex items-center gap-2 border-t border-black/10 pt-4 font-semibold text-[#1e263d]"
+                >
+                  Apply for this track
+                  <span className="transition group-hover:translate-x-1.5" style={{ color }}>&rarr;</span>
+                </a>
+              </article>
+            );
+          })}
         </InView>
       </section>
 

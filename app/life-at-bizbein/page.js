@@ -1,6 +1,7 @@
 import CtaStrip from "../../components/CtaStrip";
 import { HeartHandshake, MessageSquare, Rocket, Target } from "lucide-react";
 import Faq from "../../components/Faq";
+import CareerForm from "../../components/CareerForm";
 import { lifeDay, lifeMoments, lifeValues } from "../../lib/more-data";
 
 export const metadata = {
@@ -108,6 +109,10 @@ export default function LifePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="wrap sec !pt-0" id="apply">
+        <CareerForm title="Apply to join our team" />
       </section>
 
       <Faq items={faqs} />

@@ -9,7 +9,7 @@ const BOX = "!rounded-[10px] !border-[1.5px] !border-[#c3c9de] !bg-[#fff] focus:
 
 const EMPTY = { name: "", email: "", phone: "", role: "Other role", message: "" };
 
-export default function CareerForm() {
+export default function CareerForm({ title = "Apply to join us" }) {
   const [form, setForm] = useState(EMPTY);
   const [token, setToken] = useState("");
   const [status, setStatus] = useState({ type: "", text: "" });
@@ -43,7 +43,7 @@ export default function CareerForm() {
   return (
     <form className="card form qq-form mx-auto max-w-3xl" onSubmit={onSubmit} aria-label="Career enquiry form">
       <div className="qq-head">
-        <h2>Apply to join us</h2>
+        <h2>{title}</h2>
         <p className="qq-intro">Tell us about yourself and the role you want.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
