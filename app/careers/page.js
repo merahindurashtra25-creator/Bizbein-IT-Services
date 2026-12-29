@@ -17,6 +17,11 @@ const faqs = [
   ["Where is the team based?", "Our team works from Zirakpur, Punjab."],
   ["I am a student or fresh graduate. Can I apply?", "Our internship programme is the best way in for those starting out. See the Internships page."],
   ["Where can I ask about a role?", "Email info@bizbein.com with your resume and the role you are interested in."],
+  ["What roles are open?", "The current roles are listed under Open positions on this page."],
+  ["Can I apply if my role is not listed?", "Yes. Choose Other role in the form, or email your resume so we can keep it on file."],
+  ["What should my application include?", "Your experience, main skills and a link to your work, such as a portfolio or GitHub."],
+  ["How does the hiring process work?", "You apply, have a 20-minute screening call, complete a practical task and then have a final conversation."],
+  ["What are the working hours?", "Core hours are 11 to 4, and you organise the rest."],
 ];
 
 const perkIcons = [Rocket, Clock, CalendarCheck, Award];

@@ -1,5 +1,6 @@
 import "@fontsource-variable/bricolage-grotesque";
 import Link from "next/link";
+import Faq from "../../components/Faq";
 import IdeaMachine from "./IdeaMachine";
 import Hooks from "./Hooks";
 import VibeCheck from "./VibeCheck";
@@ -47,6 +48,17 @@ const socials = [
   ["Meta & Google ads", "Put budget behind what works and reach people likely to buy."],
   ["Landing pages & tracking", "See which ad actually brought the enquiry. Receipts, not vibes."],
   ["Monthly report", "Reach, engagement, followers and leads, in plain language."],
+];
+
+const faqs = [
+  ["What is Socially Unhinged?", "Our page of Gen Z social media ideas for brands."],
+  ["Do I have to use slang in my posts?", "Nope. One word per caption, max, and only if it sounds like you."],
+  ["How often should I post?", "Start with at least one short video a week."],
+  ["Do I need fancy equipment?", "No. Your actual team and a phone camera work."],
+  ["Do I have to be on camera?", "Not you specifically, but real faces from your team help a lot."],
+  ["Are the idea and caption tools free?", "Yes. Use them right on this page."],
+  ["Can BizBein run my Instagram?", "Yes. Our Instagram handling covers content, posting and replies every month."],
+  ["Will my reel go viral?", "No promises. We track reach and engagement and improve from there."],
 ];
 
 function Marquee({ words, reverse }) {
@@ -175,6 +187,8 @@ export default function GenZPage() {
           <Link href="/contact" className={s.pill}>Slide into our inbox</Link>
         </div>
       </section>
+
+      <Faq items={faqs} title="Questions, no cap" />
     </main>
   );
 }

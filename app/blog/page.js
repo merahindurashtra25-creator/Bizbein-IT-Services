@@ -11,6 +11,12 @@ export const metadata = {
 const faqs = [
   ["What do you write about?", "Practical advice on websites, search visibility and digital marketing for businesses."],
   ["Can you help me apply what I read?", "Yes. Send us your requirement through the contact form and we reply within one working day."],
+  ["Which topics are covered?", "Websites, hospitality and local SEO, with practical tips for business owners."],
+  ["Are the articles free to read?", "Yes. All articles on this page are free."],
+  ["How long does an article take to read?", "Each article shows its reading time, usually a few minutes."],
+  ["Who are the guides for?", "Business owners planning a website or trying to get more enquiries online."],
+  ["Can I suggest a topic?", "Yes. Send your idea through the contact page."],
+  ["Do you offer SEO as a service?", "Yes. We offer monthly SEO, including local SEO and Google Business Profile setup."],
 ];
 
 export default function BlogPage() {

@@ -8,6 +8,11 @@ const faqs = [
   ["Do you guarantee rankings or sales?", "No. Results depend on many factors, so we do not guarantee rankings, follower counts or sales figures."],
   ["Which law applies to these terms?", "The laws of India, with jurisdiction in SAS Nagar (Mohali), Punjab."],
   ["Who do I contact about the terms?", "Email info@bizbein.com."],
+  ["What defines the scope of my project?", "A Statement of Work signed by both sides, covering scope, timelines and payment milestones."],
+  ["When are payments due?", "According to the payment milestones in your Statement of Work."],
+  ["How are monthly services billed?", "As agreed in your Statement of Work."],
+  ["Which services do these terms cover?", "Website development, Instagram handling, SEO and digital marketing."],
+  ["What if I want to change the scope?", "Contact us, and agree any change in writing before work on it starts."],
 ];
 
 export default function TermsPage() {

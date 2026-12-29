@@ -14,6 +14,12 @@ export const metadata = {
 const faqs = [
   ["Where is the office?", "On VIP Road, Zirakpur, Punjab."],
   ["How can I join the team?", "Check the Careers page for jobs and the Internships page for internships."],
+  ["What are the working hours?", "Core hours are 11 to 4, and you organise the rest."],
+  ["What does a typical day look like?", "A short stand-up, focus time, lunch together, afternoon reviews and a wrap-up."],
+  ["How does the team learn?", "A short Friday session with a demo, a tool or a talk."],
+  ["Which festivals do you celebrate?", "Diwali, Lohri and Baisakhi are celebrated together at the office."],
+  ["Are there team outings?", "Yes, a day out every quarter."],
+  ["Is there a learning budget?", "Courses and certifications that help your role are reimbursed."],
 ];
 
 export default function LifePage() {

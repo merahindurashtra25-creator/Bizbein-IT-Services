@@ -72,6 +72,10 @@ const faqs = [
     "How do I get a price?",
     "Tell us what you need through the contact form. Every project starts with a free call and a written plan with timeline and pricing. We reply within one working day.",
   ],
+  ["Which areas do you serve?", "We are based in the Chandigarh Tricity and serve businesses across India."],
+  ["What services do you offer?", "Single-page, multi-page, industry and e-commerce websites, plus Instagram handling, SEO and digital marketing."],
+  ["Will my website work on mobile phones?", "Yes. We design mobile-first, with click-to-call, WhatsApp and enquiry forms."],
+  ["What happens after I send an enquiry?", "We reply within one working day, discuss your needs and send a written plan."],
 ];
 
 const heroServices = [

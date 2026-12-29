@@ -17,6 +17,12 @@ const faqs = [
   ["How do I apply?", "Email your resume, college name and a link to any work to info@bizbein.com, with the track you want in the subject line."],
   ["What happens after I apply?", "We will call you for a short interview and a small task."],
   ["Will I work on real projects?", "Yes. Interns work on live client projects with a mentor."],
+  ["Which internship tracks are there?", "Web development, digital marketing and UI/UX design."],
+  ["How long is an internship?", "3 or 6 months for web development, and 3 months for the other tracks."],
+  ["Is the internship on-site?", "Web development and digital marketing are on-site in Zirakpur. UI/UX design is hybrid."],
+  ["Is there a stipend?", "A stipend is based on your track and performance."],
+  ["Will I get a certificate?", "Yes, on completion. Strong performers can also get a letter of recommendation."],
+  ["Can an internship lead to a job?", "The best interns may receive a pre-placement offer."],
 ];
 
 export default function InternshipsPage() {

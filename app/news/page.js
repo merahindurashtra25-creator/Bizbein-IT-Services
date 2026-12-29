@@ -11,6 +11,12 @@ export const metadata = {
 const faqs = [
   ["What is posted here?", "News and announcements from BizBein InfoTech."],
   ["Who do I contact about an announcement?", "Email info@bizbein.com."],
+  ["What kind of updates can I expect?", "Company news, partnerships, launches and recognition."],
+  ["In what order is news shown?", "The newest item appears first."],
+  ["Where can I read practical guides?", "Visit the Blog page."],
+  ["Where can I learn about your partnerships?", "Visit the MoUs and partnerships page."],
+  ["Are you hiring?", "See the Careers and Internships pages."],
+  ["Where is BizBein based?", "On VIP Road, Zirakpur, Punjab."],
 ];
 
 function fmt(d) {

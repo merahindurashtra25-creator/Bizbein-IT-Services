@@ -11,6 +11,11 @@ const faqs = [
   ["How soon will you reply?", "Within one working day."],
   ["What should I include in my message?", "Your business, what you need and the service you are interested in."],
   ["Can I email you instead?", "Yes. Write to info@bizbein.com."],
+  ["Can I message you on WhatsApp?", "Yes. Use the WhatsApp card at the top of this page."],
+  ["Where is your office?", "SCO 42, Second Floor, VIP Road, Zirakpur, SAS Nagar (Mohali), Punjab 140603."],
+  ["Is a phone number required in this form?", "No. It is optional here, but it helps if you would like a call."],
+  ["Can I ask about more than one service?", "Yes. Choose General enquiry and list what you need in your message."],
+  ["Is the first call free?", "Yes. Every project starts with a free call and a written plan."],
 ];
 
 export default function ContactPage() {

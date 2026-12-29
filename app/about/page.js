@@ -17,6 +17,11 @@ const faqs = [
   ["Where is BizBein based?", "Our office is at SCO 42, Second Floor, VIP Road, Zirakpur, SAS Nagar (Mohali), Punjab."],
   ["What does BizBein do?", "We build websites and run digital marketing, including SEO and Instagram handling."],
   ["Do you work with clients outside Punjab?", "Yes. We work with businesses across India."],
+  ["How do I start a project?", "Send an enquiry through the website, or reach us by phone, email or WhatsApp."],
+  ["Is the first consultation free?", "Yes. We talk about your business, customers, needs and budget."],
+  ["Will I get a written quote?", "Yes. The plan sets out the scope, timeline and price for your approval."],
+  ["Who is on the team?", "Our founder and our developers are introduced in the Leadership and team section on this page."],
+  ["Do you help after launch?", "Yes. We show your team how to use the website and stay available for help."],
 ];
 
 const clientSteps = [

@@ -11,6 +11,12 @@ export const metadata = {
 const faqs = [
   ["What is in the gallery?", "Photos of our projects, our team and life at the Zirakpur office."],
   ["Can you build something similar for my business?", "Tell us what you liked through the contact form and we will reply within one working day."],
+  ["Can I view only projects or team photos?", "Yes. The photos are grouped into Projects and Team."],
+  ["Are there live website demos?", "Yes. Several service pages have a View live demo button."],
+  ["Which kinds of websites do you build?", "Business, restaurant and hotel, real estate, e-commerce and school or university websites."],
+  ["Can my website have its own photo gallery?", "Yes. Tell us you want one when we plan your pages."],
+  ["What photos should I send for my website?", "Clear photos of your products, premises, work and team."],
+  ["Where can I see more about your team?", "Visit the About and Life at BizBein pages."],
 ];
 
 export default function GalleryPage() {

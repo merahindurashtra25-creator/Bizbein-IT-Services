@@ -15,6 +15,11 @@ const faqs = [
   ["Who do you sign MoUs with?", "Colleges, training bodies and studios."],
   ["What is an MoU with BizBein for?", "To create jobs, internships and shared projects."],
   ["How do we start one?", "Write to us through the contact page."],
+  ["Which areas do the partnerships cover?", "Internships, campus hiring, skill development, training and shared web work."],
+  ["Can our college arrange internships through an MoU?", "Yes, internships are one of the main aims. Write to us to discuss the details."],
+  ["Do you run workshops or courses?", "Our partnerships include joint workshops and short industry-focused courses."],
+  ["What should our proposal include?", "Your institution's name, what you want to achieve and a contact person."],
+  ["Where can students read about internships?", "On the Internships page."],
 ];
 
 export default function MousPage() {

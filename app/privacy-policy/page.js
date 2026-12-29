@@ -8,6 +8,12 @@ const faqs = [
   ["Do you sell my information?", "No. We never sell or rent your personal information."],
   ["Where are submitted records stored?", "In Google Cloud Firestore, protected by role-based access controls, with reCAPTCHA to prevent spam."],
   ["How do I update or delete my data?", "Email your request to info@bizbein.com."],
+  ["What information do you collect through forms?", "Your name, contact details and what you submit, such as your requirement or job application."],
+  ["Why do you collect it?", "To respond to your request."],
+  ["Do career enquiries go through the same system?", "Yes. Career and contact forms are submitted and stored the same way."],
+  ["Who is notified when I submit a form?", "Your submission can be sent by email to our team so we can reply."],
+  ["Why is there a reCAPTCHA check?", "It helps block spam submissions."],
+  ["Does the website use analytics?", "It can use Google Analytics to measure how visitors use the site."],
 ];
 
 export default function PrivacyPolicyPage() {

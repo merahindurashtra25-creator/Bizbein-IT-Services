@@ -51,6 +51,10 @@ const faqs = [
   ["Which website is right for my business?", "Choose a single page for a launch, offer or personal brand, a multi-page site if you offer several services, and a store if you want to take orders and payments online."],
   ["Can I update the website myself?", "Multi-page and e-commerce websites include an admin panel. We also train your team at launch."],
   ["Do you help after launch?", "Yes. We offer ongoing support after your website goes live."],
+  ["Are the package prices fixed?", "No. They are indicative ranges. Your final price is confirmed in a written plan."],
+  ["Can I start small and upgrade later?", "Yes. A single-page website can be expanded into a multi-page website."],
+  ["Which payment methods can an online store accept?", "UPI, cards, net banking and Cash on Delivery."],
+  ["Are marketing services billed monthly?", "Yes. Instagram handling, SEO and digital marketing run monthly, as agreed in your Statement of Work."],
 ];
 
 function Cell({ value }: { value: string | boolean }) {
