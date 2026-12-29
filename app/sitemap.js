@@ -9,6 +9,7 @@ export default function sitemap() {
     "/contact",
     "/blog",
     "/careers",
+    "/shop",
     "/news",
     "/mous",
     "/internships",

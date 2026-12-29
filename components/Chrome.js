@@ -87,6 +87,7 @@ const footerSocial = [
 const links = [
   ["/about", "About"],
   ["/careers", "Careers"],
+  ["/shop", "Shop"],
   ["/news", "News"],
 ];
 
