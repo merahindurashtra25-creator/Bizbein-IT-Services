@@ -25,21 +25,30 @@ export default function ServicesShowcase() {
 
   return (
     <main className="svc w-full bg-background text-foreground">
-      <section className="svc-hero">
-        <div className="svc-hero-media">
-          <img src="/images/services-hero.png" alt="Website development, SEO, digital marketing and social media management" />
+      <section className="phero has-video" style={{ minHeight: "min(56.25vw, calc(100svh - 150px))" }}>
+        <img
+          className="bgvid lg:!left-auto lg:!w-[68%] lg:[mask-image:linear-gradient(90deg,transparent,#000_30%)]"
+          src="/images/services-banner.jpg"
+          alt="Developer desk with a code editor on a monitor, a laptop, headphones and a desk lamp"
+          width={1442}
+          height={1091}
+          fetchPriority="high"
+          style={{ objectPosition: "center 60%" }}
+        />
+        <div className="wrap">
+          <h1 className="h1">Our Services</h1>
+          <p className="lead" style={{ maxWidth: 460 }}>
+            Websites built for your industry, plus the marketing to bring in customers.
+            Every project starts with a free call and a written plan with timeline and pricing.
+          </p>
+          <div className="cta">
+            <a className="btn" href="#quote">Get a free quote</a>
+            <a className="btn ghost-dark" href="#all-services">See all services</a>
+          </div>
         </div>
-        <QuickQuote source="services" />
       </section>
 
-      <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-10 text-center">
-        <h1 className="dh text-5xl font-bold tracking-tighter sm:text-6xl"><span>Services.</span></h1>
-        <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-          Websites built for your industry, plus the marketing to bring in
-          customers. Every project starts with a free call and a written plan
-          with timeline and pricing.
-        </p>
-
+      <section id="all-services" className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-12 pb-10 text-center">
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <button
             type="button"
@@ -112,6 +121,10 @@ export default function ServicesShowcase() {
             );
           })}
         </ul>
+      </section>
+
+      <section id="quote" className="mx-auto w-full max-w-md scroll-mt-24 px-6 pb-6">
+        <QuickQuote source="services" />
       </section>
 
       <PackagesFaq />
