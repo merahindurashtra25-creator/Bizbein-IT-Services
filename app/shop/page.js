@@ -8,10 +8,8 @@ export const metadata = {
 export default function ShopPage() {
   return (
     <main className="careers">
-      {/* Same height as before. The blurred copy fills any gap so the artwork is never cut. */}
-      <a href="#courses" aria-label="Explore our courses" className="relative block overflow-hidden border-b border-[#d9ddea]">
-        <img src="/images/banners/shop-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" />
-        <img src="/images/banners/shop-banner.jpg" alt="Our Shop: courses, internship and training" width={1920} height={640} fetchPriority="high" className="relative block h-auto w-full object-contain sm:h-[min(56.25vw,calc(100svh-150px))] sm:min-h-[420px]" />
+      <a href="#courses" aria-label="Explore our courses" className="block border-b border-[#d9ddea]">
+        <img src="/images/banners/shop-banner.jpg" alt="Our Shop: courses, internship and training" width={2172} height={724} fetchPriority="high" className="block h-auto w-full" />
       </a>
       <h1 className="sr-only">Our Shop: online courses at BizBein</h1>
       <CourseShop />
