@@ -22,6 +22,13 @@ const faqs = [
   ["Is there a learning budget?", "Courses and certifications that help your role are reimbursed."],
 ];
 
+const officePhotos = [
+  ["reception", "Where you are welcomed", "Our front desk is the first stop for visitors and new enquiries.", "A receptionist going through papers with a visitor at the front desk"],
+  ["calling-desks", "Conversations with clients", "Headsets on, the team takes calls and keeps records up to date.", "Team members wearing headsets at a row of cubicle desks"],
+  ["workstations", "Room to concentrate", "Partitioned desks give everyone their own space to get through the day’s work.", "Team members typing on laptops at partitioned workstations"],
+  ["focused-work", "Heads down, getting it done", "A quiet desk for planning, follow-ups and detailed work.", "A woman working on a laptop at an office desk"],
+];
+
 export default function LifePage() {
   return (
     <main>
@@ -36,6 +43,33 @@ export default function LifePage() {
             <Link className="btn" href="/careers">See open roles</Link>
             <Link className="btn ghost" href="/gallery">Photo gallery</Link>
           </div>
+        </div>
+      </section>
+
+      <section className="wrap sec !pb-0">
+        <h2>Inside our office</h2>
+        <p className="lead">A look at where we meet, call, build and learn on VIP Road, Zirakpur.</p>
+
+        <figure className="m-0 mt-8 grid overflow-hidden rounded-3xl bg-[#1e263d] lg:grid-cols-[1.6fr_1fr]">
+          <img src="/images/life/team-room.jpg" alt="Six team members working on laptops around a meeting table" width={1400} height={788} className="h-full w-full object-cover" />
+          <figcaption className="flex flex-col justify-center p-6 sm:p-8">
+            <h3 className="!m-0 !text-2xl !text-white">Working side by side</h3>
+            <p className="mb-0 mt-3 !text-white">
+              Around one table, people can share screens, ask for a second opinion and solve problems together.
+            </p>
+          </figcaption>
+        </figure>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {officePhotos.map(([file, title, text, alt]) => (
+            <figure key={file} className="m-0 overflow-hidden rounded-2xl border-2 border-[#f8b50e]">
+              <img src={`/images/life/${file}.jpg`} alt={alt} width={1400} height={788} loading="lazy" className="aspect-video w-full object-cover" />
+              <figcaption className="p-5">
+                <h3 className="!m-0 !text-xl">{title}</h3>
+                <p className="m-0 mt-2">{text}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
