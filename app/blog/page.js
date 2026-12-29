@@ -20,6 +20,8 @@ const faqs = [
   ["Do you offer SEO as a service?", "Yes. We offer monthly SEO, including local SEO and Google Business Profile setup."],
 ];
 
+const accents = ["#1e3a8a", "#d97706", "#4f46e5", "#f8b400"];
+
 export default function BlogPage() {
   return (
     <main className="styled">
@@ -34,15 +36,35 @@ export default function BlogPage() {
       </section>
       <section className="wrap sec">
         <div className="posts">
-          {blogPosts.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="post">
-              <small>
-                {post.category}, {post.readTime}
-              </small>
-              <h3>{post.title}</h3>
-              <p>{post.excerpt}</p>
-            </Link>
-          ))}
+          {blogPosts.map((post, i) => {
+            const color = accents[i % accents.length];
+            return (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="post group relative !flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+              >
+                <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: color }} />
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    className="rounded-full px-3 py-1 text-sm font-semibold text-[#1e263d]"
+                    style={{ background: `${color}22`, border: `1px solid ${color}66` }}
+                  >
+                    {post.category}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-[#1e263d] px-3 py-1 text-sm font-semibold text-white">
+                    {post.readTime}
+                  </span>
+                </div>
+                <h3 className="mt-5">{post.title}</h3>
+                <p>{post.excerpt}</p>
+                <span className="mt-auto flex items-center gap-2 border-t border-black/10 pt-4 font-semibold text-[#1e263d]">
+                  Read article
+                  <span className="transition group-hover:translate-x-1.5" style={{ color }}>&rarr;</span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
       <Faq items={faqs} />
