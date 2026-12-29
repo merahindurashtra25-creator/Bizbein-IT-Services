@@ -9,7 +9,7 @@ export default function CtaStrip({ title = "", text = "", href = "/contact", lab
           <h2>{title}</h2>
           <p>{text}</p>
           <div>
-            <Link href={href}>{label}</Link>
+            <Link href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</Link>
             <Link href={href2}>{label2}</Link>
           </div>
         </div>

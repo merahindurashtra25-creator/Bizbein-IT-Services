@@ -1,3 +1,4 @@
+import { company } from "../../lib/data";
 import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
@@ -49,11 +50,12 @@ export default function MousPage() {
       <Faq items={faqs} />
 
       <CtaStrip
-        title="Partner With Us"
-        text="Colleges and training bodies can write to us to start an MoU."
-        label="Contact Us"
-        href2="/internships"
-        label2="View Internships"
+        title="Follow BizBein on LinkedIn"
+        text="Updates on our partnerships and campus programmes."
+        href={company.linkedin}
+        label="Follow us"
+        href2="/contact"
+        label2="Partner with us"
       />
     </main>
   );

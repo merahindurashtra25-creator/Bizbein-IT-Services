@@ -1,8 +1,9 @@
+import CtaStrip from "../../../components/CtaStrip";
 import Faq from "../../../components/Faq";
 import { Network } from "../../../components/Fx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogPosts } from "../../../lib/data";
+import { company, blogPosts } from "../../../lib/data";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -75,6 +76,14 @@ export default function BlogPostPage({ params }) {
         </article>
       </section>
       <Faq items={[...(postFaqs[post.slug] || []), ...faqs]} />
+      <CtaStrip
+        title="Follow BizBein on LinkedIn"
+        text="Tips on websites, SEO and social media from our team."
+        href={company.linkedin}
+        label="Follow us"
+        href2="/contact"
+        label2="Contact us"
+      />
 
     </main>
   );

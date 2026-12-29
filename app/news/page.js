@@ -1,3 +1,4 @@
+import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
 import { Network } from "../../components/Fx";
 import Link from "next/link";
@@ -50,15 +51,14 @@ export default function NewsPage() {
         </ul>
       </section>
 
-      <section className="wrap sec !pt-0">
-        <div className="flex flex-col items-center justify-between gap-5 rounded-3xl bg-[#1e263d] p-8 text-center md:flex-row md:text-left">
-          <div>
-            <h2 className="!m-0 !text-2xl !text-white">Follow BizBein on LinkedIn</h2>
-            <p className="m-0 mt-2 !text-white">See our updates between news posts.</p>
-          </div>
-          <a className="btn shrink-0" href={company.linkedin} target="_blank" rel="noopener noreferrer">Follow us</a>
-        </div>
-      </section>
+      <CtaStrip
+        title="Follow BizBein on LinkedIn"
+        text="News, launches and partnerships from our team."
+        href={company.linkedin}
+        label="Follow us"
+        href2="/contact"
+        label2="Contact us"
+      />
 
       <Faq items={faqs} />
 

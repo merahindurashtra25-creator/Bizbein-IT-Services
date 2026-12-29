@@ -98,12 +98,12 @@ export default function InternshipsPage() {
       <Faq items={faqs} />
 
       <CtaStrip
-        title="Want a Full-Time Role?"
-        text="Many of our team started as interns."
-        href="/careers"
-        label="View Careers"
-        href2="/contact"
-        label2="Contact Us"
+        title="Follow BizBein on LinkedIn"
+        text="See what our team and interns are working on."
+        href={company.linkedin}
+        label="Follow us"
+        href2="/careers"
+        label2="View careers"
       />
     </main>
   );
