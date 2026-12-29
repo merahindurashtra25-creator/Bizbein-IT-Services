@@ -1,5 +1,5 @@
+import PageBanner from "../../components/PageBanner";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
 import GalleryGrid from "./GalleryGrid";
 import { galleryItems } from "../../lib/more-data";
 
@@ -22,13 +22,13 @@ const faqs = [
 export default function GalleryPage() {
   return (
     <main className="styled">
-      <section className="phero">
-        <Network />
-        <div className="wrap career-hero">
-          <h1 className="h1 dh"><span>Gallery</span></h1>
-          <p className="lead">A look at our projects, our team and life at the Zirakpur office.</p>
-        </div>
-      </section>
+      <PageBanner
+        src="/images/banners/gallery-banner.jpg"
+        width={1048}
+        height={356}
+        title="Photo gallery"
+        text="A visual journey of our best moments, projects and creative captures."
+      />
       <section className="wrap sec">
         <GalleryGrid items={galleryItems} />
       </section>
