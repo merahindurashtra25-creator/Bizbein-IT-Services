@@ -27,7 +27,7 @@ export default function NewsPage() {
   return (
     <main className="styled">
       <PageBanner
-        photo="/images/banners/news-photo.jpg"
+        src="/images/banners/news-banner.jpg"
         title="News &amp; updates"
         text="Explore our latest stories, announcements, events and achievements."
       />

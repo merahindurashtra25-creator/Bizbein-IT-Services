@@ -26,7 +26,7 @@ export default function BlogPage() {
   return (
     <main className="styled">
       <PageBanner
-        photo="/images/banners/blog-photo.jpg"
+        src="/images/banners/blog-banner.jpg"
         title="Our Blogs"
         text="Ideas, insights and updates on tech, business, design and more."
       />

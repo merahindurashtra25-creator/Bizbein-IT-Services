@@ -31,7 +31,7 @@ export default function InternshipsPage() {
   return (
     <main className="styled">
       <PageBanner
-        photo="/images/banners/internship-photo.jpg"
+        src="/images/banners/internship-banner.jpg"
         title="Internship program"
         text="Gain hands-on experience, work on real projects and build your professional skills with us."
       >

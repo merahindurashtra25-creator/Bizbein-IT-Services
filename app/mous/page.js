@@ -29,7 +29,7 @@ export default function MousPage() {
   return (
     <main className="styled">
       <PageBanner
-        photo="/images/banners/mou-photo.jpg"
+        src="/images/banners/mou-banner.jpg"
         title="MoU &amp; partnerships"
         text="Explore our official collaborations and strategic partnerships."
       />
