@@ -1,9 +1,7 @@
 "use client";
 import Faq from "../../components/Faq";
-import { Network } from "../../components/Fx";
 import { useEffect, useState } from "react";
 import { Briefcase, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
-import MascotWidget from "../../components/MascotWidget";
 import RecaptchaBox from "../../components/RecaptchaBox";
 import { company, services } from "../../lib/data";
 
@@ -68,18 +66,13 @@ export default function ContactPage() {
 
   return (
     <main>
-      <section className="phero !py-5">
-        <Network />
-        <div className="wrap flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
-          <div>
-            <h1 className="h1 !m-0 !text-3xl sm:!text-4xl">Contact us</h1>
-            <p className="lead !mb-0 !mt-2">
-              Tell us about your website or marketing requirement. We reply within one working day.
-            </p>
-          </div>
-          <div className="[&>div]:!py-0 [&_[role=button]]:!w-32">
-            <MascotWidget src="/images/mimo-support.png" alt="Mimo Support Mascot" initialBubble="Need help?" />
-          </div>
+      <section className="relative overflow-hidden border-b border-[#d9ddea]">
+        {/* Blurred copy fills the sides so the whole banner fits a short strip without cutting its text. */}
+        <img src="/images/banners/contact-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" />
+        <img src="/images/banners/contact-banner.jpg" alt="" width={1920} height={499} fetchPriority="high" className="relative mx-auto block h-auto w-full object-contain sm:h-[158px]" />
+        <div className="relative bg-[#faf8f3] px-4 py-5 text-center sm:sr-only">
+          <h1 className="!m-0 !text-3xl">Contact us</h1>
+          <p className="mb-0 mt-2">Tell us about your website or marketing requirement. We reply within one working day.</p>
         </div>
       </section>
 
