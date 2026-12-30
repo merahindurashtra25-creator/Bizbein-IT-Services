@@ -1257,7 +1257,7 @@ body main .qs li:not(:last-child)::after{left:41px;top:100%;bottom:auto;height:1
 .faq-art{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 20px}
 @media(min-width:981px){
   .faq .faq-center{max-width:1180px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
-  .faq .faq-art{grid-column:1;grid-row:1/span 2;max-width:480px;margin:48px auto 0;position:sticky;top:96px}
+  .faq .faq-art{grid-column:1;grid-row:1/span 2;max-width:480px;margin:48px auto 0}
   .faq .faq-center>:not(.faq-art){grid-column:2;min-width:0}
 }
 
@@ -1290,3 +1290,9 @@ body main .qs li p{font-size:14px}
 /* One quote form size and look on every page */
 body main form.quote-card{width:100%;max-width:440px;margin-inline:auto;box-sizing:border-box}
 body main form.quote-card .qq-head h2{color:#faf8f3;-webkit-text-fill-color:#faf8f3;font-size:28px;line-height:1.3;text-align:left;margin:0}
+
+/* FAQ "More questions" button */
+.faq-list details[hidden]{display:none}
+.faq-list details:last-child,.faq-list details:has(+details[hidden]){border-bottom:1px solid var(--line)}
+.faq-more{display:block;margin:20px auto 0;padding:10px 24px;border:2px solid var(--saffron);border-radius:8px;background:transparent;color:inherit;font:700 16px var(--display);cursor:pointer}
+.faq-more:hover{background:var(--saffron);color:#1e263d}

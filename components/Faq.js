@@ -1,9 +1,10 @@
 import Link from "next/link";
+import FaqList from "./FaqList";
 
 // Same FAQ pattern as the home page
-export default function Faq({ items, title = "Questions we hear first", ask = true }) {
+export default function Faq({ items, title = "Questions we hear first", ask = true, style = undefined }) {
   return (
-    <section className="wrap sec faq">
+    <section className="wrap sec faq" style={style}>
       <div className="faq-center">
         <img className="faq-art" src="/images/faq-art.webp" alt="" width={900} height={900} loading="lazy" />
         <div className="faq-head">
@@ -17,14 +18,7 @@ export default function Faq({ items, title = "Questions we hear first", ask = tr
             </p>
           )}
         </div>
-        <div>
-          {items.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList items={items} />
       </div>
     </section>
   );

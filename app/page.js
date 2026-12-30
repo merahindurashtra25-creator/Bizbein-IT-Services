@@ -1,3 +1,4 @@
+import Faq from "../components/Faq";
 import CtaStrip from "../components/CtaStrip";
 import {
   ArrowRight,
@@ -257,28 +258,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap sec faq" style={{ paddingTop: 0 }}>
-        <div className="faq-center">
-          <img className="faq-art" src="/images/faq-art.webp" alt="" width={900} height={900} loading="lazy" />
-          <div className="faq-head">
-            <h2 className="dh"><span>Questions we hear first</span></h2>
-            <p className="lead">
-              Something missing?{" "}
-              <Link href="/contact" className="textlink">
-                Ask us directly
-              </Link>
-            </p>
-          </div>
-          <div>
-            {faqs.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqs} style={{ paddingTop: 0 }} />
 
 
       <CtaStrip
