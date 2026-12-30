@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Briefcase, Mail, Phone, User } from "lucide-react";
 import RecaptchaBox from "./RecaptchaBox";
 import { careerRoles } from "../lib/more-data";
@@ -15,6 +15,13 @@ export default function CareerForm({ title = "Apply to join us" }) {
   const [status, setStatus] = useState({ type: "", text: "" });
   const [loading, setLoading] = useState(false);
   const field = (key) => ({ value: form[key], onChange: (e) => setForm({ ...form, [key]: e.target.value }) });
+
+  // "Apply now" on a job card preselects that role here.
+  useEffect(() => {
+    const pick = (e) => setForm((f) => ({ ...f, role: e.detail }));
+    window.addEventListener("apply-role", pick);
+    return () => window.removeEventListener("apply-role", pick);
+  }, []);
 
   async function onSubmit(e) {
     e.preventDefault();
