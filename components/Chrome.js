@@ -98,7 +98,7 @@ const moreLinks = [
   ["/internships", "Internships", GraduationCap],
   ["/gallery", "Gallery", Images],
   ["/life-at-bizbein", "Life at BizBein", PartyPopper],
-  ["/genz", "Gen Z", Sparkles],
+  // ["/genz", "Gen Z", Sparkles], // hidden for now
 ];
 
 function Logo({ size = 36 }) {

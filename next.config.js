@@ -10,6 +10,8 @@ const nextConfig = {
   // Static demo sites live in public/demo; Next.js does not serve index.html for a folder.
   async redirects() {
     return [
+      // Gen Z page hidden for now: delete this line to bring it back.
+      { source: "/genz", destination: "/", permanent: false },
       { source: "/demo/restaurant", destination: "/demo/restaurant/index.html", permanent: false },
       { source: "/demo/school", destination: "/demo/school/index.html", permanent: false },
       { source: "/demo/fitness", destination: "/demo/fitness/index.html", permanent: false },
