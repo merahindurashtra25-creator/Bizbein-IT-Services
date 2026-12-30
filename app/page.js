@@ -132,8 +132,8 @@ export default function Home() {
 
       <section className="wrap sec home-about">
         <div>
-          <h2>Modern, user-friendly website designs that bring enquiries</h2>
-          <p className="lead">BizBein InfoTech is a Chandigarh team for custom website design, web development and digital marketing, serving businesses across India. You get one team from the first call to launch and support.</p>
+          <h2>Websites that bring you more customers</h2>
+          <p className="lead">We’re BizBein InfoTech, a team from Chandigarh. We make websites and promote your business online, anywhere in India. From your first call to going live and after, the same team helps you.</p>
           <Link className="btn" href="/about">About us</Link>
         </div>
         <div className="dev-slider story-slider">

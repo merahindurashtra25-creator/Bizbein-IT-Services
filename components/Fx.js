@@ -60,10 +60,10 @@ export function Interactions() {
 }
 
 const STAGES = [
-  ["Discover", "Understand your business and goals."],
-  ["Design", "Plan the user experience."],
-  ["Develop", "Build and test your solution."],
-  ["Launch & Support", "Go live with ongoing assistance."],
+  ["We Listen", "You tell us about your business and what you need."],
+  ["We Design", "We show you how your website will look."],
+  ["We Build", "We make your website and check that it works."],
+  ["Go Live & Get Help", "Your website goes online, and we help you after that too."],
 ];
 
 export function BuildShowcase() {
@@ -71,7 +71,7 @@ export function BuildShowcase() {
     <section className="qs">
       <div className="qs-in">
         <div>
-          <h2>Let’s Turn Your Idea Into a Digital Experience</h2>
+          <h2>Tell Us Your Idea, We’ll Build It Online</h2>
           <ol>
             {STAGES.map(([t, d]) => (
               <li key={t}><h3>{t}</h3><p>{d}</p></li>

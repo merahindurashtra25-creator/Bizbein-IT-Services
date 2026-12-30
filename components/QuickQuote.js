@@ -45,29 +45,29 @@ export default function QuickQuote({ source = "home", service = "", detailed = f
   if (detailed) {
     return (
       <form className="card form qq-form qs-form" onSubmit={onSubmit}>
-        <h2 id="quote-title">Get a Free Quote</h2>
-        <label className="f">Full Name
-          <input required autoComplete="name" placeholder="Enter your full name" {...field("name")} />
+        <h2 id="quote-title">Ask for a Free Price</h2>
+        <label className="f">Your Name
+          <input required autoComplete="name" placeholder="Type your name" {...field("name")} />
         </label>
-        <label className="f">Work Email
-          <input type="email" autoComplete="email" placeholder="Enter your work email" {...field("email")} />
+        <label className="f">Email
+          <input type="email" autoComplete="email" placeholder="Type your email" {...field("email")} />
         </label>
-        <label className="f">Phone Number
-          <input required type="tel" autoComplete="tel" placeholder="Enter your phone number" {...field("phone")} />
+        <label className="f">Mobile Number
+          <input required type="tel" autoComplete="tel" placeholder="Type your mobile number" {...field("phone")} />
         </label>
-        <label className="f">Select Service
+        <label className="f">What do you need?
           <select {...field("type")}>
-            <option value="General enquiry">Choose a service</option>
+            <option value="General enquiry">Choose one</option>
             {services.map((s) => <option key={s.slug}>{s.title}</option>)}
           </select>
         </label>
-        <label className="f">Tell us about your project
-          <textarea rows={3} placeholder="Share a few details about your project" {...field("details")} />
+        <label className="f">Tell us about your work
+          <textarea rows={3} placeholder="Write a few lines about what you want" {...field("details")} />
         </label>
         <RecaptchaBox onVerify={setToken} />
-        <button className="btn" disabled={loading}>{loading ? "Sending..." : "Request a Quote"}</button>
+        <button className="btn" disabled={loading}>{loading ? "Sending..." : "Get My Free Price"}</button>
         {status.text && <p role="status" className={status.type === "err" ? "msg-err" : "msg-ok"}>{status.text}</p>}
-        <p className="qs-note">We’ll use your details to respond to your enquiry.</p>
+        <p className="qs-note">We’ll only use your details to reply to you.</p>
       </form>
     );
   }
