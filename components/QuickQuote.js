@@ -74,7 +74,7 @@ export default function QuickQuote({ source = "home", service = "", detailed = f
 
   return (
     <Reveal delay={0.15}>
-      <form className="card form qq-form" onSubmit={onSubmit}>
+      <form className="card form qq-form quote-card" onSubmit={onSubmit}>
         <div className="qq-head">
           <h2 id="quote-title">Get a free quote</h2>
           <p className="qq-intro">We will call you within one working day.</p>

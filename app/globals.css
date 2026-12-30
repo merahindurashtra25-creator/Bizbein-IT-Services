@@ -1286,12 +1286,7 @@ body main .qs li::before{left:12px;width:48px;height:44px;font-size:19px}
 body main .qs li:not(:last-child)::after{left:35px;height:11px}
 body main .qs h3{font-size:18px}
 body main .qs li p{font-size:14px}
-body main .qs form.qs-form{padding:18px 22px;gap:8px;align-content:center}
-body main .qs .qs-form h2{font-size:24px}
-.qs-form textarea{min-height:56px;height:56px}
-@media(min-width:561px){
-  body main .qs form.qs-form{grid-template-columns:1fr 1fr;column-gap:12px}
-  body main .qs form.qs-form>*{grid-column:1/-1;min-width:0}
-  body main .qs form.qs-form>.f{grid-column:auto}
-  body main .qs form.qs-form>.f:has(textarea){grid-column:1/-1}
-}
+
+/* One quote form size and look on every page */
+body main form.quote-card{width:100%;max-width:440px;margin-inline:auto;box-sizing:border-box}
+body main form.quote-card .qq-head h2{color:#faf8f3;-webkit-text-fill-color:#faf8f3;font-size:28px;line-height:1.3;text-align:left;margin:0}

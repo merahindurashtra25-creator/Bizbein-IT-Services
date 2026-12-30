@@ -1,4 +1,5 @@
 "use client";
+import QuickQuote from "../../components/QuickQuote";
 import Faq from "../../components/Faq";
 import { useEffect, useState } from "react";
 import { Briefcase, CalendarDays, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
@@ -128,83 +129,7 @@ export default function ContactPage() {
       </section>
 
       <section className="wrap sec grid items-stretch gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <form className="card form qq-form" onSubmit={onSubmit} aria-label="Contact form">
-          <div className="qq-head">
-            <h2>Send us a message</h2>
-            <p className="qq-intro">We reply within one working day.</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-          <label className="f">
-            Full name
-            <span className="qq-field">
-              <User size={18} aria-hidden="true" />
-            <input
-              required
-              autoComplete="name"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-            />
-            </span>
-          </label>
-          <label className="f">
-            Email address
-            <span className="qq-field">
-              <Mail size={18} aria-hidden="true" />
-            <input
-              required
-              type="email"
-              autoComplete="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-            />
-            </span>
-          </label>
-          <label className="f">
-            Phone number (optional)
-            <span className="qq-field">
-              <Phone size={18} aria-hidden="true" />
-            <input
-              type="tel"
-              autoComplete="tel"
-              value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            />
-            </span>
-          </label>
-          <label className="f">
-            Service you are interested in
-            <span className="qq-field">
-              <Briefcase size={18} aria-hidden="true" />
-            <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
-              <option>General enquiry</option>
-              {services.map((svc) => (
-                <option key={svc.slug}>{svc.title}</option>
-              ))}
-            </select>
-            </span>
-          </label>
-          </div>
-          <label className="f">
-            Tell us about your business and what you need
-            <textarea
-              required
-              rows="4"
-              placeholder="Your business, goals and any timeline"
-              className="!rounded-[10px] !border-[1.5px] !border-[#c3c9de] !bg-[#fff] focus:!border-[#1e263d]"
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-            />
-          </label>
-          <RecaptchaBox onVerify={setRecaptchaToken} />
-          <button className="btn" disabled={loading} style={{ justifyContent: "center" }}>
-            {loading ? "Sending..." : "Send message"}
-          </button>
-          {status.text && (
-            <p role="status" className={status.type === "err" ? "msg-err" : "msg-ok"}>
-              {status.text}
-            </p>
-          )}
-        </form>
+        <QuickQuote key={form.type} source="contact" service={form.type} />
 
         <div className="flex flex-col rounded-3xl bg-[#1e263d] p-6 sm:p-8">
           <h2 className="!mb-4 !mt-0 flex items-center gap-2 !text-white">

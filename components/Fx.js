@@ -78,7 +78,7 @@ export function BuildShowcase() {
             ))}
           </ol>
         </div>
-        <QuickQuote detailed />
+        <QuickQuote source="home" />
       </div>
     </section>
   );
