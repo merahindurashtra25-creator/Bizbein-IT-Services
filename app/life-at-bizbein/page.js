@@ -32,7 +32,7 @@ const departments = [
   ["customer-service", "Customer Service Team", "They answer client questions, share updates and help solve problems.", "/images/life/customer-service.jpg"],
   ["marketing", "Marketing Team", "They plan campaigns, create content and track how they perform.", "/images/life/marketing.jpg"],
   ["reception", "Reception", "Where we welcome visitors and help them with their enquiries.", "/images/life/reception-desk.jpg"],
-  ["training", "Training Hall", "Where interns and team members learn and share new skills.", null],
+  ["training", "Training Hall", "Where interns and team members learn and share new skills.", "/images/life/training-hall.jpg"],
   ["cafeteria", "Cafeteria", "Where we take a break, have lunch and chat.", "/images/life/cafeteria.jpg"],
 ];
 
