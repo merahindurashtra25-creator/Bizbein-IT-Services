@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaStrip from "../../../components/CtaStrip";
 import Faq from "../../../components/Faq";
+import ServiceCards from "../../../components/ServiceCards";
 import { BuildShowcase } from "../../../components/Fx";
 import { locations } from "../../../lib/locations";
 
@@ -52,10 +53,8 @@ export default async function LocationPage({ params }) {
             </article>
           ))}
         </div>
-        <p style={{ textAlign: "center", marginTop: 24 }}>
-          <Link className="textlink" href="/services">See all our services</Link>
-        </p>
       </section>
+      <ServiceCards title={`Our services in ${c}`} />
       <BuildShowcase />
       <Faq items={faqs} title={`Questions from ${c}`} />
       <CtaStrip title={`Grow your business in ${c}`} text="Tell us what you need. We will guide you in simple words." />
