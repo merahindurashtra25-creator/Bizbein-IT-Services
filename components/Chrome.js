@@ -46,6 +46,7 @@ const megaColumns = [
   ]],
   ["Digital Marketing", Megaphone, [
     ["SEO Services", "/services/seo"],
+    ["Google My Business", "/contact"],
     ["Social Media Marketing", "/services/instagram-handling"],
     ["Google Ads Management", "/services/digital-marketing"],
     ["Digital Marketing Services", "/services/digital-marketing"],
