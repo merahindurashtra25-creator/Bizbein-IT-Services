@@ -3,8 +3,8 @@ import { GraduationCap } from "lucide-react";
 import CareerForm from "../../components/CareerForm";
 import Faq from "../../components/Faq";
 import Link from "next/link";
-import { ArrowRight, Award, CalendarCheck, Check, Clock, Rocket } from "lucide-react";
-import { CountUp } from "../../components/Anim";
+import { Award, CalendarCheck, Check, Clock, Rocket } from "lucide-react";
+import CareerBoard from "../../components/CareerBoard";
 import { company } from "../../lib/data";
 import { careerRoles, hiringSteps, perks } from "../../lib/more-data";
 
@@ -46,29 +46,9 @@ export default function CareersPage() {
 
       <section className="wrap sec" id="openings">
         <h2 className="dh"><span>
-          Open positions <span className="count-pill"><CountUp value={String(careerRoles.length)} /></span></span>
+          Open positions</span>
         </h2>
-        <ul className="m-0 grid list-none gap-4 p-0">
-          {careerRoles.map((r) => (
-            <li key={r.id} className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#d9ddea] p-6 shadow-[0_14px_30px_-20px_rgba(21,26,42,.35)] md:flex-row md:items-center">
-              <div>
-                <h3 className="!mb-1 !mt-0 !text-xl">{r.title}</h3>
-                <p className="mb-3 mt-0">{r.summary}</p>
-                <ul className="tags !m-0">
-                  <li>{r.type}</li>
-                  <li>{r.location}</li>
-                  <li>{r.experience}</li>
-                </ul>
-              </div>
-              <a
-                className="btn shrink-0"
-                href={`mailto:${company.email}?subject=${encodeURIComponent("Application: " + r.title)}`}
-              >
-                Apply <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <CareerBoard roles={careerRoles} email={company.email} />
         <p style={{ marginTop: 24, color: "var(--mut)", textAlign: "center" }}>
           Do not see your role? Send your resume to <a className="textlink" href={`mailto:${company.email}`}>{company.email}</a> and we will keep it on file.
         </p>
