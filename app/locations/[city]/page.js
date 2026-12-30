@@ -39,9 +39,9 @@ export default async function LocationPage({ params }) {
   return (
     <main className="styled">
       <section style={{ position: "relative" }}>
-        <img src={`/images/locations/${l.slug}.jpg`} alt="" width={1493} height={640} fetchPriority="high" style={{ display: "block", width: "100%", height: "auto" }} />
+        <img src={`/images/locations/${l.slug}.jpg`} alt="" width={2076} height={445} fetchPriority="high" style={{ display: "block", width: "100%", height: "auto" }} />
         {/* Clickable area over the button drawn in the banner */}
-        <a href="#services" aria-label="Explore Services" style={{ position: "absolute", left: "5.5%", top: "74%", width: "16.5%", height: "9%" }} />
+        <a href="#services" aria-label="Explore Services" style={{ position: "absolute", left: "4%", top: "84%", width: "11.7%", height: "12.6%" }} />
       </section>
       <section className="wrap sec" style={{ textAlign: "center" }}>
         {/* The heading is part of the banner; this one is for screen readers and search. */}
