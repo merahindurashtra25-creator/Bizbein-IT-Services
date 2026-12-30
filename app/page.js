@@ -133,7 +133,7 @@ export default function Home() {
       <section className="wrap sec home-about">
         <div>
           <h2>Websites that bring you more customers</h2>
-          <p className="lead">We’re BizBein InfoTech, a team from Chandigarh. We make websites and promote your business online, anywhere in India. From your first call to going live and after, the same team helps you.</p>
+          <p className="lead">We’re BizBein InfoTech. We make websites and promote your business online, anywhere in India. From your first call to going live and after, the same team helps you.</p>
           <Link className="btn" href="/about">About us</Link>
         </div>
         <div className="dev-slider story-slider">
