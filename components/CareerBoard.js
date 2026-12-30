@@ -7,7 +7,7 @@ const FILTERS = [
   ["mode", "Work mode", "All modes"],
   ["experience", "Experience", "Any experience"],
 ];
-const box = "w-full rounded-xl border border-[#d9ddea] bg-[#fff] px-4 py-3 text-[#1e263d]";
+const box = "w-full rounded-xl border border-[#1e263d] bg-[#fff] px-4 py-3 text-[#1e263d]";
 
 export default function CareerBoard({ roles, email }) {
   const [query, setQuery] = useState("");
@@ -34,7 +34,7 @@ export default function CareerBoard({ roles, email }) {
     <>
       <ul className="m-0 mb-6 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-4">
         {stats.map(([n, label]) => (
-          <li key={label} className="rounded-2xl border border-[#d9ddea] border-t-4 border-t-[#f8b50e] bg-[#fff] px-5 py-4">
+          <li key={label} className="rounded-2xl border border-[#1e263d] border-t-4 border-t-[#f8b50e] bg-[#fff] px-5 py-4">
             <b className="block text-3xl text-[#1e263d]">{n}</b>
             {label}
           </li>
@@ -42,13 +42,13 @@ export default function CareerBoard({ roles, email }) {
       </ul>
 
       <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
-        <aside className="rounded-2xl border border-[#d9ddea] border-t-4 border-t-[#f8b50e] bg-[#fff] p-5 lg:sticky lg:top-24" aria-label="Filter openings">
+        <aside className="rounded-2xl border border-[#1e263d] border-t-4 border-t-[#f8b50e] bg-[#fff] p-5 lg:sticky lg:top-24" aria-label="Filter openings">
           <div className="flex items-center justify-between">
             <h3 className="!m-0 !text-xl">Filters</h3>
             <button type="button" onClick={clear} className="font-bold text-[#8a6100]">Clear all</button>
           </div>
           {FILTERS.map(([key, label, all]) => (
-            <label key={key} className="mt-4 block border-t border-[#d9ddea] pt-4 font-bold text-[#1e263d]">
+            <label key={key} className="mt-4 block border-t border-[#1e263d] pt-4 font-bold text-[#1e263d]">
               {label}
               <select
                 className={`${box} mt-2 font-normal`}
@@ -75,11 +75,11 @@ export default function CareerBoard({ roles, email }) {
 
           <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
             {shown.map((r) => (
-              <li key={r.id} className="overflow-hidden rounded-2xl border border-[#d9ddea] border-l-4 border-l-[#f8b50e] bg-[#fff] flex flex-col">
+              <li key={r.id} className="overflow-hidden rounded-2xl border border-[#1e263d] border-l-4 border-l-[#f8b50e] bg-[#fff] flex flex-col">
                 <h3 className="!m-0 px-4 pt-4 !text-lg !text-[#1e263d]">{r.title}</h3>
                 <div className="flex flex-1 flex-col p-4 pt-2">
                 <p className="mb-3 mt-0 text-sm">{r.summary}</p>
-                <dl className="m-0 grid gap-px overflow-hidden rounded-xl border border-[#e3e6ef] bg-[#e3e6ef] mt-auto grid-cols-2">
+                <dl className="m-0 grid gap-px overflow-hidden rounded-xl border border-[#1e263d] bg-[#1e263d]/30 mt-auto grid-cols-2">
                   {[
                     ["Department", r.department],
                     ["Job type", r.type],
