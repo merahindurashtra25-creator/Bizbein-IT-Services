@@ -1268,3 +1268,11 @@ body main .qs li:not(:last-child)::after{left:41px;top:100%;bottom:auto;height:1
 
 /* Desktop menu: more room between links, spreading to the left. Font size unchanged. */
 @media(min-width:1200px){nav.main{gap:12px}.hdr nav.main .navlink{padding-inline:20px;white-space:nowrap}.hdr nav.main .navitem.split>.navlink{padding-right:2px}}
+
+/* Steps panel and enquiry form: same height on desktop */
+@media(min-width:861px){
+  body main .qs .qs-in{align-items:stretch}
+  body main .qs .qs-in>div{display:flex;flex-direction:column}
+  body main .qs ol{flex:1;display:flex;flex-direction:column;gap:16px}
+  body main .qs li{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0}
+}
