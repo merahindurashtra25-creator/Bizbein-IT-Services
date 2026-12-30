@@ -1,4 +1,5 @@
 import { blogPosts, services } from "../lib/data";
+import { locations } from "../lib/locations";
 
 export default function sitemap() {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.bizbein.com";
@@ -18,6 +19,7 @@ export default function sitemap() {
     // "/genz", // hidden for now
     "/privacy-policy",
     "/terms",
+    ...locations.map((l) => `/locations/${l.slug}`),
   ].map((route) => ({
     url: `${base}${route}`,
     lastModified: new Date(),

@@ -60,6 +60,8 @@ const megaColumns = [
   ]],
 ];
 
+import { locations } from "../lib/locations";
+
 const footerColumns = [
   ["Services", [
     ["Website Development", "/services"],
@@ -351,6 +353,11 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        <nav aria-label="Locations" style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", padding: "16px 0", borderTop: "1px solid rgba(250,248,243,.14)" }}>
+          {locations.map((l) => (
+            <Link key={l.slug} href={`/locations/${l.slug}`}>Website Design in {l.city}</Link>
+          ))}
+        </nav>
         <div className="foot-bottom">
           <span>© {company.name}. All rights reserved.</span>
           <span>
