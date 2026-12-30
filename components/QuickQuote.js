@@ -45,7 +45,7 @@ export default function QuickQuote({ source = "home", service = "", detailed = f
   if (detailed) {
     return (
       <form className="card form qq-form qs-form" onSubmit={onSubmit}>
-        <h2 id="quote-title">Ask for a Free Price</h2>
+        <h2 id="quote-title">Talk to Us for Free</h2>
         <label className="f">Your Name
           <input required autoComplete="name" placeholder="Type your name" {...field("name")} />
         </label>
@@ -65,7 +65,7 @@ export default function QuickQuote({ source = "home", service = "", detailed = f
           <textarea rows={3} placeholder="Write a few lines about what you want" {...field("details")} />
         </label>
         <RecaptchaBox onVerify={setToken} />
-        <button className="btn" disabled={loading}>{loading ? "Sending..." : "Get My Free Price"}</button>
+        <button className="btn" disabled={loading}>{loading ? "Sending..." : "Send My Enquiry"}</button>
         {status.text && <p role="status" className={status.type === "err" ? "msg-err" : "msg-ok"}>{status.text}</p>}
         <p className="qs-note">We’ll only use your details to reply to you.</p>
       </form>
