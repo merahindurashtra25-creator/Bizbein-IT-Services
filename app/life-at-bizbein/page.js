@@ -3,7 +3,7 @@ import { HeartHandshake, Mail, MapPin, MessageSquare, Phone, Rocket, Target } fr
 import Faq from "../../components/Faq";
 import CareerForm from "../../components/CareerForm";
 import { company } from "../../lib/data";
-import { lifeDay, lifeMoments, lifeValues } from "../../lib/more-data";
+import { lifeDay, lifeMoments, lifeValues, teamQuotes } from "../../lib/more-data";
 
 export const metadata = {
   title: "Life at BizBein",
@@ -102,6 +102,21 @@ export default function LifePage() {
           ))}
         </ol>
       </section>
+
+      {teamQuotes.length > 0 && (
+        <section className="wrap sec !pb-0">
+          <h2 className="dh"><span>In our team’s words</span></h2>
+          <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
+            {teamQuotes.map(([quote, name, role]) => (
+              <li key={name} className="rounded-2xl border-2 border-[#f8b50e] p-6">
+                <blockquote className="m-0">“{quote}”</blockquote>
+                <p className="m-0 mt-4 font-bold text-[#1e263d]">{name}</p>
+                <p className="m-0 text-sm">{role}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="wrap sec">
         <h2 className="dh"><span>Beyond the work</span></h2>
