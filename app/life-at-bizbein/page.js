@@ -27,7 +27,7 @@ const valueIcons = [Target, Rocket, MessageSquare, HeartHandshake];
 const departments = [
   ["founder", "CEO & Founder Office", "Where our founder plans the company’s direction and meets the team.", "/images/team/divyansh-dhiman.jpg"],
   ["hr-management", "HR & Management Team", "They handle hiring and the well-being of our people, and help every team run smoothly.", "/images/life/hr-management.jpg"],
-  ["projects", "Project & Decision Team", "They plan each project, set timelines and take key decisions together.", "/images/life/team-room.jpg"],
+  ["projects", "Project & Decision Team", "They plan each project, set timelines and take key decisions together.", "/images/life/project-team.jpg"],
   ["developers", "Developer Team", "They design, build and test websites and software.", "/images/life/workstations.jpg"],
   ["reception", "Reception", "Where we welcome visitors and help them with their enquiries.", "/images/life/reception-desk.jpg"],
   ["training", "Training Hall", "Where interns and team members learn and share new skills.", null],
