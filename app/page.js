@@ -1,3 +1,4 @@
+import ServiceCard, { ServiceCardsHeader } from "../components/ServiceCard";
 import Faq from "../components/Faq";
 import CtaStrip from "../components/CtaStrip";
 import {
@@ -157,42 +158,10 @@ export default function Home() {
       <section className="svc-section" id="services">
         <TechBackdrop variant="light" />
         <div className="wrap sec" style={{ position: "relative", zIndex: 1 }}>
-          <div className="shead">
-            <h2 className="dh"><span><RevealWords text="The digital solutions we provide" /></span></h2>
-            <Reveal direction="right" delay={0.5}>
-              <p className="lead">
-              One team for your website and the marketing that fills it with visitors. Pick a custom website, add e-commerce development or an industry-specific build, or hand us your Instagram, SEO
-              and ads. Each service page lists what is included.
-            </p>
-            </Reveal>
-          </div>
-        </div>
-        <div className="wrap svc-rows">
-            {services.map((s) => {
-                const vis = offerVisuals[s.category] || offerVisuals.websites;
-                const SvcIcon = serviceIcons[s.slug] || vis.Icon;
-                const demo = s.demoUrl === "/demo/fitness" ? null : s.demoUrl;
-                return (
-                  <div key={s.slug} className="svc-card">
-                    <div className="svc-thumb">
-                      <img src={`/images/services/${s.slug}.jpg`} alt={s.title} />
-                      <span className="svc-thumb-badge"><SvcIcon size={18} aria-hidden="true" /></span>
-                    </div>
-                    <div className="svc-card-body">
-                      <h4>{s.title}</h4>
-                      <p>{s.summary}</p>
-                      <div className="svc-card-foot">
-                        {demo && (
-                          <a className="svc-demo" href={demo} target="_blank" rel="noopener noreferrer">Demo</a>
-                        )}
-                        <Link className="svc-more" href={`/services/${s.slug}`} aria-label={`View ${s.title}`}>
-                          <ArrowRight size={18} aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                );
-            })}
+          <ServiceCardsHeader />
+          <ul className="sc-grid">
+            {services.filter((s) => s.category !== "marketing").map((s) => <ServiceCard key={s.slug} service={s} />)}
+          </ul>
         </div>
       </section>
 

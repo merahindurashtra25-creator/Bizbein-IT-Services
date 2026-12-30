@@ -9,6 +9,7 @@ import { company, serviceCategories, services } from "@/lib/data";
 import { serviceIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import QuickQuote from "@/components/QuickQuote";
+import ServiceCard, { ServiceCardsHeader } from "@/components/ServiceCard";
 import PackagesFaq from "./PackagesFaq";
 
 export default function ServicesShowcase() {
@@ -38,6 +39,7 @@ export default function ServicesShowcase() {
       </a>
 
       <section id="all-services" className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-12 pb-10 text-center">
+        <div className="w-full"><ServiceCardsHeader /></div>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <button
             type="button"
@@ -76,39 +78,8 @@ export default function ServicesShowcase() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-16">
-        <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredServices.map((s) => {
-            const Icon = serviceIcons[s.slug] ?? Globe;
-            return (
-              <li key={s.slug} className="relative hover:z-10 focus-within:z-10">
-                <div
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#f8b50e] bg-white text-[#1e263d] transition-transform duration-300 hover:scale-[1.06] focus-within:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none"
-                >
-                  <img src={`/images/services/${s.slug}.jpg`} alt="" loading="lazy" className="aspect-[13/7] w-full object-cover" />
-                  <div className="flex flex-1 flex-col gap-3 border-t border-[#d9ddea] p-5">
-                    <h2 className="m-0 flex items-start gap-3 text-xl font-bold leading-snug">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f8b50e] text-[#1e263d]">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="self-center">{s.title}</span>
-                    </h2>
-                    <p className="m-0 text-sm leading-relaxed text-[#1e263d]/80">{s.summary}</p>
-                    <div className="mt-auto flex gap-2 pt-2">
-                      {s.demoUrl && s.demoUrl !== "/demo/fitness" && (
-                        <a href={s.demoUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 rounded-lg bg-[#f8b50e] px-4 py-3 text-sm font-semibold text-[#1e263d]">
-                          Demo
-                        </a>
-                      )}
-                      <Link href={`/services/${s.slug}`} className="flex flex-1 items-center justify-between rounded-lg bg-[#1e263d] px-4 py-3 text-sm font-semibold text-white after:absolute after:inset-0">
-                        View details
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
+        <ul className="sc-grid">
+          {filteredServices.map((s) => <ServiceCard key={s.slug} service={s} />)}
         </ul>
       </section>
 
