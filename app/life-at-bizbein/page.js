@@ -30,9 +30,10 @@ const departments = [
   ["projects", "Project & Decision Team", "They plan each project, set timelines and take key decisions together.", "/images/life/project-team.jpg"],
   ["developers", "Developer Team", "They design, build and test websites and software.", "/images/life/workstations.jpg"],
   ["customer-service", "Customer Service Team", "They answer client questions, share updates and help solve problems.", "/images/life/customer-service.jpg"],
+  ["marketing", "Marketing Team", "They plan campaigns, create content and track how they perform.", "/images/life/marketing.jpg"],
   ["reception", "Reception", "Where we welcome visitors and help them with their enquiries.", "/images/life/reception-desk.jpg"],
   ["training", "Training Hall", "Where interns and team members learn and share new skills.", null],
-  ["cafeteria", "Cafeteria", "Where we take a break, have lunch and chat.", null],
+  ["cafeteria", "Cafeteria", "Where we take a break, have lunch and chat.", "/images/life/cafeteria.jpg"],
 ];
 
 export default function LifePage() {
