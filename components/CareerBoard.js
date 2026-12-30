@@ -73,13 +73,13 @@ export default function CareerBoard({ roles, email }) {
           />
           <p className="my-3 text-right" role="status">Showing {shown.length} of {roles.length} openings</p>
 
-          <ul className="m-0 grid list-none gap-5 p-0">
+          <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
             {shown.map((r) => (
-              <li key={r.id} className="overflow-hidden rounded-2xl border border-[#d9ddea] border-l-4 border-l-[#f8b50e] bg-[#fff]">
-                <h3 className="!m-0 px-5 pt-5 !text-xl !text-[#1e263d] sm:px-6">{r.title}</h3>
-                <div className="p-5 pt-3 sm:p-6 sm:pt-3">
-                <p className="mb-4 mt-0">{r.summary}</p>
-                <dl className="m-0 grid gap-px overflow-hidden rounded-xl border border-[#e3e6ef] bg-[#e3e6ef] sm:grid-cols-2 xl:grid-cols-3">
+              <li key={r.id} className="overflow-hidden rounded-2xl border border-[#d9ddea] border-l-4 border-l-[#f8b50e] bg-[#fff] flex flex-col">
+                <h3 className="!m-0 px-4 pt-4 !text-lg !text-[#1e263d]">{r.title}</h3>
+                <div className="flex flex-1 flex-col p-4 pt-2">
+                <p className="mb-3 mt-0 text-sm">{r.summary}</p>
+                <dl className="m-0 grid gap-px overflow-hidden rounded-xl border border-[#e3e6ef] bg-[#e3e6ef] mt-auto grid-cols-2">
                   {[
                     ["Department", r.department],
                     ["Job type", r.type],
@@ -87,19 +87,19 @@ export default function CareerBoard({ roles, email }) {
                     ["Location", r.location],
                     ["Work mode", r.mode],
                   ].map(([term, value]) => (
-                    <div key={term} className="bg-[#fff] p-4">
-                      <dt className="text-sm">{term}</dt>
-                      <dd className="m-0 font-bold text-[#1e263d]">{value}</dd>
+                    <div key={term} className="bg-[#fff] px-3 py-2">
+                      <dt className="text-xs">{term}</dt>
+                      <dd className="m-0 text-sm font-bold text-[#1e263d]">{value}</dd>
                     </div>
                   ))}
-                  <div className="hidden bg-[#fff] sm:block" />
+                  <div className="bg-[#fff]" />
                 </dl>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <a className="btn justify-center" href={`mailto:${email}?subject=${encodeURIComponent("Application: " + r.title)}`}>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <a className="btn justify-center !px-2 !py-2 !text-sm" href={`mailto:${email}?subject=${encodeURIComponent("Application: " + r.title)}`}>
                     Apply by email
                   </a>
-                  <a className="rounded-xl border-2 border-[#1e263d] px-5 py-3 text-center font-bold text-[#1e263d]" href="#enquiry">
-                    Send an enquiry
+                  <a className="rounded-xl border-2 border-[#1e263d] px-2 py-2 text-center text-sm font-bold text-[#1e263d]" href="#enquiry">
+                    Send enquiry
                   </a>
                 </div>
                 </div>
