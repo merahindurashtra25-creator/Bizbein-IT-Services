@@ -106,12 +106,15 @@ export default function LifePage() {
       {showTeamQuotes && (
         <section className="wrap sec !pb-0">
           <h2 className="dh"><span>In our team’s words</span></h2>
-          <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
+          <ul className="m-0 flex list-none flex-wrap justify-center gap-5 p-0">
             {teamQuotes.map(([quote, name, role]) => (
-              <li key={name} className="rounded-2xl border-2 border-[#f8b50e] p-6">
-                <blockquote className="m-0">“{quote}”</blockquote>
-                <p className="m-0 mt-4 font-bold text-[#1e263d]">{name}</p>
-                <p className="m-0 text-sm">{role}</p>
+              <li key={name} className="flex w-full flex-col items-center rounded-2xl border border-[#1e263d]/20 bg-[#fff] p-6 text-center md:w-[calc((100%-2.5rem)/3)]">
+                <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full bg-[#1e263d] text-xl font-bold text-[#f8b50e]">
+                  {name.replace("Ms. ", "").charAt(0)}
+                </span>
+                <blockquote className="m-0 my-4">“{quote}”</blockquote>
+                <p className="m-0 mt-auto font-bold text-[#1e263d]">{name}</p>
+                <p className="m-0 mt-1 rounded-full bg-[#f8b50e]/20 px-3 py-1 text-sm font-bold text-[#1e263d]">{role}</p>
               </li>
             ))}
           </ul>
