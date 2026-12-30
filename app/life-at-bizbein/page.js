@@ -25,7 +25,7 @@ const valueIcons = [Target, Rocket, MessageSquare, HeartHandshake];
 
 // Department wise. To add a photo, put it in public/images/life and set its path here.
 const departments = [
-  ["founder", "CEO & Founder Office", "Where our founder plans the company’s direction and meets the team.", "/images/team/divyansh-dhiman.jpg"],
+  ["founder", "CEO & Founder Office", "Where our founder plans the company’s direction and meets the team.", "/images/life/ceo-office.jpg"],
   ["hr-management", "HR & Management Team", "They handle hiring and the well-being of our people, and help every team run smoothly.", "/images/life/hr-management.jpg"],
   ["projects", "Project & Decision Team", "They plan each project, set timelines and take key decisions together.", "/images/life/project-team.jpg"],
   ["developers", "Developer Team", "They design, build and test websites and software.", "/images/life/workstations.jpg"],
