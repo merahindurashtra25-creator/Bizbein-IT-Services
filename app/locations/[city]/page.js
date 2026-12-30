@@ -43,17 +43,6 @@ export default async function LocationPage({ params }) {
         <p className="lead">{l.intro}</p>
         <Link className="btn" href="/contact">Talk to Us for Free</Link>
       </section>
-      <section className="wrap sec">
-        <h2 className="dh"><span>Who we can help in {c}</span></h2>
-        <div className="grid3">
-          {l.who.map(([title, text]) => (
-            <article className="card" key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
       <ServiceCards title={`Our services in ${c}`} />
       <BuildShowcase />
       <Faq items={faqs} title={`Questions from ${c}`} />
