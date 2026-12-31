@@ -44,3 +44,14 @@ iframe{width:100%;height:340px;border:0}footer{padding:32px 0 90px}.float{positi
 @media(max-width:760px){.home{min-height:90vh;background:linear-gradient(#16425b00 30%,#16425bf2 70%),url(img/student.jpg) center top/100% auto no-repeat,#16425b}}
 .pb{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:1100px;margin:0 auto 32px;padding:0 24px}.pb img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
 @media(min-width:761px){.pb.flip img{order:2}}@media(max-width:760px){.pb{grid-template-columns:1fr}}
+
+/* menu: one row on wide screens, menu button below 1100px */
+.bar{flex-wrap:wrap;padding:10px max(20px,calc((100% - 1240px)/2))}.brand{margin-right:auto;font-weight:700}
+@media(min-width:1100px){.bar{flex-wrap:nowrap;gap:20px}#menu{display:none}.bar nav{display:flex;width:auto;order:1;gap:4px;white-space:nowrap}.tools{order:2;margin-left:auto;white-space:nowrap}}
+@media(max-width:1099px){#menu{display:inline-block}.bar nav{display:none;width:100%;order:3}.bar nav.open{display:grid}}
+/* spacing and alignment */
+section{padding:48px 0}h2{margin-bottom:16px}
+.home{min-height:560px;align-items:center}.home h1{font-size:clamp(2.2rem,4.6vw,3.8rem)}
+@media(min-width:761px){.home .wrap>*{max-width:52%}}
+.split{gap:40px}#welcome .split img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:18px}
+.photo-band{padding:8px 0}.pb{max-width:1120px;padding:0 20px;margin:0 auto 40px}
