@@ -8,7 +8,7 @@ const DEMOS = [
   ["ecommerce", "Online store", "Product catalogue, offers, cart and best sellers."],
   ["restaurant", "Restaurant website", "Menu, story, gallery and table booking."],
   ["alder-and-vale", "Architecture and interiors website", "Services, projects, client words and enquiries."],
-  ["luxman", "Luxman Kumar portfolio", "Single-page CV: skills, projects and contact.", "https://luxman-kumar-portfolio.vercel.app/"],
+  ["luxman", "Luxman Kumar portfolio", "Single-page CV: skills, projects and contact.", "https://mr-luxman-kumar-portfolio.vercel.app/"],
   ["khushi", "Khushi Aggarwal portfolio", "Single-page portfolio: projects, experience and research.", "https://khushi-portfolio-weld-six.vercel.app/"],
 ];
 
