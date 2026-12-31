@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Demo sites in public/demo show a full-page screenshot. Entries with a fourth value are sites
 // hosted elsewhere, previewed live in a frame.
@@ -19,6 +19,13 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
   const [[index, dir], setSlide] = useState([0, 1]);
   const touch = useRef(0);
   const go = (to, d) => setSlide([(to + demos.length) % demos.length, d]);
+  const [paused, setPaused] = useState(false);
+  // Advance every 5s, but not while the visitor is using the demo
+  useEffect(() => {
+    if (paused || open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setSlide([(index + 1) % demos.length, 1]), 5000);
+    return () => clearTimeout(timer);
+  }, [index, paused, open, demos.length]);
   const preview = (demo) => {
     setOpen(demo);
     dialog.current.showModal();
@@ -26,14 +33,16 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
   return (
     <section className="wrap sec home-work-sec">
       <h2 className="dh"><span>{portfoliosOnly ? "Single-page portfolio demos" : "Explore our demo websites"}</span></h2>
-      <p>Scroll inside the preview to see the whole page. Use the arrows for the next demo.</p>
+      <p>Scroll inside the preview to see the whole page. Use the side arrows to change demos.</p>
       <div className="demo-carousel" role="region" aria-roledescription="carousel" aria-label="Demo websites"
+        onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setPaused(false)}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") go(index - 1, -1);
           if (e.key === "ArrowRight") go(index + 1, 1);
         }}>
         {demos.slice(index, index + 1).map(([slug, title, text, url]) => (
-          <article key={slug} className={dir > 0 ? "from-right" : "from-left"} aria-live="polite">
+          <article key={slug} className={dir > 0 ? "from-right" : "from-left"}>
             <div className="demo-shot" tabIndex={0} role="region" aria-label={`${title} preview, scrollable`}>
               {url ? (
                 <div className="demo-frame">
@@ -59,13 +68,13 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
             </div>
           </article>
         ))}
+          <button type="button" className="demo-arrow prev" onClick={() => go(index - 1, -1)} aria-label="Previous demo">‹</button>
+          <button type="button" className="demo-arrow next" onClick={() => go(index + 1, 1)} aria-label="Next demo">›</button>
         <div className="demo-nav">
-          <button type="button" className="demo-arrow" onClick={() => go(index - 1, -1)} aria-label="Previous demo">‹</button>
           {demos.map(([slug, title], n) => (
             <button type="button" key={slug} className="demo-dot" aria-label={title} aria-current={n === index}
               onClick={() => go(n, n > index ? 1 : -1)} />
           ))}
-          <button type="button" className="demo-arrow" onClick={() => go(index + 1, 1)} aria-label="Next demo">›</button>
         </div>
       </div>
       <dialog ref={dialog} className="demo-popup" aria-label="Demo preview" onClose={() => setOpen(null)}

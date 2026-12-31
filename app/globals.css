@@ -1340,3 +1340,13 @@ body main .sc-card p{margin:2px 0 0;font-size:14px;line-height:1.4}
 .demo-dot{width:12px;height:12px;padding:0;border:0;border-radius:999px;background:#c9cee0;cursor:pointer;transition:width .3s}
 .demo-dot[aria-current="true"]{width:32px;background:var(--saffron)}
 @media (prefers-reduced-motion:reduce){.demo-carousel article{animation:none!important}}
+
+/* Fit the whole carousel on one screen, with arrows at the sides */
+.demo-carousel{position:relative;padding:0 56px;max-width:1040px;margin-top:16px;scroll-margin-top:110px}
+.demo-carousel .demo-shot{aspect-ratio:auto;height:clamp(220px,calc(100dvh - 370px),580px)}
+.demo-carousel .demo-info{padding:10px 18px 12px;gap:5px}
+.demo-carousel .demo-arrow{position:absolute;top:40%;z-index:2}
+.demo-arrow.prev{left:0}
+.demo-arrow.next{right:0}
+.demo-carousel .demo-nav{margin-top:12px}
+@media (max-width:640px){.demo-carousel{padding:0}.demo-arrow.prev{left:6px}.demo-arrow.next{right:6px}}
