@@ -1,3 +1,4 @@
+import WorkShowcase from "../../../components/WorkShowcase";
 import CtaStrip from "../../../components/CtaStrip";
 import Faq from "../../../components/Faq";
 import Link from "next/link";
@@ -105,6 +106,8 @@ export default function ServiceDetailPage({ params }) {
           </ul>
         </section>
       )}
+
+      {service.slug === "single-page-websites" && <WorkShowcase portfoliosOnly />}
 
       <section className="wrap sec">
         <div className="detail">

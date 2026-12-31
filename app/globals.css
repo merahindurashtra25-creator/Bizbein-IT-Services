@@ -1317,3 +1317,19 @@ body main .sc-card p{margin:2px 0 0;font-size:14px;line-height:1.4}
 .sc-demo:hover{background:var(--saffron);border-color:var(--saffron)}
 @media(max-width:980px){.sc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-head{grid-template-columns:1fr;justify-items:start;gap:16px}}
 @media(max-width:640px){.sc-grid{grid-template-columns:1fr}body main .sc-head p{padding-left:16px}}
+
+/* Live previews of externally hosted demos: render at 3x width, then scale down */
+.demo-frame{width:100%;height:100%;overflow:hidden}
+.demo-frame iframe{width:300%;height:300%;border:0;transform:scale(.33334);transform-origin:0 0}
+.demo-popup-page iframe{display:block;width:100%;height:calc(100dvh - 120px);border:0}
+.demo-more{border:0;background:none;padding:0;color:#c9cee0;font:600 13px var(--body);text-decoration:underline;cursor:pointer}
+
+/* Demo cards: two per row; the hovered card grows and can be scrolled */
+.demo-grid article{flex-basis:calc((100% - 22px)/2);position:relative;transition:transform .3s ease,box-shadow .3s ease}
+.demo-grid .demo-shot{aspect-ratio:16/11}
+@media (hover:hover) and (min-width:700px){
+  .demo-grid article:hover,.demo-grid article:focus-within{transform:scale(1.14);z-index:5;box-shadow:0 30px 60px -18px rgba(13,17,27,.65)}
+  .demo-grid article:nth-child(odd):hover,.demo-grid article:nth-child(odd):focus-within{transform-origin:left center}
+  .demo-grid article:nth-child(even):hover,.demo-grid article:nth-child(even):focus-within{transform-origin:right center}
+}
+@media (prefers-reduced-motion:reduce){.demo-grid article{transition:none}}
