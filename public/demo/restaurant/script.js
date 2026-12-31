@@ -1,6 +1,6 @@
 // Set to your backend or form service URL to receive real submissions.
 const ENDPOINT='';
-const $=s=>document.querySelector(s)||document.createElement('div'),u=(id,w=600)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=70`;
+const $=s=>document.querySelector(s)||document.createElement('div'),u=(id,w=600)=>id.endsWith('.jpg')?`images/${id}`:`https://images.unsplash.com/photo-${id}?w=${w}&q=70`;
 const nav=$('nav'),burger=$('#burger');
 addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
 const toggle=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
@@ -9,12 +9,13 @@ burger.onclick=()=>toggle(!nav.classList.contains('open'));$('#links').onclick=(
 const menu=[
 ['Starters','Fig & pistachio toast','Cream cheese, toasted bread',450,'1757752463419-4f0788b2b544','Vegetarian'],
 ['Starters','Garden salad','Fresh leaves, house dressing',420,'1756334830608-32905156d724',''],
-['Main Course','Chicken noodle stir-fry','Seasonal vegetables',790,'1758979690131-11e2aa0b142b',''],
+['Main Course','Tomato tagliatelle','Roasted tomatoes, parmesan',790,'dish-pasta-tomato.jpg','Vegetarian'],
+['Main Course','Creamy fettuccine','Parmesan, fresh herbs',750,'dish-pasta-creamy.jpg',''],
 ['Main Course','Smoked lamb','Black garlic jus, figs',1850,'1756300217545-b9860909057b','Chef’s special'],
-['Desserts','Frosted cake','Served by the slice',480,'1757450296755-f875c2dc80bf',''],
+['Desserts','Chocolate lava cake','Vanilla ice cream, berries',480,'dish-lava-cake.jpg',''],
 ['Desserts','Chocolate nut slice','Chilled, toasted nuts',550,'1757519740947-eef07a74c4ab',''],
 ['Beverages','House coolers','Zero-proof seasonal blend',350,'1756551399655-207569477340','Vegetarian'],
-['Beverages','Iced single-origin coffee','Slow brewed',280,'1756260897470-f5b9f4af80c7','Vegetarian']];
+['Beverages','Café latte','Single-origin espresso, steamed milk',280,'drink-latte-beans.jpg','Vegetarian']];
 let cat='Starters';
 function draw(){
  const list=menu.filter(d=>cat==='All'||d[0]===cat);
@@ -24,7 +25,7 @@ function draw(){
 $('#filters').onclick=e=>{if(e.target.matches('button')){cat=e.target.textContent;draw()}};
 $('#all').onclick=()=>{cat='All';draw()};draw();
 
-[['1756300217545-b9860909057b','Meat with figs'],['1766832255363-c9f060ade8b0','Restaurant interior'],['1756292024340-a7ca44eb8e5d','Washing fresh tomatoes'],['1687648431656-da99da578d50','Dining room in the evening'],['1757519740947-eef07a74c4ab','Chocolate and nut dessert'],['1770736929333-4fb8cd5a1657','Dining room']].forEach(([id,alt])=>{
+[['hero-dining-room.jpg','Dining room with pendant lamps and an indoor tree'],['dish-pasta-tomato.jpg','Tagliatelle with roasted tomatoes'],['interior-arch-olive-tree.jpg','Olive tree beside a lit arch'],['drink-latte-flowers.jpg','Latte beside a vase of small white flowers'],['dish-lava-cake.jpg','Chocolate lava cake with ice cream'],['table-setting-gold-cutlery.jpg','Gold cutlery on a linen napkin'],['interior-pendant-lamps.jpg','Wooden tables under pendant lamps'],['dish-pasta-creamy.jpg','Creamy fettuccine with herbs'],['drink-latte-beans.jpg','Latte with coffee beans'],['table-setting-candle.jpg','Candlelit place setting'],['interior-evening.jpg','Dining room in the evening']].forEach(([id,alt])=>{
  const b=document.createElement('button');b.innerHTML=`<img loading="lazy" src="${u(id)}" alt="${alt}">`;
  b.onclick=()=>{const i=$('#box img');i.src=u(id,1400);i.alt=alt;$('#box').showModal()};$('#gal').append(b)});
 
