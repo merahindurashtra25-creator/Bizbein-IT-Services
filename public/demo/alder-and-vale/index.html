@@ -105,6 +105,8 @@ figure figcaption,figure .btn{margin-top:auto}
 #wf{margin-bottom:8px}#detail>*{margin-bottom:24px}#detail svg{width:100%;max-width:720px;display:block}
 .row{align-items:start}.row svg{margin-top:2px}.row p{padding-top:2px}
 img.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}img.ph.art{aspect-ratio:4/5}.card{overflow:hidden}.card:hover img{transform:scale(1.03)}#detail img{max-width:720px}
+.spaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:32px}.spaces figure{margin:0}.spaces figcaption{padding-top:10px;font-weight:600}.hero img.ph.art{aspect-ratio:4/3;border-radius:200px 200px 8px 8px}
+#s-about img.ph.art{aspect-ratio:4/3}
 </style>
 </head>
 <body>
@@ -119,7 +121,7 @@ img.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:tra
 <div class="rise"><h1><span><i>Rooms shaped</i></span><span><i>around the light</i></span></h1>
 <p>We design homes and workspaces that feel calm on the first day and better in the tenth year.</p>
 <div class="actions"><a class="btn" href="#contact">Book a consultation</a><a class="btn ghost" href="#services">See our services</a></div></div>
-<svg data-img="0NJZCfv6TBY" class="art" viewBox="0 0 400 500" role="img" aria-label="Sunlight falling through an arched window onto a lounge chair">
+<svg data-img="hero-living-sofa" class="art" viewBox="0 0 400 500" role="img" aria-label="Living room with a beige sofa and green cushions">
 <path fill="#c8bfac" d="M0 0h400v500H0z"/><path fill="#8d8674" d="M0 390h400v110H0z"/>
 <path fill="#e9ece7" d="M95 320V150a80 80 0 01160 0v170z"/><path fill="#6f8b7a" d="M107 308v-60q45-45 75-5t61-18v83z"/>
 <path stroke="#1f3d33" stroke-width="5" fill="none" d="M95 320V150a80 80 0 01160 0v170zM175 70v250M95 190h160"/>
@@ -128,8 +130,9 @@ img.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:tra
 <path class="plant" stroke="#1f3d33" stroke-width="3" fill="none" d="M55 390V230m0 50q-35-10-35-45q35 5 35 45m0-40q30-5 32-40q-32 5-32 40"/></svg>
 </div></section>
 
+<section style="padding-top:0"><div class="w"><h2>Spaces we design</h2><div class="spaces"><figure><img src="images/living-room-green.jpg" alt="Living rooms" class="ph"><figcaption>Living rooms</figcaption></figure><figure><img src="images/bedroom-light.jpg" alt="Bedrooms" class="ph"><figcaption>Bedrooms</figcaption></figure><figure><img src="images/kitchen-green.jpg" alt="Modular kitchens" class="ph"><figcaption>Modular kitchens</figcaption></figure><figure><img src="images/dining-room-light.jpg" alt="Dining spaces" class="ph"><figcaption>Dining spaces</figcaption></figure><figure><img src="images/bathroom-green.jpg" alt="Bathrooms" class="ph"><figcaption>Bathrooms</figcaption></figure><figure><img src="images/office-green.jpg" alt="Home offices" class="ph"><figcaption>Home offices</figcaption></figure></div></div></section>
 <section id="s-about"><div class="w split">
-<svg data-img="LyljdgOaf0s" class="art" viewBox="0 0 400 500" role="img" aria-label="A staircase in morning shadow"><path fill="#1f3d33" d="M0 0h400v500H0z"/><path fill="#d9dcd5" d="M0 500v-70h70v-60h70v-60h70v-60h70v-60h70v-60h50v370z"/><path fill="#b8955a" opacity=".35" d="M0 0h170L0 260z"/><path stroke="#b8955a" stroke-width="4" fill="none" d="M20 340L400 15"/></svg>
+<svg data-img="hero-living-green-chair" class="art" viewBox="0 0 400 500" role="img" aria-label="Living room with a long sofa and framed art"><path fill="#1f3d33" d="M0 0h400v500H0z"/><path fill="#d9dcd5" d="M0 500v-70h70v-60h70v-60h70v-60h70v-60h70v-60h50v370z"/><path fill="#b8955a" opacity=".35" d="M0 0h170L0 260z"/><path stroke="#b8955a" stroke-width="4" fill="none" d="M20 340L400 15"/></svg>
 <div><h2>A small studio that stays with your project</h2>
 <p style="margin-top:24px">The architect you meet first is the one who draws your plans and walks your site. We take on a handful of projects at a time, so decisions are quick and nothing gets handed down the line.</p>
 <p style="margin-top:16px">We favour honest materials such as lime plaster, oak and stone, chosen to age well and be repaired rather than replaced.</p></div>
@@ -175,7 +178,7 @@ img.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:tra
 const $=q=>document.querySelector(q);
 const W=[['Courtyard House','Homes','A family home arranged around a shaded court.','Rooms overheated by afternoon.','We turned the plan inward and added deep openings.'],['Linen Apartment','Interiors','A compact flat with joinery that does double duty.','Little storage and a dark hall.','Full-height cabinets and a glazed partition.'],['North Light Studio','Workspaces','A calm office for a team of fourteen.','Noise and too few quiet corners.','Acoustic plaster and three small rooms.']];
 const P=[['Designing with morning light','Light','4 min','12 Nov 2026','Note where the sun lands before placing a window. East light suits kitchens and breakfast tables; west light needs shade.'],['Why we like lime plaster','Materials','3 min','28 Oct 2026','Lime lets walls breathe, ages gently and can be patched. It takes longer to apply, so plan the schedule around curing.'],['Before you renovate','Planning','5 min','3 Oct 2026','List what annoys you daily, set a budget with a contingency, and measure before falling for a finish.']];
-const art=i=>`<svg data-img="${['BfMkZhs2El8','OtXADkUh3-I','2ld4scSpnzM'][i]}" viewBox="0 0 400 300" aria-hidden="true"><path fill="${['#c8bfac','#d9dcd5','#8d9d92'][i]}" d="M0 0h400v300H0z"/><path fill="#1f3d33" d="${['M60 260V120l90-60 90 60v30h100v110z','M70 260V110a60 60 0 01120 0v150zM230 180h110v80H230z','M40 260V70h320v190h-30V100H70v160z'][i]}"/><path stroke="#b8955a" stroke-width="3" d="M20 260h360"/></svg>`;
+const art=i=>`<svg data-img="${['living-room-light','wardrobe-green','office-light'][i]}" viewBox="0 0 400 300" aria-hidden="true"><path fill="${['#c8bfac','#d9dcd5','#8d9d92'][i]}" d="M0 0h400v300H0z"/><path fill="#1f3d33" d="${['M60 260V120l90-60 90 60v30h100v110z','M70 260V110a60 60 0 01120 0v150zM230 180h110v80H230z','M40 260V70h320v190h-30V100H70v160z'][i]}"/><path stroke="#b8955a" stroke-width="3" d="M20 260h360"/></svg>`;
 const wc=i=>`<a class="card" href="#work-${i}">${art(i)}<h3>${W[i][0]}</h3><p>${W[i][2]}</p></a>`;
 const pc=i=>`<a class="card" href="#post-${i}">${art(2-i)}<h3>${P[i][0]}</h3><p>${P[i][1]}, ${P[i][3]}, ${P[i][2]} read</p></a>`;
 const works=c=>W.map((w,i)=>!c||c=='All'||w[1]==c?wc(i):'').join('');
@@ -211,7 +214,7 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();const f=e.target
 </script>
 <script>
 // Online photos from Unsplash; the drawing stays if a photo cannot load
-const photos=()=>document.querySelectorAll('svg[data-img]').forEach(v=>{const id=v.dataset.img;v.removeAttribute('data-img');const im=new Image();im.onload=()=>{im.className=v.classList.contains('art')?'ph art':'ph';v.replaceWith(im)};im.alt='Interior photograph';im.src=`https://unsplash.com/photos/${id}/download?force=true&w=1200`});
+const photos=()=>document.querySelectorAll('svg[data-img]').forEach(v=>{const id=v.dataset.img;v.removeAttribute('data-img');const im=new Image();im.onload=()=>{im.className=v.classList.contains('art')?'ph art':'ph';v.replaceWith(im)};im.alt=v.getAttribute('aria-label')||'Interior photograph';im.src=`images/${id}.jpg`});
 new MutationObserver(photos).observe(document.body,{childList:true,subtree:true});photos();
 </script>
 <script src="/demo/back.js"></script></body>
