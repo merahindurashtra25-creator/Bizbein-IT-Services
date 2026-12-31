@@ -11,7 +11,6 @@ const DEMOS = [
   ["luxman", "Luxman Kumar portfolio", "Single-page CV: skills, projects and contact.", "https://luxman-kumar-portfolio.vercel.app/"],
   ["khushi", "Khushi Aggarwal portfolio", "Single-page portfolio: projects, experience and research.", "https://khushi-portfolio-weld-six.vercel.app/"],
 ];
-const link = (slug, url) => url || `/demo/${slug}/index.html`;
 
 export default function WorkShowcase({ portfoliosOnly = false }) {
   const demos = portfoliosOnly ? DEMOS.filter((d) => d[3]) : DEMOS;
@@ -24,7 +23,7 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
   return (
     <section className="wrap sec home-work-sec">
       <h2 className="dh"><span>{portfoliosOnly ? "Single-page portfolio demos" : "Explore our demo websites"}</span></h2>
-      <p>Scroll inside a card to see the whole page, or open the live demo.</p>
+      <p>Scroll inside a card to see the whole page, or enlarge it for a closer look.</p>
       <div className="demo-grid">
         {demos.map(([slug, title, text, url]) => (
           <article key={slug}>
@@ -42,7 +41,7 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
             <div className="demo-info">
               <b>{title}</b>
               <p>{text}</p>
-              <a href={link(slug, url)} target="_blank" rel="noopener noreferrer">Open demo</a>
+              {!url && <a href={`/demo/${slug}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
               {url && <button type="button" className="demo-more" onClick={() => preview([slug, title, url])}>Enlarge preview</button>}
             </div>
           </article>
@@ -54,7 +53,7 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
           <>
             <div className="demo-popup-bar">
               <b>{open[1]}</b>
-              <a href={link(open[0], open[2])} target="_blank" rel="noopener noreferrer">Open demo</a>
+              {!open[2] && <a href={`/demo/${open[0]}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
               <button type="button" onClick={() => dialog.current.close()}>Close</button>
             </div>
             <div className="demo-popup-page" key={open[0]}>
