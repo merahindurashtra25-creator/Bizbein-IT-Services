@@ -1350,3 +1350,13 @@ body main .sc-card p{margin:2px 0 0;font-size:14px;line-height:1.4}
 .demo-arrow.next{right:0}
 .demo-carousel .demo-nav{margin-top:12px}
 @media (max-width:640px){.demo-carousel{padding:0}.demo-arrow.prev{left:6px}.demo-arrow.next{right:6px}}
+
+/* Light caption under the carousel preview, in place of the navy panel */
+.demo-carousel article{background:#fff;color:#1e263d;border:1px solid #e6e1d5;box-shadow:0 18px 40px -24px rgba(30,38,61,.35)}
+.demo-carousel .demo-shot{border-bottom:1px solid #e6e1d5}
+.demo-carousel .demo-info{background:#fff;color:#1e263d;align-items:center;text-align:center}
+.demo-carousel .demo-info b{color:#1e263d}
+.demo-carousel .demo-info p{color:#5a6178}
+.demo-carousel .demo-actions{justify-content:center;align-items:center}
+.demo-carousel .demo-actions button{background:#f8b50c;color:#1e263d}
+.demo-carousel .demo-actions a{color:#1e263d}
