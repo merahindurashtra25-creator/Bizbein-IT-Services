@@ -16,6 +16,9 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
   const demos = portfoliosOnly ? DEMOS.filter((d) => d[3]) : DEMOS;
   const dialog = useRef(null);
   const [open, setOpen] = useState(null);
+  const [[index, dir], setSlide] = useState([0, 1]);
+  const touch = useRef(0);
+  const go = (to, d) => setSlide([(to + demos.length) % demos.length, d]);
   const preview = (demo) => {
     setOpen(demo);
     dialog.current.showModal();
@@ -23,29 +26,47 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
   return (
     <section className="wrap sec home-work-sec">
       <h2 className="dh"><span>{portfoliosOnly ? "Single-page portfolio demos" : "Explore our demo websites"}</span></h2>
-      <p>Scroll inside a card to see the whole page, or enlarge it for a closer look.</p>
-      <div className="demo-grid">
-        {demos.map(([slug, title, text, url]) => (
-          <article key={slug}>
+      <p>Scroll inside the preview to see the whole page. Use the arrows for the next demo.</p>
+      <div className="demo-carousel" role="region" aria-roledescription="carousel" aria-label="Demo websites"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") go(index - 1, -1);
+          if (e.key === "ArrowRight") go(index + 1, 1);
+        }}>
+        {demos.slice(index, index + 1).map(([slug, title, text, url]) => (
+          <article key={slug} className={dir > 0 ? "from-right" : "from-left"} aria-live="polite">
             <div className="demo-shot" tabIndex={0} role="region" aria-label={`${title} preview, scrollable`}>
               {url ? (
                 <div className="demo-frame">
-                  <iframe src={url} title={`${title} live preview`} loading="lazy" sandbox="allow-scripts allow-same-origin" />
+                  <iframe src={url} title={`${title} live preview`} sandbox="allow-scripts allow-same-origin" />
                 </div>
               ) : (
-                <button type="button" onClick={() => preview([slug, title])} aria-label={`Enlarge ${title} preview`}>
-                  <img src={`/images/demos/${slug}.jpg`} alt={`${title} demo page`} loading="lazy" />
-                </button>
+                <img src={`/images/demos/${slug}.jpg`} alt={`${title} demo page`} />
               )}
             </div>
-            <div className="demo-info">
+            {/* swipe here: touches inside the preview scroll the demo itself */}
+            <div className="demo-info"
+              onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+              onTouchEnd={(e) => {
+                const x = e.changedTouches[0].clientX - touch.current;
+                if (Math.abs(x) > 50) go(index + (x < 0 ? 1 : -1), x < 0 ? 1 : -1);
+              }}>
               <b>{title}</b>
               <p>{text}</p>
-              {!url && <a href={`/demo/${slug}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
-              {url && <button type="button" className="demo-more" onClick={() => preview([slug, title, url])}>Enlarge preview</button>}
+              <div className="demo-actions">
+                <button type="button" onClick={() => preview([slug, title, url])}>Enlarge preview</button>
+                {!url && <a href={`/demo/${slug}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
+              </div>
             </div>
           </article>
         ))}
+        <div className="demo-nav">
+          <button type="button" className="demo-arrow" onClick={() => go(index - 1, -1)} aria-label="Previous demo">‹</button>
+          {demos.map(([slug, title], n) => (
+            <button type="button" key={slug} className="demo-dot" aria-label={title} aria-current={n === index}
+              onClick={() => go(n, n > index ? 1 : -1)} />
+          ))}
+          <button type="button" className="demo-arrow" onClick={() => go(index + 1, 1)} aria-label="Next demo">›</button>
+        </div>
       </div>
       <dialog ref={dialog} className="demo-popup" aria-label="Demo preview" onClose={() => setOpen(null)}
         onClick={(e) => e.target === dialog.current && dialog.current.close()}>

@@ -1324,10 +1324,19 @@ body main .sc-card p{margin:2px 0 0;font-size:14px;line-height:1.4}
 .demo-popup-page iframe{display:block;width:100%;height:calc(100dvh - 120px);border:0}
 .demo-more{border:0;background:none;padding:0;color:#c9cee0;font:600 13px var(--body);text-decoration:underline;cursor:pointer}
 
-/* Demo cards: one per row; the hovered card grows slightly and can be scrolled */
-.demo-grid article{flex:0 1 100%;max-width:920px;position:relative;transition:transform .3s ease,box-shadow .3s ease}
-.demo-grid .demo-shot{aspect-ratio:16/10}
-@media (hover:hover) and (min-width:700px){
-  .demo-grid article:hover,.demo-grid article:focus-within{transform:scale(1.05);z-index:5;box-shadow:0 30px 60px -18px rgba(13,17,27,.65)}
-}
-@media (prefers-reduced-motion:reduce){.demo-grid article{transition:none}}
+/* Demo carousel: one demo at a time */
+.demo-carousel{max-width:980px;margin:28px auto 0;text-align:left}
+.demo-carousel article{display:flex;flex-direction:column;border:2px solid var(--saffron);border-radius:18px;overflow:hidden;background:var(--navy);color:#faf8f3}
+.demo-carousel .demo-shot{aspect-ratio:16/10}
+.demo-carousel .from-right{animation:demo-right .4s ease}
+.demo-carousel .from-left{animation:demo-left .4s ease}
+@keyframes demo-right{from{opacity:0;transform:translateX(60px)}}
+@keyframes demo-left{from{opacity:0;transform:translateX(-60px)}}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px}
+.demo-actions button{border:0;border-radius:999px;padding:7px 20px;font:700 14px var(--body);background:#faf8f3;color:#1e263d;cursor:pointer}
+.demo-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:18px}
+.demo-arrow{width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#faf8f3;font-size:28px;line-height:1;cursor:pointer}
+.demo-arrow:hover{background:var(--saffron);color:#1e263d}
+.demo-dot{width:12px;height:12px;padding:0;border:0;border-radius:999px;background:#c9cee0;cursor:pointer;transition:width .3s}
+.demo-dot[aria-current="true"]{width:32px;background:var(--saffron)}
+@media (prefers-reduced-motion:reduce){.demo-carousel article{animation:none!important}}
