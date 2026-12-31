@@ -16,7 +16,7 @@ nav.solid,nav.open{background:#000}
 .logo{font:600 1.7rem 'Cormorant Garamond',serif;color:var(--gold)}
 #links{display:flex;gap:26px;align-items:center;font-size:14px}
 #burger{display:none;background:none;border:0;color:inherit;font-size:26px}
-header{min-height:100svh;display:grid;place-content:center;text-align:center;padding:100px 6vw;color:var(--cream);background:linear-gradient(#0009,#000b),url('images/hero-dining-room.jpg') center/cover,#000}
+header{min-height:100svh;display:grid;place-content:center;text-align:center;padding:100px 6vw;color:var(--cream);background:linear-gradient(#0006,#0008),url('images/hero-dining-room.jpg') center/cover,#000}
 header>*{animation:in 1s both}header p{margin:18px 0 34px;animation-delay:.25s}header div{animation-delay:.5s;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .scroll{position:absolute;bottom:20px;left:50%;width:1px;height:50px;background:var(--gold)}
