@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 const DEMOS = [
   ["school", "School website", "Admissions, academics, facilities, news and enquiries."],
   ["ecommerce", "Online store", "Product catalogue, offers, cart and best sellers."],
+  ["hotel", "Hotel website", "Rooms, dining, events, spa and booking enquiry."],
   ["restaurant", "Restaurant website", "Menu, story, gallery and table booking."],
   ["alder-and-vale", "Architecture and interiors website", "Services, projects, client words and enquiries."],
   ["luxman", "Luxman Kumar portfolio", "Single-page CV: skills, projects and contact.", "https://mr-luxman-kumar-portfolio.vercel.app/"],
