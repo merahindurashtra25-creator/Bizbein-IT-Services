@@ -1,5 +1,5 @@
 "use client";
-import { MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { company } from "../lib/data";
 
 export default function WhatsAppButton() {
@@ -14,11 +14,11 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       className="wa-fab"
-      aria-label="Chat with BizBein on WhatsApp"
+      aria-label="Contact us on WhatsApp"
       style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
     >
-      <MessageCircle size={18} />
-      <span>WhatsApp</span>
+      <FaWhatsapp size={22} color="#128c4a" aria-hidden="true" />
+      <span>Contact us</span>
     </a>
   );
 }
