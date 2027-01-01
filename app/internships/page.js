@@ -1,5 +1,6 @@
 import CtaStrip from "../../components/CtaStrip";
 import Faq from "../../components/Faq";
+import CareerForm from "../../components/CareerForm";
 import PageBanner from "../../components/PageBanner";
 import Link from "next/link";
 import { InView } from "../../components/Anim";
@@ -14,7 +15,7 @@ export const metadata = {
 
 const faqs = [
   ["Who can apply?", "Final-year students and fresh graduates."],
-  ["How do I apply?", "Email your resume, college name and a link to any work to info@bizbein.com, with the track you want in the subject line."],
+  ["How do I apply?", "Fill in the form on this page, choose your track and upload your resume. You can also email it to info@bizbein.com."],
   ["What happens after I apply?", "We will call you for a short interview and a small task."],
   ["Will I work on real projects?", "Yes. Interns work on live client projects with a mentor."],
   ["Which internship tracks are there?", "Web development, digital marketing and UI/UX design."],
@@ -35,8 +36,8 @@ export default function InternshipsPage() {
         title="Internship program"
         text="Gain hands-on experience, work on real projects and build your professional skills with us."
       >
-        <a className="btn" href={`mailto:${company.email}?subject=${encodeURIComponent("Internship application")}`}>
-          Apply by email
+        <a className="btn" href="#apply">
+          Apply with resume
         </a>
       </PageBanner>
 
@@ -66,7 +67,8 @@ export default function InternshipsPage() {
                   {t.skills.map((s) => <li key={s}>{s}</li>)}
                 </ul>
                 <a
-                  href={`mailto:${company.email}?subject=${encodeURIComponent("Internship application: " + t.title)}`}
+                  href="#apply"
+                  data-apply-role={t.title}
                   className="mt-auto flex items-center gap-2 border-t border-black/10 pt-4 font-semibold text-[#1e263d]"
                 >
                   Apply for this track
@@ -97,8 +99,8 @@ export default function InternshipsPage() {
             <h2 className="!mb-6 !mt-0 !text-white">How to apply</h2>
             <ol className="m-0 grid list-none gap-5 p-0">
               {[
-                <>Email your resume, college name and a link to any work to <a className="font-bold !text-[#f8b50e] underline" href={`mailto:${company.email}`}>{company.email}</a>.</>,
-                "Mention the track you want in the subject line.",
+                "Fill in the application form and upload your resume.",
+                "Choose your track, and add your college name and a link to any work.",
                 "We will call you for a short interview and a small task.",
               ].map((step, i) => (
                 <li key={i} className="flex items-start gap-3">
@@ -109,6 +111,10 @@ export default function InternshipsPage() {
             </ol>
           </div>
         </div>
+      </section>
+
+      <section className="wrap sec" id="apply" style={{ paddingTop: 0, scrollMarginTop: 90 }}>
+        <CareerForm title="Apply for an internship" type="Internship" roles={internshipTracks.map((t) => t.title)} />
       </section>
 
       <Faq items={faqs} />

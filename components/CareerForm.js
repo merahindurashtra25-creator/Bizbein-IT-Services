@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Briefcase, Mail, Phone, User } from "lucide-react";
+import { Briefcase, Mail, Phone, Upload, User } from "lucide-react";
 import RecaptchaBox from "./RecaptchaBox";
 import { careerRoles } from "../lib/more-data";
 
@@ -9,8 +9,12 @@ const BOX = "!rounded-[10px] !border-[1.5px] !border-[#c3c9de] !bg-[#fff] focus:
 
 const EMPTY = { name: "", email: "", phone: "", role: "Other role", message: "" };
 
-export default function CareerForm({ title = "Apply to join us" }) {
-  const [form, setForm] = useState(EMPTY);
+export default function CareerForm({ title = "Apply to join us", roles, type = "Career" }) {
+  const options = roles || [...careerRoles.map((r) => r.title), "Other role"];
+  const empty = roles ? { ...EMPTY, role: roles[0] } : EMPTY;
+  const [form, setForm] = useState(empty);
+  const [resume, setResume] = useState(null);
+  const [fileKey, setFileKey] = useState(0);
   const [token, setToken] = useState("");
   const [status, setStatus] = useState({ type: "", text: "" });
   const [loading, setLoading] = useState(false);
@@ -19,8 +23,16 @@ export default function CareerForm({ title = "Apply to join us" }) {
   // "Apply now" on a job card preselects that role here.
   useEffect(() => {
     const pick = (e) => setForm((f) => ({ ...f, role: e.detail }));
+    const click = (e) => {
+      const role = e.target.closest?.("[data-apply-role]")?.dataset.applyRole;
+      if (role) setForm((f) => ({ ...f, role }));
+    };
     window.addEventListener("apply-role", pick);
-    return () => window.removeEventListener("apply-role", pick);
+    document.addEventListener("click", click);
+    return () => {
+      window.removeEventListener("apply-role", pick);
+      document.removeEventListener("click", click);
+    };
   }, []);
 
   async function onSubmit(e) {
@@ -31,12 +43,18 @@ export default function CareerForm({ title = "Apply to join us" }) {
       const { role, ...rest } = form;
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...rest, type: `Career: ${role}`, recaptchaToken: token }),
+        body: (() => {
+          const data = new FormData();
+          Object.entries({ ...rest, type: `${type}: ${role}`, recaptchaToken: token }).forEach(([k, v]) => data.append(k, v));
+          if (resume) data.append("resume", resume);
+          return data;
+        })(),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not send your enquiry.");
-      setForm(EMPTY);
+      setForm(empty);
+      setResume(null);
+      setFileKey((k) => k + 1);
       setStatus({ type: "ok", text: "Enquiry sent. Thank you for your interest." });
     } catch (err) {
       setStatus({ type: "err", text: err.message });
@@ -80,8 +98,7 @@ export default function CareerForm({ title = "Apply to join us" }) {
           <span className={WRAP}>
             <Briefcase size={18} aria-hidden="true" />
             <select {...field("role")}>
-              {careerRoles.map((r) => <option key={r.id}>{r.title}</option>)}
-              <option>Other role</option>
+              {options.map((o) => <option key={o}>{o}</option>)}
             </select>
           </span>
         </label>
@@ -89,6 +106,26 @@ export default function CareerForm({ title = "Apply to join us" }) {
       <label className="f">
         Your experience and a link to your work
         <textarea required rows="4" placeholder="Skills, past projects and a portfolio or GitHub link" className={BOX} {...field("message")} />
+      </label>
+      <label className="f">
+        Upload your resume (optional)
+        <span className="flex items-center gap-3 rounded-[10px] border-[1.5px] border-dashed border-[#c3c9de] bg-[#fff] p-3">
+          <Upload size={20} className="shrink-0" aria-hidden="true" />
+          <input
+            key={fileKey}
+            type="file"
+            accept=".pdf,.doc,.docx"
+            className="min-w-0 flex-1 !border-0 !bg-transparent !p-0 text-sm !shadow-none file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#1e263d] file:px-4 file:py-2 file:font-bold file:text-white"
+            onChange={(e) => {
+              const file = e.target.files[0] || null;
+              const tooBig = file?.size > 3 * 1024 * 1024;
+              e.target.setCustomValidity(tooBig ? "Resume must be 3 MB or smaller." : "");
+              if (tooBig) e.target.reportValidity();
+              setResume(file);
+            }}
+          />
+        </span>
+        <span className="text-xs font-normal">PDF, DOC or DOCX, up to 3 MB</span>
       </label>
       <RecaptchaBox onVerify={setToken} />
       <button className="btn" disabled={loading} style={{ justifyContent: "center" }}>
