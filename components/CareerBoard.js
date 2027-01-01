@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Briefcase, Building2, CircleCheck, Clock, Gift, GraduationCap, Info, ListChecks, MapPin, Monitor, TrendingUp, X } from "lucide-react";
+import { Briefcase, Building2, CircleCheck, Clock, Gift, GraduationCap, ListChecks, MapPin, Monitor, TrendingUp, X } from "lucide-react";
 import { careerDetails } from "../lib/career-details";
 import { perks } from "../lib/more-data";
 
@@ -15,9 +15,12 @@ const FACTS = [
 function Section({ icon: Icon, title, items }) {
   if (!items?.length) return null;
   return (
-    <section className="mt-6">
-      <h3 className="!m-0 flex items-center gap-2 !text-lg">
-        <Icon size={20} className="text-[#8a6100]" aria-hidden="true" /> {title}
+    <section className="mt-4 rounded-2xl border border-[#1e263d]/10 bg-[#fff] p-5">
+      <h3 className="!m-0 flex items-center gap-3 !text-lg !text-[#1e263d]">
+        <span className="rounded-xl bg-[#f5b820]/20 p-2 text-[#8a6100]">
+          <Icon size={20} aria-hidden="true" />
+        </span>
+        {title}
       </h3>
       <ul className="mb-0 mt-3 list-none space-y-2 p-0">
         {items.map((item) => (
@@ -140,42 +143,51 @@ export default function CareerBoard({ roles, email }) {
       <dialog
         ref={dialog}
         aria-labelledby="job-title"
-        className="m-auto max-h-[90dvh] w-[min(720px,94vw)] overflow-y-auto overscroll-contain rounded-2xl bg-[#fff] p-0 text-[#1e263d] backdrop:bg-[#0d111b]/70"
+        className="m-auto max-h-[90dvh] w-[min(760px,94vw)] flex-col overflow-hidden rounded-3xl border-0 bg-[#f6f7fa] p-0 text-[#1e263d] shadow-2xl backdrop:bg-[#0d111b]/75 backdrop:backdrop-blur-sm open:flex"
         onClick={(e) => e.target === e.currentTarget && dialog.current.close()}
       >
         {open && (
-          <div key={open.id}>
-            <header className="sticky top-0 flex items-start justify-between gap-4 border-b border-[#1e263d]/15 bg-[#fff] p-5">
-              <h2 id="job-title" className="!m-0 !text-2xl">{open.title}</h2>
-              <button type="button" onClick={() => dialog.current.close()} aria-label="Close job details" className="rounded-full p-2 hover:bg-[#1e263d]/10">
-                <X size={22} aria-hidden="true" />
-              </button>
-            </header>
-            <div className="p-5">
-              <p className="m-0">{open.summary}</p>
-              <h3 className="!mb-3 !mt-6 flex items-center gap-2 !text-lg">
-                <Info size={20} className="text-[#8a6100]" aria-hidden="true" /> Job details
-              </h3>
-              <dl className="m-0 grid gap-3 sm:grid-cols-2">
+          <div key={open.id} className="flex min-h-0 flex-col">
+            <header className="border-b-4 border-[#f5b820] bg-[#1e263d] p-5 text-white sm:px-6">
+              <div className="flex items-start justify-between gap-4">
+                <h2 id="job-title" className="!m-0 !text-2xl !text-white">{open.title}</h2>
+                <button type="button" onClick={() => dialog.current.close()} aria-label="Close job details" className="rounded-full bg-white/10 p-2 text-white hover:bg-white/25">
+                  <X size={20} aria-hidden="true" />
+                </button>
+              </div>
+              <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
                 {[...FACTS.map(([key, label, Icon]) => [label, open[key], Icon]), ["Core hours", "11 to 4", Clock]].map(([label, value, Icon]) => (
-                  <div key={label} className="flex items-center gap-3 rounded-xl bg-[#1e263d]/[0.06] p-3">
-                    <Icon size={20} aria-hidden="true" />
-                    <div>
-                      <dt className="text-xs">{label}</dt>
-                      <dd className="m-0 font-bold">{value}</dd>
-                    </div>
-                  </div>
+                  <li key={label} title={label} className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold">
+                    <Icon size={14} className="text-[#f5b820]" aria-hidden="true" />
+                    <span className="sr-only">{label}: </span>
+                    {value}
+                  </li>
                 ))}
-              </dl>
+              </ul>
+            </header>
+
+            <div className="min-h-0 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin] sm:p-6">
+              <p className="m-0 text-lg">{open.summary}</p>
               <Section icon={ListChecks} title="Roles and responsibilities" items={info?.responsibilities} />
               <Section icon={CircleCheck} title="Requirements" items={info?.requirements} />
               <Section icon={GraduationCap} title="Qualification" items={info?.qualification} />
-              <Section icon={Gift} title="Perks and benefits" items={perks.map(([t, d]) => `${t}: ${d}`)} />
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <button type="button" className="btn" onClick={() => apply(open)}>Apply now</button>
-                <a className="font-bold underline" href={`mailto:${email}?subject=${encodeURIComponent("Application: " + open.title)}`}>Apply by email</a>
-              </div>
+              <h3 className="!mb-3 !mt-6 flex items-center gap-2 !text-lg !text-[#1e263d]">
+                <Gift size={20} className="text-[#8a6100]" aria-hidden="true" /> Perks and benefits
+              </h3>
+              <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+                {perks.map(([title, text]) => (
+                  <li key={title} className="rounded-2xl border border-[#f5b820]/40 bg-[#f5b820]/10 p-4">
+                    <strong className="block">{title}</strong>
+                    <span className="text-sm">{text}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1e263d]/10 bg-[#fff] px-5 py-3 sm:px-6">
+              <a className="font-bold underline" href={`mailto:${email}?subject=${encodeURIComponent("Application: " + open.title)}`}>Apply by email</a>
+              <button type="button" className="btn" onClick={() => apply(open)}>Apply now</button>
+            </footer>
           </div>
         )}
       </dialog>
