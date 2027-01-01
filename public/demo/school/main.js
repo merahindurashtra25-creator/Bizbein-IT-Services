@@ -28,3 +28,7 @@ $$('.countdown').forEach(c=>{const now=Date.now(),o=new Date(c.dataset.open),e=n
 const dob=$('#dob');if(dob)dob.onchange=()=>{const d=new Date(dob.value),out=$('#class-result');if(!dob.value){out.textContent='';return}
  const age=2027-d.getFullYear()-(d.getMonth()>2?1:0);out.textContent=age<3?'Not yet eligible: Nursery starts at age 3.':age>17?'Please contact the office about this age.':'Suggested class: '+(['Nursery','LKG','UKG'][age-3]||'Class '+(age-5))};
 $$('.home h1').forEach(h=>h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' '));
+
+document.querySelector('.bar').insertAdjacentHTML('beforebegin','<div class="topline"><span>Admissions enquiries for 2027–28</span><span><a href="tel:+910000000000">Call us</a> &nbsp; <a href="mailto:info@example.com">Email us</a></span></div>');
+$('.brand').insertAdjacentHTML('afterbegin','<svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#16425b"/><path d="M9 27a11 11 0 0 1 22 0z" fill="#f2b134"/><path d="M20 7v6M9 12l4 4M31 12l-4 4M7 31h26" stroke="#f2b134" stroke-width="2.5" stroke-linecap="round"/></svg>');
+$('#nav').insertAdjacentHTML('beforeend','<a class="apply" href="admissions.html#enquiry-form">Apply now</a>');
