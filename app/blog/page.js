@@ -26,11 +26,14 @@ export default function BlogPage() {
   return (
     <main className="styled">
       <PageBanner
+        width={2048}
+        height={768}
+        button={{ href: "#posts", label: "Read our blogs", area: { left: "79.3%", top: "82.3%", width: "18.7%", height: "11.5%" } }}
         src="/images/banners/blog-banner.jpg"
         title="Our Blogs"
         text="Ideas, insights and updates on tech, business, design and more."
       />
-      <section className="wrap sec">
+      <section id="posts" className="wrap sec scroll-mt-24">
         <div className="posts">
           {blogPosts.map((post, i) => {
             const color = accents[i % accents.length];

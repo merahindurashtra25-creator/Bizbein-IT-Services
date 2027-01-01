@@ -27,11 +27,14 @@ export default function NewsPage() {
   return (
     <main className="styled">
       <PageBanner
+        width={2048}
+        height={768}
+        button={{ href: "#updates", label: "Explore updates", area: { left: "79.1%", top: "77.9%", width: "19.1%", height: "11.3%" } }}
         src="/images/banners/news-banner.jpg"
         title="News &amp; updates"
         text="Explore our latest stories, announcements, events and achievements."
       />
-      <section className="wrap sec">
+      <section id="updates" className="wrap sec scroll-mt-24">
         <NewsGrid items={items} />
       </section>
       <section className="wrap sec !pt-0">
