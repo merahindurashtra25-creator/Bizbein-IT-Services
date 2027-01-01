@@ -29,6 +29,9 @@ export default function MousPage() {
   return (
     <main className="styled">
       <PageBanner
+        width={1983}
+        height={793}
+        button={{ href: "/contact", label: "Partner with us", area: { left: "80%", top: "77.3%", width: "18.3%", height: "10.7%" } }}
         src="/images/banners/mou-banner.jpg"
         title="MoU &amp; partnerships"
         text="Explore our official collaborations and strategic partnerships."
