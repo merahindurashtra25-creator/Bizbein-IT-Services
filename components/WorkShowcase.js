@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 
 // Demo sites in public/demo show a full-page screenshot. Entries with a fourth value are sites
 // hosted elsewhere, previewed live in a frame.
+// A fifth value is the page on this site that opens such a demo full screen.
 const DEMOS = [
   ["school", "School website", "Admissions, academics, facilities, news and enquiries."],
-  ["ecommerce", "Online store", "Product catalogue, offers, cart and best sellers."],
+  ["cartvora", "Online store", "Product catalogue, offers, cart and checkout.", "https://cartvora.vercel.app/", "/demo/cartvora"],
   ["hotel", "Hotel website", "Rooms, dining, events, spa and booking enquiry."],
   ["restaurant", "Restaurant website", "Menu, story, gallery and table booking."],
   ["alder-and-vale", "Architecture and interiors website", "Services, projects, client words and enquiries."],
@@ -14,7 +15,7 @@ const DEMOS = [
 ];
 
 export default function WorkShowcase({ portfoliosOnly = false }) {
-  const demos = portfoliosOnly ? DEMOS.filter((d) => d[3]) : DEMOS;
+  const demos = portfoliosOnly ? DEMOS.filter((d) => d[3] && !d[4]) : DEMOS;
   const dialog = useRef(null);
   const [open, setOpen] = useState(null);
   const [[index, dir], setSlide] = useState([0, 1]);
@@ -42,7 +43,7 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
           if (e.key === "ArrowLeft") go(index - 1, -1);
           if (e.key === "ArrowRight") go(index + 1, 1);
         }}>
-        {demos.slice(index, index + 1).map(([slug, title, text, url]) => (
+        {demos.slice(index, index + 1).map(([slug, title, text, url, page]) => (
           <article key={slug} className={dir > 0 ? "from-right" : "from-left"}>
             <div className="demo-shot" tabIndex={0} role="region" aria-label={`${title} preview, scrollable`}>
               {url ? (
@@ -63,8 +64,8 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
               <b>{title}</b>
               <p>{text}</p>
               <div className="demo-actions">
-                <button type="button" onClick={() => preview([slug, title, url])}>Enlarge preview</button>
-                {!url && <a href={`/demo/${slug}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
+                <button type="button" onClick={() => preview([slug, title, url, page])}>Enlarge preview</button>
+                {(!url || page) && <a href={page || `/demo/${slug}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
               </div>
             </div>
           </article>
@@ -84,7 +85,7 @@ export default function WorkShowcase({ portfoliosOnly = false }) {
           <>
             <div className="demo-popup-bar">
               <b>{open[1]}</b>
-              {!open[2] && <a href={`/demo/${open[0]}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
+              {(!open[2] || open[3]) && <a href={open[3] || `/demo/${open[0]}/index.html`} target="_blank" rel="noopener noreferrer">Open demo</a>}
               <button type="button" onClick={() => dialog.current.close()}>Close</button>
             </div>
             <div className="demo-popup-page" key={open[0]}>
