@@ -55,3 +55,7 @@ section{padding:48px 0}h2{margin-bottom:16px}
 @media(min-width:761px){.home .wrap>*{max-width:52%}}
 .split{gap:40px}#welcome .split img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:18px}
 .photo-band{padding:8px 0}.pb{max-width:1120px;padding:0 20px;margin:0 auto 40px}
+
+/* home hero photo */
+.home{background:linear-gradient(90deg,#16425b 28%,#16425bb3 48%,#16425b00 70%),url(img/students.jpg) right center/auto 100% no-repeat,#16425b}
+@media(max-width:760px){.home{min-height:0;padding:270px 0 40px;background:linear-gradient(#16425b00 200px,#16425b 260px,#16425b00 260px),url(img/students.jpg) center top/auto 260px no-repeat,#16425b}}
