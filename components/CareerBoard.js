@@ -109,12 +109,16 @@ export default function CareerBoard({ roles, email }) {
                 <h3 className="!m-0 px-4 pt-4 !text-lg !text-[#1e263d]">{r.title}</h3>
                 <div className="flex flex-1 flex-col p-4 pt-2">
                 <p className="mb-3 mt-0 text-sm">{r.summary}</p>
-                <ul className="m-0 mt-auto flex list-none flex-wrap gap-2 p-0">
+                <ul className="m-0 mt-auto grid list-none grid-cols-2 gap-2 p-0">
                   {FACTS.map(([key, label, Icon]) => (
-                    <li key={key} title={label} className="flex items-center gap-1.5 rounded-full bg-[#1e263d]/[0.07] px-3 py-1 text-xs font-bold text-[#1e263d]">
-                      <Icon size={14} aria-hidden="true" />
-                      <span className="sr-only">{label}: </span>
-                      {r[key]}
+                    <li key={key} className="flex min-w-0 items-center gap-2 rounded-lg border border-[#1e263d]/15 bg-[#f6f7fa] p-2 text-[#1e263d] last:col-span-2">
+                      <span className="shrink-0 rounded-md bg-[#f5b820]/25 p-1.5 text-[#8a6100]">
+                        <Icon size={16} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 leading-tight">
+                        <span className="block text-[11px] text-[#1e263d]/70">{label}</span>
+                        <span className="block break-words text-xs font-bold">{r[key]}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
